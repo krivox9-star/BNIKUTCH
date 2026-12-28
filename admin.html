@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BNI Kutch Newsletter Admin</title>
+<style>
+:root{--red:#CF2030;--red-dark:#A8192A;--grey:#64666A;--sterling:#C8C8C8;--light:#F2F2F2;--line:#E3E3E5;--ink:#141414;}
+*{box-sizing:border-box;}
+html,body{margin:0;}
+body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;color:var(--ink);background:var(--light);display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;}
+[hidden]{display:none!important;}
+button,input,select,textarea{font:inherit;color:inherit;}
+.demo{background:var(--ink);color:#fff;font-size:12.5px;line-height:18px;padding:7px 16px;text-align:center;flex:0 0 auto;}
+.demo button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;padding:0 0 0 6px;font-weight:700;}
+.topbar{display:flex;align-items:center;gap:20px;padding:0 18px;height:64px;background:#fff;border-top:4px solid var(--red);border-bottom:1px solid var(--line);flex:0 0 auto;}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap;}
+.brand img{height:24px;width:auto;display:block;}
+.brand-text{border-left:1px solid var(--sterling);padding-left:12px;}
+.brand-title{font-weight:700;font-size:15px;line-height:18px;}
+.brand-sub{color:var(--grey);font-size:12px;line-height:15px;}
+.tabs{display:flex;align-self:stretch;gap:2px;}
+.tabs button{background:none;border:0;border-top:3px solid transparent;border-bottom:3px solid transparent;padding:0 12px;cursor:pointer;color:var(--grey);font-weight:700;white-space:nowrap;}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--red);}
+.pill{display:inline-block;min-width:22px;padding:0 6px;border-radius:10px;background:var(--light);font-size:11px;line-height:18px;margin-left:4px;}
+.actions{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.chip{font-size:12px;color:var(--grey);white-space:nowrap;margin-right:4px;}
+.chip.busy{color:var(--red);font-weight:700;cursor:pointer;}
+.btn{border:1px solid var(--sterling);background:#fff;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:700;white-space:nowrap;}
+.btn:hover{border-color:var(--grey);}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;}
+.btn.primary:hover{background:var(--red-dark);}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.btn.small{padding:5px 10px;font-size:12px;}
+.textlink{background:none;border:0;color:var(--red);cursor:pointer;padding:0;font-weight:700;text-decoration:none;}
+.short{display:none;}
+
+main{flex:1;min-height:0;}
+.view{height:100%;}
+.compose{display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%;}
+.mobile-switch{display:none;}
+.editor{overflow-y:auto;padding:14px;border-right:1px solid var(--line);min-height:0;}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:13px;line-height:19px;}
+.preview{display:flex;flex-direction:column;min-width:0;min-height:0;background:#E7E7E9;}
+.preview-bar{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:12px;color:var(--grey);}
+.preview-bar > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.seg{margin-left:auto;display:flex;border:1px solid var(--sterling);border-radius:6px;overflow:hidden;background:#fff;flex:0 0 auto;}
+.seg button{border:0;background:#fff;padding:5px 12px;cursor:pointer;font-size:12px;font-weight:700;}
+.seg button.on{background:var(--ink);color:#fff;}
+.preview-scroll{flex:1;min-height:0;overflow:auto;padding:0 12px 24px;}
+#frame{display:block;margin:0 auto;width:640px;max-width:100%;height:800px;border:0;background:#F2F2F2;box-shadow:0 6px 24px rgba(0,0,0,.10);}
+#frame.phone{width:390px;border-radius:14px;}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;}
+.card-head{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none;}
+.card-head h3{margin:0;font-size:14px;flex:1;}
+.chev{color:var(--grey);display:inline-block;width:10px;font-size:18px;line-height:14px;transition:transform .15s;}
+.card.open .chev{transform:rotate(90deg);}
+.card-body{display:none;padding:0 14px 14px;}
+.card.open .card-body{display:block;}
+.card.off h3{color:#9A9CA0;text-decoration:line-through;}
+.switch{position:relative;display:inline-block;width:34px;height:20px;flex:0 0 auto;}
+.switch input{position:absolute;opacity:0;width:0;height:0;}
+.slider{position:absolute;top:0;left:0;right:0;bottom:0;background:var(--sterling);border-radius:20px;cursor:pointer;}
+.slider:after{content:'';position:absolute;width:16px;height:16px;left:2px;top:2px;background:#fff;border-radius:50%;transition:transform .15s;}
+.switch input:checked + .slider{background:var(--red);}
+.switch input:checked + .slider:after{transform:translateX(14px);}
+.switch input:focus-visible + .slider{outline:2px solid var(--ink);}
+
+.field{margin-top:10px;}
+.field > label,.lbl{display:block;font-size:12px;font-weight:700;color:#444;margin-bottom:4px;}
+.hint{font-size:11.5px;color:var(--grey);margin-top:3px;line-height:16px;}
+.hint a{color:var(--red);}
+input[type=text],input[type=password],input[type=email],input[type=date],input[type=datetime-local],input[type=search],select,textarea{width:100%;border:1px solid var(--sterling);border-radius:6px;padding:8px 10px;background:#fff;min-width:0;}
+textarea{resize:vertical;line-height:1.45;}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(207,32,48,.30);border-color:var(--red);}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.rowitem{display:flex;gap:4px;align-items:flex-start;border-top:1px dashed var(--sterling);padding-top:8px;margin-top:8px;}
+.rowgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:0;}
+.x{border:0;background:none;color:var(--grey);cursor:pointer;font-size:20px;line-height:1;padding:7px 4px;}
+.x:hover{color:var(--red);}
+.imgfield{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.thumb{width:66px;height:46px;border:1px solid var(--line);border-radius:6px;object-fit:contain;background:#fff;}
+.thumb.empty{display:flex;align-items:center;justify-content:center;color:var(--sterling);font-size:11px;}
+
+.page{height:100%;overflow:auto;padding:20px;}
+.page-inner{max-width:1080px;margin:0 auto;}
+.page h2{margin:0;font-size:20px;}
+.page-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;}
+.page-head .spacer{flex:1;}
+.page-head input,.page-head select{width:200px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px 16px;}
+.panel h3{margin:0 0 2px;font-size:14px;}
+.tablewrap{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:auto;}
+table.list{width:100%;border-collapse:collapse;}
+table.list th{background:var(--grey);color:#fff;text-align:left;font-size:12px;padding:9px 12px;white-space:nowrap;}
+table.list td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle;}
+table.list tr.inactive td{color:#9A9CA0;}
+.bad{color:var(--red);font-size:11px;font-weight:700;}
+table.list td[data-label="Sent"],table.list td[data-label="Date"]{white-space:nowrap;}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:2px 9px;background:var(--light);color:var(--grey);white-space:nowrap;}
+.tag.Completed{background:#E5F3EA;color:#1E7B45;}
+.tag.Sending{background:#FDF0D5;color:#8A5A00;}
+.empty{padding:28px;text-align:center;color:var(--grey);}
+.tag.Scheduled{background:#FBE9EB;color:#A8192A;}
+.move{display:flex;gap:1px;}
+.move button{border:0;background:none;color:var(--grey);cursor:pointer;font-size:10px;line-height:14px;padding:3px 5px;border-radius:4px;}
+.move button:hover{background:var(--light);color:var(--red);}
+.preview-bar .push{margin-left:auto;}
+.preview-bar .btn{flex:0 0 auto;}
+.preview-bar .seg{margin-left:0;}
+.choice{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 8px;font-weight:700;font-size:13px;}
+.choice label{display:flex;gap:6px;align-items:center;cursor:pointer;}
+.choice input,.check input{accent-color:var(--red);}
+.templates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.tpl{text-align:left;border:1px solid var(--sterling);background:#fff;border-radius:8px;padding:10px 12px;cursor:pointer;}
+.tpl:hover{border-color:var(--red);}
+.tpl b{display:block;}
+.tpl span{display:block;font-size:12px;color:var(--grey);line-height:16px;margin-top:2px;}
+.panel.wide{margin-bottom:14px;}
+.panel-head{display:flex;gap:10px;align-items:center;}
+.panel-head h3{flex:1;}
+.help{max-width:780px;}
+.help .panel{margin-bottom:12px;line-height:21px;}
+.help h3{font-size:15px;margin-bottom:8px;}
+.help ul{margin:6px 0 0;padding-left:18px;}
+.help li{margin-bottom:6px;}
+.steps{counter-reset:step;list-style:none;margin:8px 0 0;padding:0!important;}
+.steps li{counter-increment:step;position:relative;padding:2px 0 14px 40px;margin:0!important;min-height:34px;}
+.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;line-height:26px;text-align:center;}
+
+.login{position:fixed;top:0;left:0;right:0;bottom:0;z-index:15;background:var(--light);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;}
+.login-box{background:#fff;border:1px solid var(--line);border-top:6px solid var(--red);border-radius:12px;width:100%;max-width:340px;padding:24px;display:flex;flex-direction:column;gap:10px;margin:auto;}
+.login-box img{height:28px;width:auto;align-self:flex-start;}
+.login-box h2{margin:6px 0 0;font-size:20px;}
+.login-box p{margin:0;line-height:19px;color:var(--grey);font-size:13px;}
+.login-box .btn{padding:10px;}
+.login-box a{color:var(--grey);font-size:12.5px;text-align:center;}
+.login-box .error{color:var(--red-dark);font-weight:700;}
+.login-box .error:empty{display:none;}
+a.btn{display:inline-block;text-decoration:none;color:inherit;}
+.linkrow{display:flex;gap:8px;align-items:center;}
+.linkrow input{flex:1;}
+.choice.column{flex-direction:column;gap:8px;}
+
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20;}
+.sheet{background:#fff;border-radius:12px;width:100%;max-width:470px;max-height:92vh;overflow:auto;border-top:6px solid var(--red);padding:20px 22px;}
+.sheet h2{margin:0 0 8px;font-size:19px;}
+.sheet p{margin:8px 0;line-height:20px;}
+.sheet ol{padding-left:20px;line-height:21px;}
+.summary{background:var(--light);border-radius:8px;padding:12px 14px;margin:12px 0;line-height:20px;}
+.summary .big{font-size:30px;font-weight:700;color:var(--red);line-height:34px;}
+.warns{margin:10px 0;padding:10px 12px 10px 28px;background:#FDF0D5;border-radius:8px;font-size:13px;line-height:19px;}
+.check{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;line-height:18px;cursor:pointer;}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap;}
+.bar{height:10px;background:var(--light);border-radius:6px;overflow:hidden;margin:14px 0 8px;}
+.bar div{height:100%;width:0;background:var(--red);transition:width .3s;}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:8px;z-index:30;width:max-content;max-width:92vw;line-height:19px;}
+.toast.err{background:var(--red-dark);}
+
+@media (max-width:1280px){.chip:not(.busy){display:none;}}
+@media (max-width:1180px){.actions .long{display:none;}.actions .short{display:inline;}.tabs button{padding:0 9px;}}
+@media (max-width:900px){
+  .topbar{flex-wrap:wrap;height:auto;padding:8px 10px 0;gap:8px;}
+  .brand-text{display:none;}
+  .actions{gap:6px;}
+  .btn{padding:7px 10px;font-size:13px;}
+  .long{display:none;}
+  .short{display:inline;}
+  .tabs{order:3;width:100%;height:38px;justify-content:space-between;}
+  .tabs button{padding:0 6px;}
+  .tabs .long{display:none;}
+  .tabs .short{display:inline;}
+  .compose{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);}
+  .mobile-switch{display:flex;padding:8px 14px 0;}
+  .mobile-switch .seg{margin:0;width:100%;}
+  .mobile-switch .seg button{flex:1;padding:7px;}
+  .compose.show-preview .editor{display:none;}
+  .compose:not(.show-preview) .preview{display:none;}
+  .editor{border-right:0;}
+  .grid2{grid-template-columns:1fr;}
+  .page{padding:14px;}
+  .preview-bar{gap:6px;padding:8px 10px;}
+  .preview-bar .seg button{padding:5px 8px;}
+}
+@media (max-width:700px){
+  table.cards,table.cards tbody,table.cards tr,table.cards td{display:block;width:auto;}
+  table.cards tr:first-child{display:none;}
+  table.cards tr{border-top:1px solid var(--line);padding:10px 12px;}
+  table.cards tr:nth-child(2){border-top:0;}
+  table.cards td{border:0;padding:2px 0;overflow-wrap:anywhere;}
+  table.cards td.lead{font-weight:700;}
+  table.cards td[data-label]:before{content:attr(data-label) ': ';color:var(--grey);font-size:12px;}
+  table.cards td[data-label="Receives"]{display:flex;align-items:center;gap:8px;padding:6px 0;}
+  table.cards td:last-child{padding-top:6px;}
+  table.cards td:empty{display:none;}
+}
+@media (max-width:560px){
+  .tabs button{padding:0 4px;font-size:13px;}
+  .templates{grid-template-columns:1fr;}
+  .preview-bar > span{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="demo" id="demoBar" hidden>Preview mode with sample members. No real emails are sent from here.<button type="button" data-act="golive">How to go live</button></div>
+
+<header class="topbar">
+  <div class="brand">
+    <img id="appLogo" alt="BNI">
+    <div class="brand-text"><div class="brand-title">Admin Panel</div><div class="brand-sub">BNI Kutch</div></div>
+  </div>
+  <nav class="tabs">
+    <button type="button" class="on" data-view="compose">Compose</button>
+    <button type="button" data-view="members">Members<span class="pill" id="memberCount">0</span></button>
+    <button type="button" data-view="history">Sent</button>
+    <button type="button" data-view="home"><span class="long">Home page</span><span class="short">Home</span></button>
+    <button type="button" data-view="website"><span class="long">Website</span><span class="short">Site</span></button>
+    <button type="button" data-view="help">Help</button>
+  </nav>
+  <div class="actions">
+    <span class="chip" id="chip"></span>
+    <button type="button" class="btn" data-act="save"><span class="long">Save draft</span><span class="short">Save</span></button>
+    <button type="button" class="btn" data-act="publish">Publish</button>
+    <button type="button" class="btn" data-act="test"><span class="long">Send test</span><span class="short">Test</span></button>
+    <button type="button" class="btn primary" data-act="send" id="btnSend"><span class="long">Send to all members</span><span class="short">Send all</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="view compose" id="view-compose">
+    <div class="mobile-switch"><div class="seg"><button type="button" class="on" data-pane="edit">Edit</button><button type="button" data-pane="preview">Preview</button></div></div>
+    <div class="editor">
+      <div class="note">Sample text shows you the layout. Replace it with your own, <button type="button" class="textlink" data-act="templates">choose a template</button> or <button type="button" class="textlink" data-act="blank">start blank</button>. The switch hides a section; ▲ ▼ moves it.</div>
+      <div id="editor"></div>
+    </div>
+    <div class="preview">
+      <div class="preview-bar"><span id="previewAs"></span><button type="button" class="btn small push" data-act="whatsapp">WhatsApp</button><button type="button" class="btn small" data-act="print">Print / PDF</button><div class="seg"><button type="button" class="on" data-device="desktop">Desktop</button><button type="button" data-device="phone">Phone</button></div></div>
+      <div class="preview-scroll" id="previewScroll"><iframe id="frame" title="Email preview"></iframe></div>
+    </div>
+  </section>
+
+  <section class="view page" id="view-members" hidden>
+    <div class="page-inner">
+      <div class="page-head">
+        <h2>Members</h2><span class="spacer"></span>
+        <input type="search" id="search" placeholder="Search name or email">
+        <select id="chapterFilter"></select>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Add one member</h3>
+          <div class="row2">
+            <div class="field"><label for="mName">Name</label><input type="text" id="mName"></div>
+            <div class="field"><label for="mEmail">Email</label><input type="email" id="mEmail"></div>
+            <div class="field"><label for="mChapter">Chapter</label><input type="text" id="mChapter" list="chapterList"></div>
+            <div class="field"><label for="mCategory">Business category</label><input type="text" id="mCategory"></div>
+            <div class="field"><label for="mBirthday">Birthday (optional)</label><input type="text" id="mBirthday" placeholder="15-08 or 15 Aug"></div>
+          </div>
+          <datalist id="chapterList"></datalist>
+          <div class="field"><button type="button" class="btn primary small" data-act="addOne">Add member</button></div>
+        </div>
+        <div class="panel">
+          <h3>Paste many from Excel</h3>
+          <div class="hint">Copy the columns Name, Email, Chapter, Category, Birthday in Excel and paste them here, with the heading row. Pasting a member again updates their details.</div>
+          <div class="field"><textarea id="paste" rows="5" placeholder="Name, Email, Chapter, Category, Birthday"></textarea></div>
+          <div class="field imgfield">
+            <button type="button" class="btn primary small" data-act="import">Import</button>
+            <label class="btn small">Choose CSV file<input type="file" id="csvFile" accept=".csv,.txt" hidden></label>
+          </div>
+        </div>
+      </div>
+      <div class="panel wide">
+        <div class="panel-head"><h3>Automatic birthday wishes</h3><label class="switch" title="Send birthday wishes"><input type="checkbox" id="bdayOn"><span class="slider"></span></label></div>
+        <div class="hint">When this is on, each member gets a BNI Kutch greeting on their birthday, around 9 AM. Press Save after any change.</div>
+        <div class="field"><textarea id="bdayMsg" rows="2" aria-label="Birthday message"></textarea></div>
+        <div class="field imgfield"><button type="button" class="btn primary small" data-act="bdaySave">Save</button><button type="button" class="btn small" data-act="bdayPreview">Preview</button></div>
+      </div>
+      <div class="tablewrap" id="memberTable"></div>
+      <p class="hint" id="sheetHint"></p>
+    </div>
+  </section>
+
+  <section class="view page" id="view-history" hidden>
+    <div class="page-inner">
+      <div class="page-head"><h2>Sent newsletters</h2><span class="spacer"></span><button type="button" class="btn small" data-act="refresh">Refresh</button></div>
+      <div class="tablewrap" id="historyTable"></div>
+    </div>
+  </section>
+  <section class="view page" id="view-home" hidden>
+    <div class="page-inner">
+      <div class="page-head">
+        <h2>Home page for members</h2><span class="spacer"></span>
+        <a class="btn small" id="openHome" href="#" hidden>Open home page</a>
+        <button type="button" class="btn small" data-act="signOut">Sign out</button>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Link for members</h3>
+          <div class="hint">Share it on WhatsApp or by email. Members who use this link go straight to the newsletters.</div>
+          <div class="field linkrow"><input type="text" id="memberLink" readonly aria-label="Link for members"><button type="button" class="btn small" data-act="copyLink">Copy link</button></div>
+          <div class="field"><label for="homeCode">Member code</label><input type="text" id="homeCode" maxlength="40" autocomplete="off" spellcheck="false"><div class="hint">It is already inside the link above. Anyone who opens the home page without it is asked for it. Change it to shut out old links. Leave it empty to let anyone read.</div></div>
+          <div class="field"><label for="homeUrl">Home page address</label><input type="text" id="homeUrl" placeholder="Filled in after you deploy" spellcheck="false"><div class="hint">Change it only if the link does not open: paste the Web app link from Deploy, Manage deployments.</div></div>
+          <div class="field"><button type="button" class="btn primary small" data-act="homeSave">Save</button></div>
+        </div>
+        <div class="panel">
+          <h3>Admin password</h3>
+          <div class="hint">For this admin panel. Do not give it to members.</div>
+          <div class="field"><label for="pwOld">Current password</label><input type="password" id="pwOld" autocomplete="current-password"></div>
+          <div class="field"><label for="pwNew">New password, 8 characters or more</label><input type="password" id="pwNew" autocomplete="new-password"></div>
+          <div class="field"><label for="pwAgain">New password again</label><input type="password" id="pwAgain" autocomplete="new-password"></div>
+          <div class="field"><button type="button" class="btn primary small" data-act="pwSave">Change password</button></div>
+        </div>
+      </div>
+      <div class="page-head"><h2>Published newsletters</h2></div>
+      <div class="tablewrap" id="issueTable"></div>
+    </div>
+  </section>
+  <section class="view page" id="view-website" hidden>
+    <div class="page-inner">
+      <div class="page-head">
+        <h2>Region website and portal</h2><span class="spacer"></span>
+        <a class="btn small" id="openSite" href="#" hidden>Open website</a>
+        <a class="btn small" id="openPortal" href="#" hidden>Open member portal</a>
+        <button type="button" class="btn small" data-act="signOut">Sign out</button>
+      </div>
+      <div class="note">The website is what anyone can see at your Web app link. Members sign in at <b>?page=portal</b> with a code emailed to them; there is no password for them to remember. Fill this in once and it stays.</div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>What the site says</h3>
+          <div class="field"><label for="siteName">Region name</label><input type="text" id="siteName" maxlength="80"></div>
+          <div class="field"><label for="siteMotto">Motto line</label><input type="text" id="siteMotto" maxlength="80"></div>
+          <div class="field"><label for="siteHeadline">Headline</label><input type="text" id="siteHeadline" maxlength="140"></div>
+          <div class="field"><label for="siteIntro">Intro, under the headline</label><textarea id="siteIntro" rows="3" maxlength="600"></textarea></div>
+          <div class="field"><label for="siteAbout">About us</label><textarea id="siteAbout" rows="6" maxlength="4000"></textarea><div class="hint">Leave a blank line between paragraphs.</div></div>
+          <div class="field"><label for="siteJoining">Note for visitors</label><textarea id="siteJoining" rows="3" maxlength="600"></textarea></div>
+        </div>
+        <div class="panel">
+          <h3>Contact</h3>
+          <div class="field"><label for="siteMeeting">When you meet</label><input type="text" id="siteMeeting" maxlength="120" placeholder="Every Thursday, 8:00 AM"></div>
+          <div class="field"><label for="siteAddress">Where you meet</label><input type="text" id="siteAddress" maxlength="160"></div>
+          <div class="field"><label for="siteEmail">Email</label><input type="text" id="siteEmail" maxlength="120"></div>
+          <div class="field"><label for="sitePhone">Phone</label><input type="text" id="sitePhone" maxlength="40"></div>
+          <div class="field"><label for="siteWhatsapp">WhatsApp number</label><input type="text" id="siteWhatsapp" maxlength="40" placeholder="With country code, for example 919825000000"></div>
+          <h3 style="margin-top:18px">Social links</h3>
+          <div class="field"><label for="siteFacebook">Facebook</label><input type="text" id="siteFacebook" maxlength="200"></div>
+          <div class="field"><label for="siteInstagram">Instagram</label><input type="text" id="siteInstagram" maxlength="200"></div>
+          <div class="field"><label for="siteLinkedin">LinkedIn</label><input type="text" id="siteLinkedin" maxlength="200"></div>
+          <div class="field"><label for="siteYoutube">YouTube</label><input type="text" id="siteYoutube" maxlength="200"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Which sections show</h3>
+          <label class="check"><input type="checkbox" id="showChapters"> Chapters</label>
+          <label class="check"><input type="checkbox" id="showDirectory"> Members' directory, inside the portal</label>
+          <label class="check"><input type="checkbox" id="showEvents"> Events and trainings</label>
+          <label class="check"><input type="checkbox" id="showNews"> Newsletters</label>
+          <label class="check"><input type="checkbox" id="showMarketplace"> Members' businesses</label>
+          <label class="check"><input type="checkbox" id="showContact"> Contact</label>
+          <div class="field" style="margin-top:14px"><button type="button" class="btn primary small" data-act="siteSave">Save website</button></div>
+        </div>
+        <div class="panel">
+          <h3>Chapter meetings</h3>
+          <div class="hint">Each chapter appears on the website with its meeting day, time and place.</div>
+          <div id="siteChapters"></div>
+          <div class="row2" style="margin-top:12px">
+            <div class="field"><label for="chapterName">Chapter</label><input type="text" id="chapterName" maxlength="80"></div>
+            <div class="field"><label for="chapterDay">Day</label><input type="text" id="chapterDay" maxlength="20" placeholder="Thursday"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="chapterTime">Time</label><input type="text" id="chapterTime" maxlength="20" placeholder="8:00 AM"></div>
+            <div class="field"><label for="chapterLeader">Chapter leader's email</label><input type="text" id="chapterLeader" maxlength="120"></div>
+          </div>
+          <div class="field"><label for="chapterVenue">Venue</label><input type="text" id="chapterVenue" maxlength="120"></div>
+          <div class="field"><button type="button" class="btn small" data-act="chapterAdd">Add chapter</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="view page" id="view-help" hidden>
+    <div class="page-inner help">
+      <div class="page-head"><h2>How to use</h2></div>
+      <div class="panel">
+        <h3>Your four pages</h3>
+        <ul class="steps">
+          <li><b>The website</b> is your Web app link. Anyone can open it: chapters, contact details, members' businesses and the newsletters.</li>
+          <li><b>The website text</b> is yours to write in the <button type="button" class="textlink" data-view="website">Website</button> tab: headline, about, contact, which sections show, and your chapter meetings.</li>
+          <li><b>The member portal</b> is the same link with <b>?page=portal</b>. A member types their email, gets a six-digit code, and is in. No passwords. Inside: the members' directory, Give &amp; Ask, the marketplace and their own details.</li>
+          <li><b>The newsletters</b> are at <b>?page=news</b>, and <b>this admin panel</b> is at <b>?page=admin</b>.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Sending your monthly newsletter</h3>
+        <ol class="steps">
+          <li><b>Update members.</b> Open <button type="button" class="textlink" data-view="members">Members</button>. Add new joiners or paste them from Excel. Switch off anyone who has left.</li>
+          <li><b>Pick a template.</b> In <button type="button" class="textlink" data-view="compose">Compose</button>, press “choose a template”, then Monthly newsletter.</li>
+          <li><b>Fill in the sections.</b> Open each box on the left, type your text and add photos. Switch off what you do not need. ▲ ▼ changes the order.</li>
+          <li><b>Check the preview.</b> Look at both Desktop and Phone views.</li>
+          <li><b>Send a test.</b> “Send test” emails it only to you.</li>
+          <li><b>Send.</b> Press “Send to all members”, choose everyone or one chapter, then send now or pick a date and time. Follow it under <button type="button" class="textlink" data-view="history">Sent</button>.</li>
+          <li><b>Home page.</b> Keep “Also show it on the members’ home page” ticked and members can read it there too. “Publish” puts it on the home page without any email.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>The member portal</h3>
+        <ol class="steps">
+          <li><b>Nothing to set up.</b> Every member on the <button type="button" class="textlink" data-view="members">Members</button> tab can sign in with the email address in their row.</li>
+          <li><b>Leadership team.</b> In <button type="button" class="textlink" data-view="members">Members</button>, open a member and tick “Leadership team”. They will see the leaders' screens as those arrive.</li>
+          <li><b>Directory.</b> A member chooses in the portal whether their business is listed. You can also tick “Show this business in the members' directory” when you edit them.</li>
+          <li><b>Give &amp; Ask.</b> Members post what they can give and what they need; the board shows the last four weeks, newest week first.</li>
+          <li><b>Marketplace.</b> A member's listing shows in the portal and on the website. One listing per member; they can edit or remove it.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>More things you can do</h3>
+        <ul>
+          <li><b>Birthday wishes:</b> add birthdays in Members, switch the wishes on and press Save. They then go out by themselves.</li>
+          <li><b>Festival greetings, Visitors’ Day invites and announcements:</b> “choose a template”.</li>
+          <li><b>WhatsApp:</b> the button above the preview writes a short version for your chapter groups.</li>
+          <li><b>PDF:</b> press “Print / PDF”, then choose “Save as PDF” in the print box.</li>
+          <li><b>Attach a file:</b> open “Subject &amp; sender” (up to 3 MB).</li>
+          <li><b>RSVP:</b> each event gets an RSVP button. Members’ replies arrive in your inbox.</li>
+          <li><b>Correct a published newsletter:</b> open <button type="button" class="textlink" data-view="home">Home page</button>, press Edit, change it, then press Publish. Emails already sent stay as they were.</li>
+          <li><b>Reuse an old newsletter:</b> in Sent, press “Copy to editor”.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Good to know</h3>
+        <ul>
+          <li>Google allows about 100 members a day from a free Gmail account and 1,500 from Google Workspace. The rest go out by themselves later.</li>
+          <li>Every member gets a separate email with their own name. Nobody sees anyone else’s address.</li>
+          <li>If someone replies “Unsubscribe”, switch off “Receives” next to their name.</li>
+          <li>“Save draft” keeps your work so you can finish it later.</li>
+          <li>Anyone who has the member link can read the published newsletters. Members’ email addresses are never shown there.</li>
+        </ul>
+      </div>
+      <div class="panel" id="helpSetup">
+        <h3>First time only: turn on real sending</h3>
+        <ol class="steps">
+          <li>Sign in to Google, go to <b>sheets.new</b> and name the sheet “BNI Kutch Newsletter”.</li>
+          <li>In the sheet, open <b>Extensions → Apps Script</b>.</li>
+          <li>Replace everything in Code.gs with our <b>Code.gs</b>. Add two HTML files named <b>Index</b> and <b>Home</b> and paste in <b>Index.html</b> and <b>Home.html</b>.</li>
+          <li>Save, choose <b>setup</b>, press <b>Run</b> and allow access. Write down the <b>admin password</b> shown in the log.</li>
+          <li>Press <b>Deploy → New deployment → Web app</b>. Execute as <b>Me</b>, access <b>Anyone</b>.</li>
+          <li>The Web app link is the members’ home page. Add <b>?page=admin</b> to its end for this admin panel, and bookmark that.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="login" id="login" hidden>
+  <div class="login-box">
+    <img id="loginLogo" alt="BNI Kutch">
+    <h2>Admin panel</h2>
+    <p id="loginNote"></p>
+    <input type="password" id="password" autocomplete="current-password" aria-label="Admin password" placeholder="Password">
+    <p class="error" id="loginError" role="alert"></p>
+    <button type="button" class="btn primary" id="loginBtn">Sign in</button>
+    <p id="loginDemo" hidden>Preview only: the password is <b>demo</b>.</p>
+    <a id="loginHome" href="#" hidden>Back to the home page</a>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+var LIVE = typeof google !== 'undefined' && !!google.script && !!google.script.run;
+var FONT = "'Helvetica Neue',Helvetica,Arial,sans-serif";
+var EMAIL_RE = /[A-Za-z0-9._%+\x27-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var DRAFT_KEY = 'bniKutchDraft';
+var TOKEN_KEY = 'bniKutchAdmin';
+var DEMO_ISSUES_KEY = 'bniKutchDemoIssues';
+var DEMO_HOME_KEY = 'bniKutchDemoHome';
+
+var state = { data: null, members: [], campaigns: [], me: '', quota: 0, sheetUrl: '', sending: null, attachment: null, birthday: { on: false, message: '' }, token: '', loaded: false, home: { code: '', url: '' }, issues: [], region: null };
+
+var SECTION_IDS = ['message', 'stats', 'chapters', 'gallery', 'spotlight', 'thanks', 'newMembers', 'birthdays', 'events', 'awards', 'tip', 'cta'];
+
+var BDAY_MESSAGE = 'Wishing you a wonderful birthday and a year filled with good health, happiness and many great referrals. Thank you for being a valued part of the BNI Kutch family.';
+
+function parseBirthday(value) {
+  var s = String(value || '').trim().toLowerCase();
+  var m, d, mo;
+  var month = function (word) {
+    for (var i = 0; i < 12; i++) if (MONTHS[i].slice(0, 3).toLowerCase() === word.slice(0, 3)) return i + 1;
+    return 0;
+  };
+  if ((m = s.match(/^(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})$/))) { mo = +m[2]; d = +m[3]; }
+  else if ((m = s.match(/^(\d{1,2})[-.\/](\d{1,2})([-.\/]\d{2,4})?$/))) { d = +m[1]; mo = +m[2]; }
+  else if ((m = s.match(/^(\d{1,2})(st|nd|rd|th)?[\s\-.\/]*([a-z]{3,9})\.?([\s\-,.\/]*\d{2,4})?$/))) { d = +m[1]; mo = month(m[3]); }
+  else if ((m = s.match(/^([a-z]{3,9})\.?[\s\-.\/]*(\d{1,2})(st|nd|rd|th)?([\s,\-]+\d{2,4})?$/))) { mo = month(m[1]); d = +m[2]; }
+  else return null;
+  var longest = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+  return mo >= 1 && mo <= 12 && d >= 1 && d <= longest ? { d: d, m: mo } : null;
+}
+
+function birthdayText(value) {
+  var b = parseBirthday(value);
+  return b ? b.d + '-' + MONTHS[b.m - 1].slice(0, 3) : String(value || '').trim();
+}
+
+function birthdayList(c, members) {
+  var month = Number(c.birthdays.month);
+  var seen = {};
+  return members.filter(function (m) {
+    var b = parseBirthday(m.birthday);
+    var key = m.email.toLowerCase();
+    if (!m.active || !m.name || !b || b.m !== month || seen[key]) return false;
+    seen[key] = true;
+    return true;
+  }).sort(function (a, b) { return parseBirthday(a.birthday).d - parseBirthday(b.birthday).d; });
+}
+
+/* ---------- small helpers ---------- */
+function $(s, el) { return (el || document).querySelector(s); }
+function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+function esc(s) {
+  return String(s === undefined || s === null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/\x22/g, '&quot;').replace(/\x27/g, '&#39;');
+}
+function getPath(o, p) { return p.split('.').reduce(function (a, k) { return a === undefined || a === null ? a : a[k]; }, o); }
+function setPath(o, p, v) { var k = p.split('.'); var last = k.pop(); k.reduce(function (a, x) { return a[x]; }, o)[last] = v; }
+function copy(o) { return JSON.parse(JSON.stringify(o)); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function debounce(fn, ms) { var t; return function () { clearTimeout(t); t = setTimeout(fn, ms); }; }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+function addDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function parseDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function initials(name) { return String(name).trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase(); }
+function safeUrl(u) {
+  u = String(u || '').trim();
+  if (!u) return '';
+  if (/^(https?|mailto|tel):/i.test(u)) return u;
+  return /^[\w-]+(\.[\w-]+)+/.test(u) ? 'https:\/\/' + u : '';
+}
+function prettyUrl(u) { return String(u).replace(/^https?:[\/]{2}(www\.)?/i, '').replace(/[\/]$/, ''); }
+
+/* ---------- server bridge (Google Apps Script, or the built in demo) ---------- */
+/* Everything except signing in goes through admin(), which checks the sign-in on Google's side. */
+function server(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  if (!LIVE) return demoServer[fn].apply(null, args);
+  return new Promise(function (resolve, reject) {
+    var run = google.script.run.withSuccessHandler(resolve).withFailureHandler(function (e) {
+      if (signedOut(e)) showLogin('Please sign in again. Your work is still here.');
+      reject(e);
+    });
+    if (fn === 'login' || fn === 'logout' || fn === 'getHome') run[fn].apply(run, args);
+    else run.admin(state.token, fn, args);
+  });
+}
+function signedOut(e) { return /LOGIN_REQUIRED/.test(String((e && e.message) || e)); }
+
+/* ---------- sign-in ---------- */
+function readToken() { try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+function keepToken(token) {
+  state.token = token;
+  try {
+    if (token) sessionStorage.setItem(TOKEN_KEY, token);
+    else sessionStorage.removeItem(TOKEN_KEY);
+  } catch (e) { /* storage unavailable: stays signed in until the page is closed */ }
+}
+
+function showLogin(note) {
+  $('#loginNote').textContent = note || 'Enter the admin password.';
+  $('#loginError').textContent = '';
+  $('#password').value = LIVE ? '' : 'demo';
+  $('#loginBtn').disabled = false;
+  $('#login').hidden = false;
+  $('#password').focus();
+}
+
+function signIn() {
+  var password = $('#password').value;
+  if (!password.trim()) { $('#loginError').textContent = 'Type the password.'; return; }
+  if ($('#loginBtn').disabled) return;
+  $('#loginBtn').disabled = true;
+  server('login', password).then(function (r) {
+    keepToken(r.token);
+    $('#password').value = '';
+    $('#login').hidden = true;
+    if (!state.loaded) loadApp();
+  }).catch(function (e) {
+    $('#loginBtn').disabled = false;
+    $('#loginError').textContent = String((e && e.message) || e).replace(/^Error: /, '');
+  });
+}
+
+function signOut() {
+  if (state.sending) { toast('Please wait until sending has finished.', true); return; }
+  try { localStorage.setItem(DRAFT_KEY, draftJson()); } catch (e) { /* storage unavailable */ }
+  var done = function () {
+    keepToken('');
+    state.loaded = false; state.data = null; state.members = []; state.campaigns = []; state.issues = [];
+    ['#memberTable', '#historyTable', '#issueTable', '#editor', '#previewAs', '#chapterList', '#chapterFilter'].forEach(function (s) { $(s).innerHTML = ''; });
+    $$('main input[type=text], main input[type=email], main input[type=password], main input[type=search], main textarea').forEach(function (el) { el.value = ''; });
+    $('#memberCount').textContent = '0';
+    $('#frame').removeAttribute('data-ready');
+    $('#frame').srcdoc = '';
+    closeModal();
+    showView('compose');
+    showLogin('You are signed out.');
+  };
+  server('logout', state.token).then(done, done);
+}
+
+/* ---------- newsletter content ---------- */
+function defaultContent() {
+  var now = new Date();
+  var month = MONTHS[now.getMonth()] + ' ' + now.getFullYear();
+  return {
+    subject: 'BNI Kutch Newsletter — ' + month,
+    preheader: 'Highlights, recognition and upcoming events from BNI Kutch',
+    issue: month,
+    senderName: 'BNI Kutch',
+    replyTo: '',
+    issueId: '',
+    headline: now.getMonth() === 11 ? 'Closing the Year with Gratitude & Growth' : 'Referrals, Relationships & Results',
+    subheadline: 'Highlights, recognition and what’s coming up next across BNI Kutch',
+    greeting: 'Dear {name},',
+    order: SECTION_IDS.slice(),
+    images: { logo: '', banner: '', signer: '', spotlight: '', gallery1: '', gallery2: '', gallery3: '', gallery4: '' },
+    message: {
+      on: true, title: 'A Message for Our Members',
+      body: 'Thank you for living our core value of Givers Gain®. Every referral you passed, every visitor you invited and every one-to-one you made time for has strengthened the business community here in Kutch.\n\nLet’s carry that energy forward: bring a visitor, deepen one relationship and celebrate each other’s wins.',
+      signName: 'Your Name', signTitle: 'Executive Director, BNI Kutch'
+    },
+    stats: {
+      on: true, title: 'Starting to till date',
+      items: [
+        { value: '₹6,20,59,03,630.00', label: 'BNI Kutch TYFCB' },
+        { value: '36,020', label: 'BNI Kutch referrals' },
+        { value: '2,773', label: 'BNI Kutch visitors' },
+        { value: '36,262', label: 'BNI Kutch 1-2-1s' },
+        { value: '222', label: 'BNI Kutch active members' },
+        { value: '358,477', label: 'Global members' },
+        { value: '11,948', label: 'Global chapters' },
+        { value: '76', label: 'Global countries' },
+        { value: '17.08 Million', label: 'Global referrals (Nov 25 - Oct 26)' },
+        { value: '$26.07 Billion', label: 'Global business (Nov 25 - Oct 26)' },
+        { value: '76,693', label: 'India members' },
+        { value: '1,591', label: 'India chapters' },
+        { value: '151', label: 'India cities' },
+        { value: '49,91,309', label: 'India referrals passed' },
+        { value: '₹61,662 Cr', label: 'India business in the last 12 months' },
+        { value: '₹83.97 Lakh', label: 'India average value of a seat per annum' }
+      ]
+    },
+    chapters: {
+      on: true, title: 'Chapter Scoreboard',
+      rows: [
+        { chapter: 'Neptune', members: '', referrals: '', business: '' },
+        { chapter: 'Fortune', members: '', referrals: '', business: '' },
+        { chapter: 'Genesis', members: '', referrals: '', business: '' },
+        { chapter: 'Sharks', members: '', referrals: '', business: '' }
+      ]
+    },
+    gallery: { on: true, title: 'Glimpses From Our Meetings', captions: ['', '', '', ''] },
+    spotlight: {
+      on: true, title: 'Member Spotlight', name: 'Member Name', business: 'Business Name · Category', chapter: 'Neptune',
+      story: 'Share how this member’s business grew through referrals: the client they served, who referred them and what it meant for their business.'
+    },
+    thanks: { on: true, title: 'Thank You for Closed Business', rows: [{ from: 'Member Name', to: 'Member Name', amount: '₹50,000' }] },
+    newMembers: {
+      on: true, title: 'Welcome Our New Members',
+      rows: [
+        { name: 'New Member Name', category: 'Chartered Accountant', chapter: 'Neptune' },
+        { name: 'New Member Name', category: 'Interior Designer', chapter: 'Fortune' }
+      ]
+    },
+    birthdays: { on: true, title: 'Happy Birthday', month: String(now.getMonth() + 1), wish: 'Warm wishes to our members celebrating this month.' },
+    events: {
+      on: true, title: 'Upcoming Events', rsvp: true,
+      rows: [
+        { date: addDays(10), title: 'Weekly Chapter Meeting', time: '7:30 AM', venue: 'Venue, Gandhidham', link: '' },
+        { date: addDays(17), title: 'Visitors’ Day', time: '7:30 AM', venue: 'Venue, Gandhidham', link: '' },
+        { date: addDays(24), title: 'Member Success Program Training', time: '10:00 AM', venue: 'Venue, Bhuj', link: '' }
+      ]
+    },
+    awards: {
+      on: true, title: 'Applause & Recognition',
+      rows: [
+        { award: 'Notable Networker', winner: 'Member Name' },
+        { award: 'Most Referrals Given', winner: 'Member Name' },
+        { award: 'Highest Business Given (TYFCB)', winner: 'Member Name' }
+      ]
+    },
+    tip: {
+      on: true, title: 'Education Slot',
+      text: 'A great referral starts with a great one-to-one. Before your next one, write down the exact client you want to meet. The more specific you are, the easier it is for others to refer you.',
+      by: 'BNI Kutch Education Team'
+    },
+    cta: { on: true, text: 'Know a business owner who should be in the room?', button: 'Invite a Visitor', url: 'https:\/\/bni-kutch.in' },
+    footer: {
+      address: 'Imperial Innoventures, Shop No. 5, Ground Floor, Plot No. 231, Ratnakala Arcade, Ward 12/B, Gandhidham, Kutch 370201',
+      website: 'https:\/\/bni-kutch.in',
+      facebook: 'https:\/\/www.facebook.com\/bnikutch\/',
+      email: ''
+    }
+  };
+}
+
+function keepSettings(c, current) {
+  c.images.logo = current.images.logo;
+  c.footer = copy(current.footer);
+  c.replyTo = current.replyTo;
+  c.senderName = current.senderName;
+  return c;
+}
+
+function blankContent(current) {
+  var c = keepSettings(defaultContent(), current);
+  c.order = current.order.slice();
+  c.headline = ''; c.subheadline = '';
+  c.message.body = ''; c.message.signName = '';
+  c.stats.items.forEach(function (i) { i.value = ''; });
+  c.chapters.rows = [{ chapter: '', members: '', referrals: '', business: '' }];
+  c.spotlight.name = ''; c.spotlight.business = ''; c.spotlight.chapter = ''; c.spotlight.story = '';
+  c.thanks.rows = [{ from: '', to: '', amount: '' }];
+  c.newMembers.rows = [{ name: '', category: '', chapter: '' }];
+  c.events.rows = [{ date: '', title: '', time: '', venue: '', link: '' }];
+  c.awards.rows.forEach(function (r) { r.winner = ''; });
+  c.tip.text = ''; c.tip.by = '';
+  return c;
+}
+
+/* Sections added in newer versions slot into their usual place in an older draft. */
+function fixOrder(c) {
+  var order = c.order.filter(function (id, i) { return SECTION_IDS.indexOf(id) >= 0 && c.order.indexOf(id) === i; });
+  SECTION_IDS.forEach(function (id, i) {
+    if (order.indexOf(id) >= 0) return;
+    order.splice(i ? order.indexOf(SECTION_IDS[i - 1]) + 1 : 0, 0, id);
+  });
+  c.order = order;
+  return c;
+}
+
+function emailDocument(title, preheader, body, mode) {
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only">' +
+    (mode === 'send' ? '' : '<base target="_blank">') +
+    '<title>' + esc(title) + '</title><style>body{margin:0;padding:0;background:#F2F2F2;}img{border:0;}' +
+    '*{-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
+    '@media only screen and (max-width:620px){.container{width:100% !important;}.px{padding-left:20px !important;padding-right:20px !important;}' +
+    '.stack{display:block !important;width:auto !important;}.h1{font-size:24px !important;line-height:30px !important;}}' +
+    '@media print{body,.outer{background:#FFFFFF !important;}tr{break-inside:avoid;page-break-inside:avoid;}}</style></head>' +
+    '<body style="margin:0;padding:0;background:#F2F2F2;">' +
+    '<div style="display:none;max-height:0;overflow:hidden;opacity:0;">' + esc(preheader) + '</div>' +
+    table('class="outer" width="100%" bgcolor="#F2F2F2" style="background:#F2F2F2;"', '<tr><td align="center" style="padding:20px 8px;">' +
+      table('class="container" width="600" bgcolor="#FFFFFF" style="width:100%;max-width:600px;background:#FFFFFF;text-align:left;"',
+        '<tr><td height="6" bgcolor="#CF2030" style="height:6px;background:#CF2030;font-size:0;line-height:0;">&nbsp;</td></tr>' + body) +
+      '</td></tr>') +
+    '</body></html>';
+}
+
+/* Fill in any field missing from an older saved draft. */
+function withDefaults(def, saved) {
+  if (saved === undefined || saved === null) return def;
+  if (Array.isArray(def) || typeof def !== 'object') return saved;
+  var out = {};
+  Object.keys(def).forEach(function (k) { out[k] = withDefaults(def[k], saved[k]); });
+  return out;
+}
+
+/* ---------- the email itself (tables and inline styles, so Gmail and Outlook agree) ---------- */
+function para(text, style) {
+  return String(text || '').split(/\n\s*\n/).filter(function (s) { return s.trim(); })
+    .map(function (s) { return '<p style="' + style + '">' + esc(s.trim()).replace(/\n/g, '<br>') + '</p>'; }).join('');
+}
+function table(attrs, rows) {
+  return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" ' + attrs + '>' + rows + '</table>';
+}
+function redSquare(w, h) {
+  return table('', '<tr><td width="' + w + '" height="' + h + '" bgcolor="#CF2030" style="width:' + w + 'px;height:' + h + 'px;background:#CF2030;font-size:0;line-height:0;">&nbsp;</td></tr>');
+}
+function heading(t) {
+  if (!t) return '';
+  return redSquare(36, 4) + '<h2 style="margin:10px 0 14px;font-family:' + FONT + ';font-size:19px;line-height:25px;font-weight:bold;color:#000000;">' + esc(t) + '</h2>';
+}
+function block(id, inner) {
+  return '<tr><td id="sec-' + id + '" class="px" style="padding:30px 36px 0;font-family:' + FONT + ';font-size:15px;line-height:23px;color:#222222;">' + inner + '</td></tr>';
+}
+
+function secHeader(c, src, logos) {
+  return '<tr><td class="px" style="padding:22px 36px 20px;">' + table('width="100%"',
+    '<tr><td valign="middle"><img src="' + src('logo', c.images.logo || logos.color) + '" width="124" alt="BNI Kutch" style="display:block;width:124px;height:auto;"></td>' +
+    '<td valign="middle" align="right" style="font-family:' + FONT + ';color:#64666A;">' +
+    '<div style="font-size:14px;line-height:18px;font-weight:bold;letter-spacing:3px;">NEWSLETTER</div>' +
+    '<div style="font-size:13px;line-height:18px;">' + esc(c.issue) + '</div></td></tr>') + '</td></tr>';
+}
+
+function secHero(c, src) {
+  var out = '';
+  if (c.headline || c.subheadline) {
+    out += '<tr><td id="sec-hero" class="px" bgcolor="#CF2030" style="background:#CF2030;padding:32px 36px;font-family:' + FONT + ';color:#FFFFFF;">' +
+      '<h1 class="h1" style="margin:0;font-size:29px;line-height:36px;font-weight:bold;color:#FFFFFF;">' + esc(c.headline) + '</h1>' +
+      (c.subheadline ? '<p style="margin:10px 0 0;font-size:15px;line-height:22px;color:#FFFFFF;">' + esc(c.subheadline) + '</p>' : '') +
+      '</td></tr>';
+  }
+  if (c.images.banner) {
+    out += '<tr><td><img src="' + src('banner', c.images.banner) + '" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;"></td></tr>';
+  }
+  return out;
+}
+
+function secMessage(c, src, info) {
+  var m = c.message;
+  if (!m.on || (!m.body && !m.signName)) return '';
+  var greet = info.greetInMessage && c.greeting ? '<p style="margin:0 0 12px;">' + esc(c.greeting) + '</p>' : '';
+  var sign = '';
+  if (m.signName) {
+    var photo = c.images.signer
+      ? '<td valign="middle" style="padding-right:12px;"><img src="' + src('signer', c.images.signer) + '" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:28px;"></td>'
+      : '';
+    sign = table('style="margin-top:6px;"', '<tr>' + photo + '<td valign="middle" style="font-family:' + FONT + ';font-size:14px;line-height:20px;"><b style="color:#000000;">' +
+      esc(m.signName) + '</b><br><span style="color:#64666A;">' + esc(m.signTitle) + '</span></td></tr>');
+  }
+  return block('message', heading(m.title) + greet + para(m.body, 'margin:0 0 12px;') + sign);
+}
+
+function secGallery(c, src) {
+  var s = c.gallery;
+  var shots = [1, 2, 3, 4].map(function (n) { return { key: 'gallery' + n, data: c.images['gallery' + n], caption: s.captions[n - 1] }; })
+    .filter(function (x) { return x.data; });
+  if (!s.on || !shots.length) return '';
+  function cell(x, pos) {
+    var padding = pos === 'left' ? '0 5px 12px 0' : pos === 'right' ? '0 0 12px 5px' : '0 0 12px 0';
+    return '<td ' + (pos === 'full' ? 'colspan="2"' : 'width="50%"') + ' valign="top" style="padding:' + padding + ';">' +
+      '<img src="' + src(x.key, x.data) + '" width="' + (pos === 'full' ? 528 : 259) + '" alt="' + esc(x.caption) + '" style="display:block;width:100%;height:auto;">' +
+      (x.caption ? '<div style="font-family:' + FONT + ';font-size:12px;line-height:17px;color:#64666A;padding-top:5px;">' + esc(x.caption) + '</div>' : '') + '</td>';
+  }
+  var rows = '';
+  for (var n = 0; n < shots.length; n += 2) {
+    rows += '<tr>' + (shots[n + 1] ? cell(shots[n], 'left') + cell(shots[n + 1], 'right') : cell(shots[n], 'full')) + '</tr>';
+  }
+  return block('gallery', heading(s.title) + table('width="100%"', rows));
+}
+
+function secThanks(c) {
+  var s = c.thanks;
+  var list = s.rows.filter(function (r) { return r.from && r.to; });
+  if (!s.on || !list.length) return '';
+  var cell = 'padding:11px 0;border-bottom:1px solid #E3E3E5;font-family:' + FONT + ';line-height:20px;';
+  var rows = list.map(function (r) {
+    return '<tr><td style="' + cell + 'font-size:14px;color:#222222;"><b style="color:#000000;">' + esc(r.from) + '</b> thanked <b style="color:#000000;">' + esc(r.to) + '</b></td>' +
+      '<td align="right" style="' + cell + 'padding-left:12px;font-size:16px;font-weight:bold;color:#CF2030;white-space:nowrap;">' + esc(r.amount) + '</td></tr>';
+  }).join('');
+  return block('thanks', heading(s.title) + table('width="100%"', rows));
+}
+
+function secBirthdays(c, src, info) {
+  var s = c.birthdays;
+  var list = birthdayList(c, info.members);
+  if (!s.on || !list.length) return '';
+  function person(m) {
+    var b = parseBirthday(m.birthday);
+    var date = table('width="46"', '<tr><td align="center" bgcolor="#F2F2F2" style="background:#F2F2F2;border-top:3px solid #CF2030;width:46px;padding:5px 0;font-family:' + FONT + ';">' +
+      '<div style="font-size:17px;line-height:19px;font-weight:bold;color:#000000;">' + b.d + '</div>' +
+      '<div style="font-size:10px;line-height:12px;font-weight:bold;color:#64666A;">' + MONTHS[b.m - 1].slice(0, 3).toUpperCase() + '</div></td></tr>');
+    return table('width="100%"', '<tr><td width="58" valign="top" style="padding:0 0 10px;">' + date + '</td>' +
+      '<td valign="middle" style="padding:0 6px 10px 0;font-family:' + FONT + ';font-size:14px;line-height:19px;"><b style="color:#000000;">' + esc(m.name) + '</b>' +
+      (m.chapter ? '<br><span style="font-size:12px;color:#64666A;">' + esc(m.chapter) + '</span>' : '') + '</td></tr>');
+  }
+  var rows = '';
+  for (var n = 0; n < list.length; n += 2) {
+    rows += '<tr><td class="stack" width="50%" valign="top">' + person(list[n]) + '</td><td class="stack" width="50%" valign="top">' + (list[n + 1] ? person(list[n + 1]) : '') + '</td></tr>';
+  }
+  return block('birthdays', heading(s.title) + (s.wish ? '<p style="margin:0 0 14px;">' + esc(s.wish) + '</p>' : '') + table('width="100%"', rows));
+}
+
+function secStats(c) {
+  var s = c.stats;
+  var items = s.items.filter(function (i) { return i.value; });
+  if (!s.on || !items.length) return '';
+  function tile(i, pos) {
+    var padding = pos === 'left' ? '0 5px 10px 0' : pos === 'right' ? '0 0 10px 5px' : '0 0 10px 0';
+    return '<td ' + (pos === 'full' ? 'colspan="2"' : 'width="50%"') + ' valign="top" style="padding:' + padding + ';">' + table('width="100%"',
+      '<tr><td bgcolor="#F2F2F2" style="background:#F2F2F2;border-left:4px solid #CF2030;padding:14px 12px 14px 16px;font-family:' + FONT + ';">' +
+      '<div style="font-size:26px;line-height:32px;font-weight:bold;color:#CF2030;">' + esc(i.value) + '</div>' +
+      '<div style="font-size:12px;line-height:17px;color:#64666A;">' + esc(i.label) + '</div></td></tr>') + '</td>';
+  }
+  var rows = '';
+  for (var n = 0; n < items.length; n += 2) {
+    rows += '<tr>' + (items[n + 1] ? tile(items[n], 'left') + tile(items[n + 1], 'right') : tile(items[n], 'full')) + '</tr>';
+  }
+  return block('stats', heading(s.title) + table('width="100%"', rows));
+}
+
+function secChapters(c) {
+  var s = c.chapters;
+  var list = s.rows.filter(function (r) { return r.chapter; });
+  if (!s.on || !list.length) return '';
+  function th(t, align) {
+    return '<th align="' + align + '" bgcolor="#64666A" style="background:#64666A;padding:9px 10px;font-family:' + FONT + ';font-size:12px;line-height:16px;color:#FFFFFF;">' + t + '</th>';
+  }
+  function td(t, align, bold) {
+    return '<td align="' + align + '" style="padding:10px;border-bottom:1px solid #E3E3E5;font-family:' + FONT + ';font-size:14px;line-height:19px;' +
+      (bold ? 'font-weight:bold;color:#000000;' : 'color:#222222;') + '">' + esc(t || '–') + '</td>';
+  }
+  var rows = '<tr>' + th('Chapter', 'left') + th('Members', 'right') + th('Referrals', 'right') + th('Business', 'right') + '</tr>' +
+    list.map(function (r) { return '<tr>' + td(r.chapter, 'left', true) + td(r.members, 'right') + td(r.referrals, 'right') + td(r.business, 'right', true) + '</tr>'; }).join('');
+  return block('chapters', heading(s.title) + '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">' + rows + '</table>');
+}
+
+function secSpotlight(c, src) {
+  var s = c.spotlight;
+  if (!s.on || !s.name) return '';
+  var picture = c.images.spotlight
+    ? '<img src="' + src('spotlight', c.images.spotlight) + '" width="120" height="120" alt="' + esc(s.name) + '" style="display:block;width:120px;height:120px;border-radius:8px;">'
+    : table('width="120"', '<tr><td width="120" height="120" align="center" valign="middle" bgcolor="#CF2030" style="width:120px;height:120px;background:#CF2030;border-radius:8px;font-family:' + FONT + ';font-size:38px;font-weight:bold;color:#FFFFFF;">' + esc(initials(s.name)) + '</td></tr>');
+  return block('spotlight', heading(s.title) + table('width="100%" bgcolor="#F2F2F2" style="background:#F2F2F2;"',
+    '<tr><td class="stack" width="138" valign="top" style="padding:18px 0 18px 18px;">' + picture + '</td>' +
+    '<td class="stack" valign="top" style="padding:18px;font-family:' + FONT + ';">' +
+    '<div style="font-size:18px;line-height:23px;font-weight:bold;color:#000000;">' + esc(s.name) + '</div>' +
+    '<div style="font-size:13px;line-height:19px;color:#64666A;">' + esc(s.business) + '</div>' +
+    (s.chapter ? '<div style="font-size:12px;line-height:18px;font-weight:bold;color:#CF2030;">' + esc(s.chapter) + '</div>' : '') +
+    para(s.story, 'margin:8px 0 0;font-size:14px;line-height:21px;color:#222222;') + '</td></tr>'));
+}
+
+function secNewMembers(c) {
+  var s = c.newMembers;
+  var list = s.rows.filter(function (r) { return r.name; });
+  if (!s.on || !list.length) return '';
+  var rows = list.map(function (r) {
+    return '<tr><td width="20" valign="top" style="padding-top:7px;">' + redSquare(8, 8) + '</td>' +
+      '<td style="padding:0 0 10px;font-family:' + FONT + ';font-size:14px;line-height:21px;color:#222222;"><b style="color:#000000;">' + esc(r.name) + '</b>' +
+      (r.category ? ' &mdash; ' + esc(r.category) : '') +
+      (r.chapter ? '<br><span style="font-size:12px;color:#64666A;">' + esc(r.chapter) + '</span>' : '') + '</td></tr>';
+  }).join('');
+  return block('newMembers', heading(s.title) + table('width="100%"', rows));
+}
+
+function secEvents(c, src, info) {
+  var s = c.events;
+  var list = s.rows.filter(function (r) { return r.title; });
+  if (!s.on || !list.length) return '';
+  var rows = list.map(function (r) {
+    var d = parseDate(r.date);
+    var big = d ? d.getDate() : 'TBA';
+    var small = d ? MONTHS[d.getMonth()].slice(0, 3).toUpperCase() : '';
+    var meta = [d ? DAYS[d.getDay()] : '', r.time, r.venue].filter(Boolean).map(esc).join(' &middot; ');
+    var box = table('width="60"', '<tr><td align="center" bgcolor="#CF2030" style="background:#CF2030;width:60px;padding:8px 0;font-family:' + FONT + ';color:#FFFFFF;">' +
+      '<div style="font-size:' + (d ? 22 : 15) + 'px;line-height:24px;font-weight:bold;">' + big + '</div>' +
+      (small ? '<div style="font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1px;">' + small + '</div>' : '') + '</td></tr>');
+    var rsvp = '';
+    if (s.rsvp) {
+      rsvp = safeUrl(r.link) || (info.replyTo ? 'mailto:' + info.replyTo + '?subject=' + encodeURIComponent('RSVP: ' + r.title) +
+        '&body=' + encodeURIComponent('Yes, I will attend ' + r.title + '.') : '');
+    }
+    return '<tr><td width="76" valign="top" style="padding:0 0 14px;">' + box + '</td>' +
+      '<td valign="middle" style="padding:0 0 14px;font-family:' + FONT + ';font-size:15px;line-height:21px;"><b style="color:#000000;">' + esc(r.title) + '</b>' +
+      (meta ? '<br><span style="font-size:13px;color:#64666A;">' + meta + '</span>' : '') +
+      (rsvp ? '<br><a href="' + esc(rsvp) + '" style="display:inline-block;margin-top:5px;padding:3px 14px;border:1px solid #CF2030;border-radius:4px;font-size:12px;line-height:18px;font-weight:bold;color:#CF2030;text-decoration:none;">RSVP</a>' : '') +
+      '</td></tr>';
+  }).join('');
+  return block('events', heading(s.title) + table('width="100%"', rows));
+}
+
+/* The newsletter as headed lists, used for the plain text email and the WhatsApp summary. */
+function outline(c) {
+  var found = {};
+  function put(id, title, lines) { if (c[id].on && lines.length) found[id] = { id: id, title: title, lines: lines }; }
+  function date(r) { var d = parseDate(r.date); return d ? DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3) : 'Date TBA'; }
+  put('message', c.message.title, c.message.body ? [c.message.body].concat(c.message.signName ? [c.message.signName + ', ' + c.message.signTitle] : []) : []);
+  put('stats', c.stats.title, c.stats.items.filter(function (i) { return i.value; }).map(function (i) { return i.label + ': ' + i.value; }));
+  put('chapters', c.chapters.title, c.chapters.rows.filter(function (r) { return r.chapter; }).map(function (r) {
+    return r.chapter + ': ' + [r.members && r.members + ' members', r.referrals && r.referrals + ' referrals', r.business].filter(Boolean).join(', ');
+  }));
+  put('spotlight', c.spotlight.title, c.spotlight.name ? [c.spotlight.name + ' | ' + c.spotlight.business, c.spotlight.story] : []);
+  put('thanks', c.thanks.title, c.thanks.rows.filter(function (r) { return r.from && r.to; }).map(function (r) { return r.from + ' thanked ' + r.to + (r.amount ? ' (' + r.amount + ')' : ''); }));
+  put('newMembers', c.newMembers.title, c.newMembers.rows.filter(function (r) { return r.name; }).map(function (r) { return [r.name, r.category, r.chapter].filter(Boolean).join(', '); }));
+  put('birthdays', c.birthdays.title, birthdayList(c, state.members).map(function (m) { var b = parseBirthday(m.birthday); return b.d + ' ' + MONTHS[b.m - 1].slice(0, 3) + ': ' + m.name; }));
+  put('events', c.events.title, c.events.rows.filter(function (r) { return r.title; }).map(function (r) { return [date(r), r.time, r.title, r.venue].filter(Boolean).join(', '); }));
+  put('awards', c.awards.title, c.awards.rows.filter(function (r) { return r.winner; }).map(function (r) { return r.award + ': ' + r.winner; }));
+  put('tip', c.tip.title, c.tip.text ? [c.tip.text] : []);
+  put('cta', c.cta.text, safeUrl(c.cta.url) ? [c.cta.button + ': ' + safeUrl(c.cta.url)] : []);
+  return c.order.map(function (id) { return found[id]; }).filter(Boolean);
+}
+
+function secAwards(c) {
+  var s = c.awards;
+  var list = s.rows.filter(function (r) { return r.winner; });
+  if (!s.on || !list.length) return '';
+  var rows = list.map(function (r) {
+    var cell = 'padding:11px 0;border-bottom:1px solid #E3E3E5;font-family:' + FONT + ';line-height:20px;';
+    return '<tr><td style="' + cell + 'font-size:13px;color:#64666A;">' + esc(r.award) + '</td>' +
+      '<td align="right" style="' + cell + 'padding-left:12px;font-size:15px;font-weight:bold;color:#000000;">' + esc(r.winner) + '</td></tr>';
+  }).join('');
+  return block('awards', heading(s.title) + table('width="100%"', rows));
+}
+
+function secTip(c) {
+  var s = c.tip;
+  if (!s.on || !s.text) return '';
+  return block('tip', heading(s.title) + table('width="100%"',
+    '<tr><td bgcolor="#F2F2F2" style="background:#F2F2F2;border-left:4px solid #CF2030;padding:18px 20px;font-family:' + FONT + ';">' +
+    '<div style="font-size:15px;line-height:23px;font-style:italic;color:#222222;">&ldquo;' + esc(s.text) + '&rdquo;</div>' +
+    (s.by ? '<div style="font-size:12px;line-height:17px;color:#64666A;padding-top:8px;">&mdash; ' + esc(s.by) + '</div>' : '') + '</td></tr>'));
+}
+
+function secCta(c) {
+  var s = c.cta;
+  var url = safeUrl(s.url);
+  if (!s.on || (!s.text && !(s.button && url))) return '';
+  var button = s.button && url
+    ? table('align="center" style="margin:16px auto 0;"', '<tr><td bgcolor="#CF2030" style="background:#CF2030;border-radius:4px;"><a href="' + esc(url) + '" style="display:inline-block;padding:13px 30px;font-family:' + FONT + ';font-size:15px;line-height:18px;font-weight:bold;color:#FFFFFF;text-decoration:none;">' + esc(s.button) + '</a></td></tr>')
+    : '';
+  return '<tr><td id="sec-cta" class="px" style="padding:30px 36px 0;">' + table('width="100%"',
+    '<tr><td align="center" bgcolor="#000000" style="background:#000000;padding:26px 22px;font-family:' + FONT + ';text-align:center;">' +
+    '<div style="font-size:17px;line-height:24px;font-weight:bold;color:#FFFFFF;">' + esc(s.text) + '</div>' + button + '</td></tr>') + '</td></tr>';
+}
+
+function secFooter(c, src, logos, web) {
+  var f = c.footer;
+  var link = 'color:#FFFFFF;text-decoration:underline;';
+  var links = [];
+  if (safeUrl(f.website)) links.push('<a href="' + esc(safeUrl(f.website)) + '" style="' + link + '">' + esc(prettyUrl(safeUrl(f.website))) + '</a>');
+  if (safeUrl(f.facebook)) links.push('<a href="' + esc(safeUrl(f.facebook)) + '" style="' + link + '">Facebook</a>');
+  if (EMAIL_RE.test(f.email)) links.push('<a href="mailto:' + esc(f.email) + '" style="' + link + '">' + esc(f.email) + '</a>');
+  return '<tr><td height="34" style="height:34px;font-size:0;line-height:0;">&nbsp;</td></tr>' +
+    '<tr><td id="sec-footer" class="px" align="center" bgcolor="#64666A" style="background:#64666A;padding:28px 36px;font-family:' + FONT + ';color:#FFFFFF;text-align:center;">' +
+    '<img src="' + src('logowhite', logos.white) + '" width="88" alt="BNI Kutch" style="display:block;margin:0 auto;width:88px;height:auto;">' +
+    '<div style="font-size:16px;line-height:22px;font-weight:bold;padding-top:16px;">Givers Gain&reg;</div>' +
+    '<div style="font-size:12px;line-height:18px;color:#EDEDEE;padding-top:4px;">Building Relationships &middot; Lifelong Learning &middot; Traditions + Innovation<br>Positive Attitude &middot; Accountability &middot; Recognition</div>' +
+    (f.address ? '<div style="font-size:12px;line-height:18px;padding-top:14px;">' + esc(f.address) + '</div>' : '') +
+    (links.length ? '<div style="font-size:13px;line-height:20px;padding-top:8px;">' + links.join(' &nbsp;|&nbsp; ') + '</div>' : '') +
+    '<div style="font-size:11px;line-height:17px;color:#E2E2E4;padding-top:16px;">Changing the Way the World Does Business&reg;' +
+    (web ? '' : '<br>You are receiving this because you are a member of BNI Kutch. To stop these emails, reply with &ldquo;Unsubscribe&rdquo;.') + '</div>' +
+    '</td></tr>';
+}
+
+/* mode preview: pictures stay in the page.
+   mode send (email) and web (home page): pictures are kept apart and referenced by cid. */
+function renderEmail(c, mode) {
+  var images = {};
+  function src(key, data) {
+    if (mode === 'preview') return data;
+    images[key] = data;
+    return 'cid:' + key;
+  }
+  var sections = {
+    message: secMessage, stats: secStats, chapters: secChapters, gallery: secGallery, spotlight: secSpotlight, thanks: secThanks,
+    newMembers: secNewMembers, birthdays: secBirthdays, events: secEvents, awards: secAwards, tip: secTip, cta: secCta
+  };
+  var info = {
+    members: state.members,
+    replyTo: c.replyTo.trim() || state.me,
+    greetInMessage: c.order[0] === 'message' && c.message.on && !!(c.message.body || c.message.signName)
+  };
+  var greeting = info.greetInMessage || !c.greeting ? '' : block('greeting', '<p style="margin:0;">' + esc(c.greeting) + '</p>');
+  var body = secHeader(c, src, LOGOS) + secHero(c, src) + greeting +
+    c.order.map(function (id) { return sections[id](c, src, info); }).join('') +
+    /* the server fills in the link, or drops this row when the newsletter is not on the home page */
+    (mode === 'send' ? '[[online]]<tr><td class="px" align="center" style="padding:26px 36px 0;font-family:' + FONT + ';font-size:13px;line-height:20px;">' +
+      '<a href="{online}" style="color:#CF2030;font-weight:bold;">Read this newsletter online</a></td></tr>[[/online]]' : '') +
+    secFooter(c, src, LOGOS, mode === 'web');
+  var html = emailDocument(c.subject, c.preheader, body, mode);
+  if (mode === 'web') html = html.replace(/\{name\}/gi, 'Member');
+  return { html: html, images: images };
+}
+
+function renderText(c) {
+  var out = ['BNI Kutch Newsletter | ' + c.issue, '', c.headline, c.subheadline, '', c.greeting];
+  outline(c).forEach(function (s) { out = out.concat(['', s.id === 'cta' ? s.title : String(s.title).toUpperCase()], s.lines); });
+  out.push('', '[[online]]Read this newsletter online: {online}[[/online]]', '', 'Givers Gain® | BNI Kutch', c.footer.address, c.footer.website, 'To stop these emails, reply with "Unsubscribe".');
+  return out.join('\n').replace(/\n{3,}/g, '\n\n');
+}
+
+function renderWhatsApp(c) {
+  var plain = { message: true, tip: true, spotlight: true, cta: true };
+  var out = ['*BNI Kutch* | ' + c.issue, '', c.headline ? '*' + c.headline + '*' : '', c.subheadline];
+  outline(c).forEach(function (s) {
+    out.push('', s.title ? '*' + String(s.title).trim() + '*' : '');
+    s.lines.forEach(function (line) { out.push((plain[s.id] ? '' : '• ') + line); });
+  });
+  var issue = linkedIssue();
+  if (issue && issue.visible && memberLink(issue.id)) out.push('', 'Read the full newsletter:', memberLink(issue.id));
+  out.push('', '_Givers Gain®_', c.footer.website);
+  return out.join('\n').replace(/\{name\}/gi, 'Member').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/* ---------- editor form ---------- */
+var FORM = [
+  { id: 'basics', title: 'Subject & sender', fields: [
+    { path: 'subject', label: 'Subject line' },
+    { path: 'preheader', label: 'Inbox preview text', hint: 'The grey line shown next to the subject in the inbox.' },
+    { path: 'issue', label: 'Issue / month', half: true },
+    { path: 'senderName', label: 'Sender name', half: true },
+    { path: 'replyTo', label: 'Replies and RSVPs go to', type: 'email', ph: 'Leave empty to use your own email' },
+    { type: 'attach', label: 'Attach a file (optional)' }
+  ] },
+  { id: 'hero', title: 'Headline, banner & logo', fields: [
+    { path: 'headline', label: 'Headline' },
+    { path: 'subheadline', label: 'Line under the headline' },
+    { path: 'greeting', label: 'Greeting', hint: 'Type {name} where each member’s own name should appear.' },
+    { type: 'image', key: 'banner', label: 'Banner photo (optional)' },
+    { type: 'image', key: 'logo', label: 'Logo', hint: 'BNI Kutch logo is built in. Upload your official region logo to replace it.' }
+  ] },
+  { id: 'message', title: 'Message', toggle: true, fields: [
+    { path: 'message.title', label: 'Section title' },
+    { path: 'message.body', label: 'Message', type: 'textarea', rows: 7 },
+    { path: 'message.signName', label: 'Signed by', half: true },
+    { path: 'message.signTitle', label: 'Designation', half: true },
+    { type: 'image', key: 'signer', label: 'Photo of sender (optional)' }
+  ] },
+  { id: 'stats', title: 'This month in numbers', toggle: true, fields: [
+    { path: 'stats.title', label: 'Section title' },
+    { type: 'rows', path: 'stats.items', add: 'Add number', max: 20, cols: [['value', 'Number'], ['label', 'What it counts']] }
+  ] },
+  { id: 'chapters', title: 'Chapter scoreboard', toggle: true, fields: [
+    { path: 'chapters.title', label: 'Section title' },
+    { type: 'rows', path: 'chapters.rows', add: 'Add chapter', cols: [['chapter', 'Chapter'], ['members', 'Members'], ['referrals', 'Referrals'], ['business', 'Business (₹)']] }
+  ] },
+  { id: 'gallery', title: 'Photo gallery', toggle: true, fields: [
+    { path: 'gallery.title', label: 'Section title', hint: 'The section appears once you add a photo.' },
+    { type: 'image', key: 'gallery1', label: 'Photo 1' }, { path: 'gallery.captions.0', label: 'Caption 1' },
+    { type: 'image', key: 'gallery2', label: 'Photo 2' }, { path: 'gallery.captions.1', label: 'Caption 2' },
+    { type: 'image', key: 'gallery3', label: 'Photo 3' }, { path: 'gallery.captions.2', label: 'Caption 3' },
+    { type: 'image', key: 'gallery4', label: 'Photo 4' }, { path: 'gallery.captions.3', label: 'Caption 4' }
+  ] },
+  { id: 'spotlight', title: 'Member spotlight', toggle: true, fields: [
+    { path: 'spotlight.title', label: 'Section title' },
+    { path: 'spotlight.name', label: 'Member name' },
+    { path: 'spotlight.business', label: 'Business & category', half: true },
+    { path: 'spotlight.chapter', label: 'Chapter', half: true },
+    { path: 'spotlight.story', label: 'Story', type: 'textarea', rows: 4 },
+    { type: 'image', key: 'spotlight', label: 'Member photo' }
+  ] },
+  { id: 'thanks', title: 'Thank you for closed business', toggle: true, fields: [
+    { path: 'thanks.title', label: 'Section title' },
+    { type: 'rows', path: 'thanks.rows', add: 'Add thank you', cols: [['from', 'Who got the business'], ['to', 'Who referred it'], ['amount', 'Amount (₹)']] }
+  ] },
+  { id: 'newMembers', title: 'New members', toggle: true, fields: [
+    { path: 'newMembers.title', label: 'Section title' },
+    { type: 'rows', path: 'newMembers.rows', add: 'Add new member', cols: [['name', 'Name'], ['category', 'Category'], ['chapter', 'Chapter']] }
+  ] },
+  { id: 'birthdays', title: 'Birthdays', toggle: true, fields: [
+    { path: 'birthdays.title', label: 'Section title' },
+    { path: 'birthdays.month', label: 'Show birthdays in', type: 'select', hint: 'Names come from the Birthday column in your member list.' },
+    { path: 'birthdays.wish', label: 'Wish line' }
+  ] },
+  { id: 'events', title: 'Upcoming events', toggle: true, fields: [
+    { path: 'events.title', label: 'Section title' },
+    { type: 'check', path: 'events.rsvp', label: 'Add an RSVP button. It opens a ready reply email, or your form link.' },
+    { type: 'rows', path: 'events.rows', add: 'Add event', cols: [['date', 'Date', 'date'], ['time', 'Time'], ['title', 'Event name'], ['venue', 'Venue'], ['link', 'Form link (optional)']] }
+  ] },
+  { id: 'awards', title: 'Recognition & awards', toggle: true, fields: [
+    { path: 'awards.title', label: 'Section title' },
+    { type: 'rows', path: 'awards.rows', add: 'Add award', cols: [['award', 'Award'], ['winner', 'Winner']] }
+  ] },
+  { id: 'tip', title: 'Education slot', toggle: true, fields: [
+    { path: 'tip.title', label: 'Section title' },
+    { path: 'tip.text', label: 'Tip', type: 'textarea', rows: 3 },
+    { path: 'tip.by', label: 'By' }
+  ] },
+  { id: 'cta', title: 'Invite button', toggle: true, fields: [
+    { path: 'cta.text', label: 'Line above the button' },
+    { path: 'cta.button', label: 'Button text', half: true },
+    { path: 'cta.url', label: 'Button link', half: true }
+  ] },
+  { id: 'footer', title: 'Footer', fields: [
+    { path: 'footer.address', label: 'Office address', type: 'textarea', rows: 2 },
+    { path: 'footer.website', label: 'Website' },
+    { path: 'footer.facebook', label: 'Facebook page' },
+    { path: 'footer.email', label: 'Contact email', type: 'email' }
+  ] }
+];
+
+function fieldHtml(f) {
+  if (f.type === 'rows') return '<div data-rows="' + f.path + '"></div>';
+  if (f.type === 'image') {
+    return '<div class="field"><span class="lbl">' + esc(f.label) + '</span><div class="imgfield" data-img="' + f.key + '"></div>' +
+      (f.hint ? '<div class="hint">' + esc(f.hint) + '</div>' : '') + '</div>';
+  }
+  if (f.type === 'attach') {
+    return '<div class="field"><span class="lbl">' + esc(f.label) + '</span><div data-attach></div><div class="hint">A PDF, photo or document up to 3 MB. It goes with this send and is not kept in drafts.</div></div>';
+  }
+  if (f.type === 'check') return '<label class="check"><input type="checkbox" data-check="' + f.path + '"><span>' + esc(f.label) + '</span></label>';
+  var id = 'f-' + f.path.replace(/\./g, '-');
+  var attrs = 'id="' + id + '" data-path="' + f.path + '" placeholder="' + esc(f.ph || '') + '"';
+  var input;
+  if (f.type === 'textarea') input = '<textarea ' + attrs + ' rows="' + f.rows + '"></textarea>';
+  else if (f.type === 'select') input = '<select ' + attrs + '>' + MONTHS.map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + '</option>'; }).join('') + '</select>';
+  else input = '<input type="' + (f.type || 'text') + '" ' + attrs + '>';
+  return '<div class="field"><label for="' + id + '">' + esc(f.label) + '</label>' + input + (f.hint ? '<div class="hint">' + esc(f.hint) + '</div>' : '') + '</div>';
+}
+
+function cardHtml(sec, open) {
+  var fields = '';
+  for (var i = 0; i < sec.fields.length; i++) {
+    var f = sec.fields[i];
+    if (f.half && sec.fields[i + 1] && sec.fields[i + 1].half) {
+      fields += '<div class="row2">' + fieldHtml(f) + fieldHtml(sec.fields[i + 1]) + '</div>';
+      i++;
+    } else fields += fieldHtml(f);
+  }
+  var controls = sec.toggle
+    ? '<span class="move"><button type="button" data-move="' + sec.id + '" data-dir="-1" title="Move this section up" aria-label="Move up">▲</button>' +
+      '<button type="button" data-move="' + sec.id + '" data-dir="1" title="Move this section down" aria-label="Move down">▼</button></span>' +
+      '<label class="switch" title="Show this section"><input type="checkbox" data-toggle="' + sec.id + '"><span class="slider"></span></label>'
+    : '';
+  return '<div class="card' + (open ? ' open' : '') + '" id="card-' + sec.id + '"><div class="card-head" data-card="' + sec.id + '" tabindex="0">' +
+    '<span class="chev">›</span><h3>' + esc(sec.title) + '</h3>' + controls + '</div><div class="card-body">' + fields + '</div></div>';
+}
+
+function buildEditor() {
+  var open = $$('#editor .card.open').map(function (c) { return c.id; });
+  var first = !$('#editor .card');
+  var byId = {};
+  FORM.forEach(function (s) { byId[s.id] = s; });
+  $('#editor').innerHTML = ['basics', 'hero'].concat(state.data.order, ['footer']).map(function (id) {
+    return cardHtml(byId[id], first ? id === 'basics' : open.indexOf('card-' + id) >= 0);
+  }).join('');
+}
+
+function renderAttachment() {
+  var a = state.attachment;
+  var box = $('[data-attach]');
+  if (!box) return;
+  box.innerHTML = '<div class="imgfield">' + (a ? '<b>' + esc(a.name) + '</b><span class="hint">' + Math.ceil(a.size / 1024) + ' KB</span>' : '') +
+    '<label class="btn small">' + (a ? 'Change file' : 'Choose file') + '<input type="file" data-file hidden></label>' +
+    (a ? '<button type="button" class="btn small" data-act="noFile">Remove</button>' : '') + '</div>';
+}
+
+function rowsSpec(path) {
+  var found = null;
+  FORM.forEach(function (s) { s.fields.forEach(function (f) { if (f.type === 'rows' && f.path === path) found = f; }); });
+  return found;
+}
+
+function renderRows(path) {
+  var spec = rowsSpec(path);
+  var list = getPath(state.data, path);
+  var html = list.map(function (row, i) {
+    var inputs = spec.cols.map(function (col) {
+      var p = path + '.' + i + '.' + col[0];
+      return '<input type="' + (col[2] || 'text') + '" data-path="' + p + '" value="' + esc(row[col[0]]) + '" placeholder="' + esc(col[1]) + '" aria-label="' + esc(col[1]) + '">';
+    }).join('');
+    return '<div class="rowitem"><div class="rowgrid">' + inputs + '</div><button type="button" class="x" title="Remove" data-remove="' + path + '" data-index="' + i + '">×</button></div>';
+  }).join('');
+  if (!spec.max || list.length < spec.max) {
+    html += '<div class="field"><button type="button" class="btn small" data-add="' + path + '">+ ' + esc(spec.add) + '</button></div>';
+  }
+  $('[data-rows="' + path + '"]').innerHTML = html;
+}
+
+function renderImageField(key) {
+  var data = state.data.images[key];
+  var shown = data || (key === 'logo' ? LOGOS.color : '');
+  $('[data-img="' + key + '"]').innerHTML =
+    (shown ? '<img class="thumb" alt="" src="' + shown + '">' : '<div class="thumb empty">No photo</div>') +
+    '<label class="btn small">' + (data ? 'Change' : 'Upload') + '<input type="file" accept="image/png,image/jpeg" data-upload="' + key + '" hidden></label>' +
+    (data ? '<button type="button" class="btn small" data-clear="' + key + '">Remove</button>' : '');
+}
+
+function fillEditor() {
+  $$('#editor [data-path]').forEach(function (el) {
+    if (!el.closest('[data-rows]')) el.value = getPath(state.data, el.dataset.path) || '';
+  });
+  $$('#editor [data-check]').forEach(function (el) { el.checked = !!getPath(state.data, el.dataset.check); });
+  $$('#editor [data-toggle]').forEach(function (el) {
+    el.checked = !!state.data[el.dataset.toggle].on;
+    $('#card-' + el.dataset.toggle).classList.toggle('off', !el.checked);
+  });
+  FORM.forEach(function (s) { s.fields.forEach(function (f) {
+    if (f.type === 'rows') renderRows(f.path);
+    if (f.type === 'image') renderImageField(f.key);
+  }); });
+  renderAttachment();
+}
+
+/* Shrink a chosen photo so emails stay light. */
+function readImage(file, key) {
+  return new Promise(function (resolve, reject) {
+    var reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = function () {
+      var img = new Image();
+      img.onerror = function () { reject(new Error('That file is not a picture I can read. Use JPG or PNG.')); };
+      img.onload = function () {
+        var sx = 0, sy = 0, sw = img.width, sh = img.height, w, h;
+        if (key === 'spotlight' || key === 'signer') {
+          var side = Math.min(sw, sh);
+          sx = (sw - side) / 2; sy = (sh - side) / 2; sw = side; sh = side;
+          w = h = Math.min(side, key === 'signer' ? 168 : 360);
+        } else if (key.indexOf('gallery') === 0) {
+          /* same 4 by 3 shape for every gallery photo */
+          if (sw * 3 > sh * 4) { sx = (sw - sh * 4 / 3) / 2; sw = sh * 4 / 3; }
+          else { sy = (sh - sw * 3 / 4) / 2; sh = sw * 3 / 4; }
+          w = Math.min(Math.round(sw), 600);
+          h = Math.round(w * 3 / 4);
+        } else {
+          w = Math.min(sw, key === 'logo' ? 420 : 1200);
+          h = Math.round(sh * w / sw);
+        }
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        if (key !== 'logo') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h); }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+        resolve(key === 'logo' ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------- preview ---------- */
+function previewName() {
+  var m = state.members.filter(function (x) { return x.active && x.name; })[0];
+  return m ? m.name : 'Member';
+}
+function updatePreview() {
+  if (!state.data) return;
+  var name = previewName();
+  var html = renderEmail(state.data, 'preview').html.replace(/\{name\}/gi, function () { return esc(name); });
+  $('#previewAs').textContent = 'Preview as ' + name + ' will see it';
+  var frame = $('#frame');
+  try {
+    var doc = frame.contentDocument;
+    if (frame.dataset.ready && doc && doc.body) {
+      doc.body.innerHTML = new DOMParser().parseFromString(html, 'text/html').body.innerHTML;
+      sizeFrame();
+      return;
+    }
+  } catch (e) { /* fall through to a full reload */ }
+  frame.onload = function () { frame.dataset.ready = '1'; sizeFrame(); };
+  frame.srcdoc = html;
+}
+function sizeFrame() {
+  var frame = $('#frame');
+  try {
+    var doc = frame.contentDocument;
+    var h = Math.ceil(doc.body.getBoundingClientRect().height);
+    if (h > 0) frame.style.height = h + 'px';
+    Array.prototype.forEach.call(doc.images, function (img) { if (!img.complete) img.onload = sizeFrame; });
+  } catch (e) { frame.style.height = '100%'; }
+}
+function scrollPreviewTo(id) {
+  try {
+    var scroller = $('#previewScroll'), frame = $('#frame');
+    if (id === 'basics') { scroller.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    var el = frame.contentDocument.getElementById('sec-' + (id === 'hero' ? 'hero' : id));
+    if (!el) return;
+    var top = frame.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop + el.getBoundingClientRect().top;
+    scroller.scrollTo({ top: Math.max(0, top - 16), behavior: 'smooth' });
+  } catch (e) { /* preview not ready */ }
+}
+
+var schedulePreview = debounce(updatePreview, 200);
+var scheduleLocalSave = debounce(function () {
+  if (!state.data) return;
+  try { localStorage.setItem(DRAFT_KEY, draftJson()); } catch (e) { /* storage unavailable */ }
+}, 800);
+function changed() { schedulePreview(); scheduleLocalSave(); }
+function draftJson() { return JSON.stringify({ savedAt: Date.now(), data: state.data }); }
+function pickDraft(serverJson) {
+  var best = null;
+  var candidates = [serverJson];
+  try { candidates.push(localStorage.getItem(DRAFT_KEY)); } catch (e) { /* storage unavailable */ }
+  candidates.forEach(function (json) {
+    try {
+      var d = JSON.parse(json);
+      if (d && d.data && (!best || d.savedAt > best.savedAt)) best = d;
+    } catch (e) { /* ignore a broken draft */ }
+  });
+  return best ? fixOrder(withDefaults(defaultContent(), best.data)) : defaultContent();
+}
+
+/* ---------- templates ---------- */
+function festivals() {
+  var now = new Date();
+  var year = now.getFullYear() + (now.getMonth() >= 9 ? 1 : 0);
+  return [
+    ['New Year', 'Happy New Year ' + year, 'May ' + year + ' bring you new connections, stronger relationships and plenty of referrals.'],
+    ['Uttarayan', 'Happy Uttarayan', 'May your business soar as high as the kites this Uttarayan.'],
+    ['Republic Day', 'Happy Republic Day', 'Saluting our nation and the entrepreneurs who help build it every day.'],
+    ['Holi', 'Happy Holi', 'May your life and your business be filled with the colours of joy and success.'],
+    ['Ashadhi Bij (Kutchi New Year)', 'Happy Kutchi New Year', 'On Ashadhi Bij, we wish you and your family a year of prosperity, good health and new beginnings.'],
+    ['Independence Day', 'Happy Independence Day', 'Celebrating the freedom to dream, to build and to grow together.'],
+    ['Navratri', 'Happy Navratri', 'May Maa Amba bless you and your family with happiness and prosperity.'],
+    ['Diwali', 'Happy Diwali', 'May the festival of lights bring prosperity to your home and your business.']
+  ];
+}
+
+function templateContent(kind, festival) {
+  var current = state.data;
+  if (kind === 'monthly') return keepSettings(defaultContent(), current);
+  var c = blankContent(current);
+  c.order = SECTION_IDS.slice();
+  SECTION_IDS.forEach(function (id) { c[id].on = false; });
+  c.message.on = true;
+  c.message.signName = current.message.signName || 'Your Name';
+  c.message.signTitle = current.message.signTitle;
+  c.images.signer = current.images.signer;
+  if (kind === 'visitors') {
+    c.subject = 'You’re invited: BNI Kutch Visitors’ Day';
+    c.preheader = 'Meet business owners who grow each other through referrals';
+    c.issue = 'Invitation';
+    c.headline = 'Visitors’ Day: You’re Invited';
+    c.subheadline = 'Meet business owners who grow each other through referrals';
+    c.message.title = 'Bring a Business Owner';
+    c.message.body = 'Our next Visitors’ Day is the perfect chance to introduce someone you trust to BNI Kutch. Invite a business owner whose category is open in your chapter.\n\nPress RSVP below and tell us who you are bringing.';
+    c.events.on = true;
+    c.events.title = 'Event Details';
+    c.events.rows = [{ date: addDays(14), title: 'BNI Kutch Visitors’ Day', time: '7:30 AM', venue: 'Venue, Gandhidham', link: '' }];
+    c.cta.on = true;
+    c.cta.button = 'Visit our website';
+  } else if (kind === 'festival') {
+    var f = festivals()[festival];
+    c.subject = f[1] + ' from BNI Kutch';
+    c.preheader = f[2];
+    c.issue = f[0];
+    c.headline = f[1];
+    c.subheadline = 'With warm wishes from the BNI Kutch family';
+    c.message.title = 'Warm Wishes';
+    c.message.body = f[2] + '\n\nThank you for being part of the BNI Kutch family. Here’s to many more referrals, relationships and results together.';
+  } else {
+    c.subject = 'BNI Kutch: Important announcement';
+    c.preheader = 'An important update for all members';
+    c.issue = 'Announcement';
+    c.headline = 'Important Announcement';
+    c.subheadline = 'Please read this update for all members';
+    c.message.title = 'Announcement';
+    c.message.body = 'Write your announcement here.';
+  }
+  return c;
+}
+
+function openTemplates() {
+  var cards = [
+    ['monthly', 'Monthly newsletter', 'Numbers, spotlight, events, birthdays and awards.'],
+    ['visitors', 'Visitors’ Day invite', 'Invitation with date, venue and RSVP button.'],
+    ['festival', 'Festival greeting', 'A warm wish. Choose the festival above.'],
+    ['announce', 'Announcement', 'One clear message to everyone.']
+  ];
+  modal('<h2>Start from a template</h2><p>Your logo, footer and members stay. The text in the editor is replaced.</p>' +
+    '<label class="lbl" for="festival">Festival, for the greeting template</label><select id="festival">' +
+    festivals().map(function (f, i) { return '<option value="' + i + '">' + esc(f[0]) + '</option>'; }).join('') + '</select>' +
+    '<div class="templates">' + cards.map(function (t) { return '<button type="button" class="tpl" data-tpl="' + t[0] + '"><b>' + t[1] + '</b><span>' + t[2] + '</span></button>'; }).join('') + '</div>' +
+    '<div class="modal-actions"><button type="button" class="btn" data-act="close">Cancel</button></div>');
+}
+
+function loadContent(c) {
+  state.data = c;
+  buildEditor();
+  fillEditor();
+  changed();
+  $('#previewScroll').scrollTop = 0;
+}
+
+function moveSection(id, dir) {
+  var order = state.data.order;
+  var from = order.indexOf(id);
+  var to = from + dir;
+  if (to < 0 || to >= order.length) return;
+  order.splice(to, 0, order.splice(from, 1)[0]);
+  buildEditor();
+  fillEditor();
+  changed();
+  $('#card-' + id).scrollIntoView({ block: 'nearest' });
+  setTimeout(function () { scrollPreviewTo(id); }, 250);
+}
+
+/* ---------- members ---------- */
+function chapterNames() {
+  var seen = {};
+  state.members.forEach(function (m) { if (m.chapter) seen[m.chapter] = true; });
+  return Object.keys(seen).sort();
+}
+function recipients(chapter) {
+  var seen = {};
+  return state.members.filter(function (m) {
+    var key = m.email.toLowerCase();
+    if (!m.active || !EMAIL_RE.test(m.email) || seen[key]) return false;
+    if (chapter !== '*' && m.chapter !== chapter) return false;
+    seen[key] = true;
+    return true;
+  });
+}
+function renderMembers() {
+  $('#memberCount').textContent = state.members.length;
+  var chapters = chapterNames();
+  var filter = $('#chapterFilter');
+  var current = filter.value || '*';
+  filter.innerHTML = '<option value="*">All chapters</option>' + chapters.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
+  filter.value = chapters.indexOf(current) >= 0 ? current : '*';
+  $('#chapterList').innerHTML = chapters.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('');
+  var q = $('#search').value.trim().toLowerCase();
+  var list = state.members.filter(function (m) {
+    return (filter.value === '*' || m.chapter === filter.value) && (!q || (m.name + ' ' + m.email).toLowerCase().indexOf(q) >= 0);
+  });
+  $('#memberTable').innerHTML = list.length
+    ? '<table class="list cards"><tr><th>Name</th><th>Email</th><th>Chapter</th><th>Category</th><th>Birthday</th><th>Receives</th><th></th></tr>' + list.map(function (m) {
+      return '<tr class="' + (m.active ? '' : 'inactive') + '"><td class="lead">' + esc(m.name) + '</td><td>' + esc(m.email) +
+        (EMAIL_RE.test(m.email) ? '' : ' <span class="bad">check email</span>') + '</td>' + labelled('Chapter', m.chapter && esc(m.chapter)) + labelled('Category', m.category && esc(m.category)) +
+        labelled('Birthday', m.birthday && esc(m.birthday) + (parseBirthday(m.birthday) ? '' : ' <span class="bad">check date</span>')) +
+        '<td data-label="Receives"><label class="switch"><input type="checkbox" data-active="' + esc(m.email) + '"' + (m.active ? ' checked' : '') + '><span class="slider"></span></label></td>' +
+        '<td style="white-space:nowrap"><button type="button" class="btn small" data-edit="' + esc(m.email) + '">Edit</button> <button type="button" class="x" title="Delete" data-delete="' + esc(m.email) + '">×</button></td></tr>';
+    }).join('') + '</table>'
+    : '<div class="empty">' + (state.members.length ? 'No member matches your search.' : 'No members yet. Add them above.') + '</div>';
+  $('#sheetHint').innerHTML = state.sheetUrl
+    ? 'This list is stored in your Google Sheet (Members tab). <a href="' + esc(state.sheetUrl) + '" target="_blank" rel="noopener">Open the sheet</a>'
+    : '';
+}
+
+function editMember(email) {
+  var m = state.members.filter(function (x) { return x.email === email; })[0];
+  var fields = [['name', 'Name'], ['email', 'Email'], ['chapter', 'Chapter'], ['category', 'Business category'],
+    ['birthday', 'Birthday (day-month, like 15-08)'], ['phone', 'Phone'], ['company', 'Business name'], ['website', 'Website']];
+  modal('<h2>Edit member</h2>' + fields.map(function (f) {
+    return '<div class="field"><label for="e-' + f[0] + '">' + f[1] + '</label><input type="text" id="e-' + f[0] + '" value="' + esc(m[f[0]]) + '"></div>';
+  }).join('') +
+    '<label class="check"><input type="checkbox" id="e-directory"' + (m.directory === 'Yes' ? ' checked' : '') + '> Show this business in the members\u2019 directory</label>' +
+    '<label class="check"><input type="checkbox" id="e-role"' + (m.role === 'Leader' ? ' checked' : '') + '> Leadership team: can see the leaders\u2019 dashboard</label>' + '<div class="modal-actions"><button type="button" class="btn" data-act="close">Cancel</button><button type="button" class="btn primary" id="go">Save</button></div>');
+  $('#go').onclick = function () {
+    var changedMember = {};
+    fields.forEach(function (f) { changedMember[f[0]] = $('#e-' + f[0]).value.trim(); });
+    changedMember.directory = $('#e-directory').checked ? 'Yes' : 'No';
+    changedMember.role = $('#e-role').checked ? 'Leader' : 'Member';
+    if (!EMAIL_RE.test(changedMember.email)) { toast('Enter a valid email address.', true); return; }
+    if (changedMember.birthday && !parseBirthday(changedMember.birthday)) { toast('Write the birthday like 15-08 or 15 Aug.', true); return; }
+    this.disabled = true;
+    server('updateMember', email, changedMember).then(function (list) {
+      state.members = list; closeModal(); renderMembers(); updatePreview(); toast('Member saved.');
+    }).catch(function (e) { closeModal(); fail(e); });
+  };
+}
+
+function splitLine(line, sep) {
+  var cells = [], cell = '', quoted = false;
+  for (var i = 0; i < line.length; i++) {
+    var ch = line.charAt(i);
+    if (ch === '\x22') {
+      if (quoted && line.charAt(i + 1) === '\x22') { cell += ch; i++; }
+      else quoted = !quoted;
+    } else if (ch === sep && !quoted) { cells.push(cell); cell = ''; }
+    else cell += ch;
+  }
+  cells.push(cell);
+  return cells.map(function (c) { return c.trim(); });
+}
+function parseMembers(text) {
+  var lines = text.split(/\r?\n/).filter(function (l) { return l.trim(); });
+  var columns = null, out = [], skipped = [];
+  lines.forEach(function (line, n) {
+    var sep = line.indexOf('\t') >= 0 ? '\t' : (line.indexOf(',') < 0 && line.indexOf(';') >= 0 ? ';' : ',');
+    var cells = splitLine(line, sep);
+    var at = -1;
+    cells.forEach(function (c, i) { if (at < 0 && EMAIL_RE.test(c)) at = i; });
+    if (at < 0) {
+      if (n === 0 && /mail/i.test(line)) {
+        columns = { name: -1, first: -1, last: -1, chapter: -1, category: -1, birthday: -1 };
+        cells.forEach(function (c, i) {
+          if (/chapter/i.test(c)) columns.chapter = i;
+          else if (/birth|dob/i.test(c)) columns.birthday = i;
+          else if (/first\s*name/i.test(c)) columns.first = i;
+          else if (/last\s*name|surname/i.test(c)) columns.last = i;
+          else if (/categor|profession|classification|special/i.test(c)) columns.category = i;
+          else if (/business|company/i.test(c)) { if (columns.category < 0) columns.category = i; }
+          else if (/name/i.test(c) && columns.name < 0) columns.name = i;
+        });
+      } else skipped.push(line);
+      return;
+    }
+    var email = cells[at].match(EMAIL_RE)[0];
+    var cell = function (i) { return i >= 0 ? cells[i] || '' : ''; };
+    if (columns) {
+      out.push({
+        name: cell(columns.name) || (cell(columns.first) + ' ' + cell(columns.last)).trim(), email: email,
+        chapter: cell(columns.chapter), category: cell(columns.category), birthday: cell(columns.birthday)
+      });
+      return;
+    }
+    /* no heading row: pick out the birthday, then ignore serial and phone numbers */
+    var birthday = '';
+    var rest = cells.filter(function (c, i) {
+      if (i === at) return false;
+      if (!birthday && parseBirthday(c)) { birthday = c; return false; }
+      return !/^[+\d\s().-]+$/.test(c);
+    });
+    if (at >= 2) while (rest.length && !rest[0]) rest.shift(); /* an empty first column */
+    out.push({ name: rest[0] || '', email: email, chapter: rest[1] || '', category: rest[2] || '', birthday: birthday });
+  });
+  return { members: out, skipped: skipped };
+}
+
+function addMembers(list, done) {
+  return server('addMembers', list).then(function (r) {
+    state.members = r.members;
+    renderMembers(); updatePreview();
+    var msg = plural(r.added, 'member') + ' added';
+    if (r.updated) msg += ', ' + r.updated + ' updated';
+    if (r.duplicates) msg += ', ' + r.duplicates + ' already on the list';
+    if (r.invalid.length) msg += ', ' + r.invalid.length + ' without a valid email';
+    toast(msg + '.');
+    if (done) done(r);
+  }).catch(fail);
+}
+
+/* ---------- birthday wishes ---------- */
+function buildBirthdayEmail(message, mode) {
+  var images = {};
+  function src(key, data) {
+    if (mode !== 'send') return data;
+    images[key] = data;
+    return 'cid:' + key;
+  }
+  var body = '<tr><td align="center" style="padding:22px 36px 20px;"><img src="' + src('logo', state.data.images.logo || LOGOS.color) + '" width="124" alt="BNI Kutch" style="display:block;margin:0 auto;width:124px;height:auto;"></td></tr>' +
+    '<tr><td class="px" align="center" bgcolor="#CF2030" style="background:#CF2030;padding:36px;font-family:' + FONT + ';color:#FFFFFF;text-align:center;">' +
+    '<h1 class="h1" style="margin:0;font-size:30px;line-height:38px;font-weight:bold;color:#FFFFFF;">Happy Birthday,<br>{name}!</h1></td></tr>' +
+    block('birthday', '<div style="text-align:center;">' + para(message, 'margin:0 0 12px;') + '<p style="margin:18px 0 0;"><b>With warm wishes,</b><br>Team BNI Kutch</p></div>') +
+    secFooter(state.data, src, LOGOS);
+  return { html: emailDocument('Happy Birthday', 'Warm wishes from BNI Kutch', body, mode), images: images };
+}
+
+function renderBirthdaySettings() {
+  $('#bdayOn').checked = !!state.birthday.on;
+  $('#bdayMsg').value = state.birthday.message || BDAY_MESSAGE;
+}
+
+function saveBirthday() {
+  var message = $('#bdayMsg').value.trim() || BDAY_MESSAGE;
+  var out = buildBirthdayEmail(message, 'send');
+  server('saveBirthdaySettings', {
+    on: $('#bdayOn').checked, message: message, subject: 'Happy Birthday, {name}!', html: out.html,
+    text: 'Happy Birthday, {name}!\n\n' + message + '\n\nWith warm wishes,\nTeam BNI Kutch', images: out.images,
+    senderName: state.data.senderName.trim() || 'BNI Kutch', replyTo: state.data.replyTo.trim() || state.me
+  }).then(function (r) {
+    state.birthday = r;
+    renderBirthdaySettings();
+    toast(!LIVE ? 'Demo only: nothing will be sent.' : r.on ? 'Birthday wishes are on. They go out each morning around 9 AM.' : 'Birthday wishes are off.');
+  }).catch(function (e) { renderBirthdaySettings(); fail(e); });
+}
+
+function previewBirthday() {
+  var name = previewName();
+  var html = buildBirthdayEmail($('#bdayMsg').value.trim() || BDAY_MESSAGE, 'preview').html.replace(/\{name\}/gi, function () { return esc(name); });
+  modal('<h2>Birthday email</h2><iframe id="bdayFrame" title="Birthday email preview" style="width:100%;height:56vh;border:0;background:#F2F2F2;"></iframe>' +
+    '<div class="modal-actions"><button type="button" class="btn" data-act="close">Close</button></div>');
+  $('#bdayFrame').srcdoc = html;
+}
+
+/* ---------- WhatsApp and PDF ---------- */
+function copyText(area, message) {
+  var done = function () { toast(message || 'Copied. Paste it into your WhatsApp group.'); };
+  var fallback = function () {
+    area.select();
+    try { if (document.execCommand('copy')) { done(); return; } } catch (e) { /* not allowed here */ }
+    toast('Press Ctrl+C to copy the selected text.');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(area.value).then(done, fallback);
+  else fallback();
+}
+
+function openWhatsApp() {
+  modal('<h2>Share on WhatsApp</h2><p>A short version of this newsletter for your chapter groups. You can edit it here.</p>' +
+    '<textarea id="waText" rows="13">' + esc(renderWhatsApp(state.data)) + '</textarea>' +
+    '<div class="modal-actions"><button type="button" class="btn" data-act="close">Close</button><button type="button" class="btn" id="waOpen">Open WhatsApp</button><button type="button" class="btn primary" id="waCopy">Copy text</button></div>');
+  $('#waCopy').onclick = function () { copyText($('#waText')); };
+  $('#waOpen').onclick = function () { window.open('https:\/\/wa.me\/?text=' + encodeURIComponent($('#waText').value), '_blank'); };
+}
+
+function printNewsletter() {
+  try {
+    var view = $('#frame').contentWindow;
+    view.focus();
+    view.print();
+  } catch (e) { toast('This viewer blocks printing. Open the app in your browser, then use this button.', true); }
+}
+
+/* ---------- history ---------- */
+/* a table cell that shows its column name when rows turn into cards on a phone */
+function labelled(label, html) { return html ? '<td data-label="' + label + '">' + html + '</td>' : '<td></td>'; }
+
+function formatWhen(iso) {
+  var d = new Date(iso);
+  return isNaN(d.getTime()) ? '' : d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3) + ', ' + ((d.getHours() % 12) || 12) + ':' + pad(d.getMinutes()) + (d.getHours() < 12 ? ' AM' : ' PM');
+}
+
+function renderHistory() {
+  $('#historyTable').innerHTML = state.campaigns.length
+    ? '<table class="list cards"><tr><th>Date</th><th>Subject</th><th>To</th><th>Sent</th><th>Waiting</th><th>Failed</th><th>Status</th><th></th></tr>' + state.campaigns.map(function (c) {
+      var actions = [];
+      if (c.status === 'Sending' || c.status === 'Scheduled') {
+        actions.push('<button type="button" class="btn small" data-resume="' + esc(c.id) + '">Send now</button>');
+        actions.push('<button type="button" class="btn small" data-cancel="' + esc(c.id) + '">Cancel</button>');
+      }
+      if (c.reusable) actions.push('<button type="button" class="btn small" data-reuse="' + esc(c.id) + '">Copy to editor</button>');
+      return '<tr>' + labelled('Date', esc(c.created)) + '<td class="lead">' + esc(c.subject) + '</td>' + labelled('To', esc(c.audience)) +
+        labelled('Sent', c.sent + ' / ' + c.total) + labelled('Waiting', String(c.pending)) + labelled('Failed', String(c.failed)) +
+        labelled('Status', '<span class="tag ' + esc(c.status) + '">' + esc(c.status) + '</span>' +
+          (c.status === 'Scheduled' ? '<span class="hint"> ' + esc(formatWhen(c.sendAt)) + '</span>' : '')) +
+        '<td style="white-space:nowrap">' + actions.join(' ') + '</td></tr>';
+    }).join('') + '</table>'
+    : '<div class="empty">Nothing sent yet.</div>';
+}
+
+function reuse(id) {
+  server('getContent', id).then(function (json) {
+    if (!json) { toast('The text of that newsletter was not saved.', true); return; }
+    var saved = JSON.parse(json);
+    saved.images = { logo: state.data.images.logo, signer: state.data.images.signer }; /* photos are not kept in history */
+    saved.issueId = ''; /* a copy is a new newsletter, so it never replaces the published one */
+    loadContent(fixOrder(withDefaults(defaultContent(), saved)));
+    showView('compose');
+    toast('Copied to the editor. Add the photos again and update the dates.');
+  }).catch(fail);
+}
+function refresh() {
+  return server('getStatus').then(function (s) {
+    state.quota = s.quota; state.campaigns = s.campaigns; state.members = s.members; state.issues = s.issues;
+    renderChip(); renderMembers(); renderHistory(); renderHome();
+  });
+}
+function renderChip() {
+  var chip = $('#chip');
+  if (state.sending) {
+    chip.className = 'chip busy';
+    chip.textContent = 'Sending ' + state.sending.done + ' of ' + state.sending.total + '…';
+  } else {
+    chip.className = 'chip';
+    chip.textContent = 'Can send ' + state.quota + ' more today';
+  }
+  $('#btnSend').disabled = !!state.sending;
+}
+
+/* ---------- the members' home page ---------- */
+function memberLink(issueId) {
+  var base = state.home.url;
+  if (!base) return '';
+  var query = ['page=news']; // the website owns the plain link, the newsletters live one step in
+  if (issueId) query.push('issue=' + encodeURIComponent(issueId));
+  if (state.home.code) query.push('code=' + encodeURIComponent(state.home.code));
+  return base + (base.indexOf('?') < 0 ? '?' : '&') + query.join('&');
+}
+
+/* The published newsletter the text in the editor belongs to, if it is still on the home page. */
+function linkedIssue() {
+  return state.issues.filter(function (i) { return i.id === state.data.issueId; })[0];
+}
+function sameTitle(issue) { return issue.title === state.data.subject.trim().slice(0, 200); }
+
+/* Never replace a published newsletter by accident: ask when the subject has changed. */
+function replaceChoice() {
+  var old = linkedIssue();
+  if (!old) return '';
+  if (sameTitle(old)) return '<p class="hint">This updates “' + esc(old.title) + '” on the home page.</p>';
+  return '<div class="choice column"><label><input type="radio" name="replace" value="" checked> Add it as a new newsletter</label>' +
+    '<label><input type="radio" name="replace" value="' + esc(old.id) + '"> Replace “' + esc(old.title) + '”</label></div>';
+}
+function chosenIssueId() {
+  var old = linkedIssue();
+  if (!old) return '';
+  if (sameTitle(old)) return old.id;
+  var picked = $('#sheet input[name=replace]:checked');
+  return picked ? picked.value : '';
+}
+
+/* The home page copy: photos are stored once, plus the text so it can be edited again. */
+function webVersion() {
+  var out = renderEmail(state.data, 'web');
+  var content = copy(state.data);
+  var photos = Object.keys(content.images).filter(function (k) { return content.images[k]; });
+  photos.forEach(function (k) { out.images[k] = state.data.images[k]; });
+  content.images = {};
+  content.photos = photos;
+  delete content.issueId;
+  return {
+    title: state.data.subject.trim(), label: state.data.issue, summary: state.data.headline || state.data.preheader,
+    html: out.html, images: out.images, content: JSON.stringify(content)
+  };
+}
+
+function rememberIssue(id, issues) {
+  state.data.issueId = id;
+  state.issues = issues;
+  changed();
+  renderHome();
+}
+
+function warningList(warnings) {
+  return warnings.length ? '<ul class="warns">' + warnings.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '';
+}
+
+function openPublish() {
+  if (!state.data.subject.trim()) { toast('Please add a subject line first.', true); return; }
+  refresh().then(function () {
+    modal('<h2>Publish to the home page</h2><p><b>Title:</b> ' + esc(state.data.subject) + '</p>' +
+      '<div class="summary">Members will see it on the home page straight away. No email is sent.' +
+      (state.attachment ? ' The attached file is not shown there.' : '') + '</div>' +
+      replaceChoice() + warningList(sampleWarnings()) +
+      '<div class="modal-actions"><button type="button" class="btn" data-act="close">Cancel</button><button type="button" class="btn primary" id="go">Publish</button></div>');
+    $('#go').onclick = function () {
+      var payload = { web: webVersion(), issueId: chosenIssueId() };
+      this.disabled = true;
+      this.textContent = 'Publishing…';
+      server('publishIssue', payload).then(function (r) {
+        rememberIssue(r.id, r.issues);
+        closeModal();
+        toast(LIVE ? 'Published. Members can see it on the home page now.' : 'Published in this preview. See it under Home page.');
+      }).catch(function (e) { closeModal(); fail(e); });
+    };
+  }).catch(fail);
+}
+
+function renderHome() {
+  var link = memberLink('');
+  var target = LIVE ? '_blank' : '_self';
+  $('#memberLink').value = link;
+  $('#memberLink').placeholder = 'Deploy the web app first, or paste its address below';
+  if (document.activeElement !== $('#homeCode')) $('#homeCode').value = state.home.code;
+  if (document.activeElement !== $('#homeUrl')) $('#homeUrl').value = state.home.url;
+  var open = $('#openHome');
+  open.hidden = !link;
+  open.href = link || '#';
+  open.target = target;
+  $('#issueTable').innerHTML = state.issues.length
+    ? '<table class="list cards"><tr><th>Date</th><th>Newsletter</th><th>Status</th><th></th></tr>' + state.issues.map(function (i) {
+      var view = i.visible ? memberLink(i.id) : '';
+      return '<tr>' + labelled('Date', esc(i.date)) + '<td class="lead">' + esc(i.title) + '</td>' +
+        labelled('Status', i.visible ? '<span class="tag Completed">On home page</span>' : '<span class="tag Scheduled">Appears ' + esc(formatWhen(i.visibleFrom)) + '</span>') +
+        '<td style="white-space:nowrap">' + (view ? '<a class="btn small" href="' + esc(view) + '" target="' + target + '">View</a> ' : '') +
+        '<button type="button" class="btn small" data-edit-issue="' + esc(i.id) + '">Edit</button> ' +
+        '<button type="button" class="btn small" data-remove-issue="' + esc(i.id) + '">Remove</button></td></tr>';
+    }).join('') + '</table>'
+    : '<div class="empty">Nothing is published yet. Write your newsletter, then press Publish.</div>';
+}
+
+function editIssue(id) {
+  server('getIssueForEdit', id).then(function (r) {
+    var saved = JSON.parse(r.content);
+    var c = fixOrder(withDefaults(defaultContent(), saved));
+    (saved.photos || []).forEach(function (k) { if (r.images[k]) c.images[k] = r.images[k]; });
+    c.issueId = id;
+    loadContent(c);
+    showView('compose');
+    toast('Make your changes, then press Publish to update the home page.');
+  }).catch(fail);
+}
+
+function removeIssue(id) {
+  var issue = state.issues.filter(function (i) { return i.id === id; })[0];
+  var waiting = state.campaigns.some(function (c) { return c.issueId === id && (c.status === 'Sending' || c.status === 'Scheduled'); });
+  ask('Remove from home page?', 'Members will no longer see “' + issue.title + '”. Emails already sent are not affected.' +
+    (waiting ? ' Emails still waiting to go will link to a page that is no longer there.' : ''), 'Remove', function () {
+    server('removeIssue', id).then(function (list) {
+      state.issues = list;
+      if (state.data.issueId === id) { state.data.issueId = ''; changed(); }
+      renderHome();
+      toast('Removed from the home page.');
+    }).catch(fail);
+  });
+}
+
+function saveHome() {
+  server('saveHomeSettings', { code: $('#homeCode').value.trim(), url: $('#homeUrl').value.trim() }).then(function (h) {
+    state.home = h;
+    $('#homeCode').value = h.code;
+    $('#homeUrl').value = h.url;
+    renderHome();
+    toast(h.code ? 'Saved. Share the new link with members.' : 'Saved. Anyone with the link can read the newsletters.');
+  }).catch(fail);
+}
+
+function savePassword() {
+  var current = $('#pwOld').value, next = $('#pwNew').value;
+  if (next.trim().length < 8) { toast('Use at least 8 characters for the new password.', true); return; }
+  if (next !== $('#pwAgain').value) { toast('The two new passwords do not match.', true); return; }
+  server('changePassword', current, next).then(function (r) {
+    keepToken(r.token);
+    $('#pwOld').value = ''; $('#pwNew').value = ''; $('#pwAgain').value = '';
+    toast(LIVE ? 'Password changed.' : 'Password changed in this preview.');
+  }).catch(fail);
+}
+
+/* ---------- dialogs ---------- */
+function modal(html) {
+  $('#sheet').dataset.kind = '';
+  $('#sheet').innerHTML = html;
+  $('#modal').hidden = false;
+}
+function closeModal() { $('#modal').hidden = true; $('#sheet').innerHTML = ''; }
+function ask(title, text, yes, action) {
+  modal('<h2>' + esc(title) + '</h2><p>' + esc(text) + '</p><div class="modal-actions"><button type="button" class="btn" data-act="close">Cancel</button><button type="button" class="btn primary" id="yes">' + esc(yes) + '</button></div>');
+  $('#yes').onclick = function () { closeModal(); action(); };
+}
+var toastTimer;
+function toast(text, isError) {
+  var t = $('#toast');
+  t.textContent = text;
+  t.className = 'toast' + (isError ? ' err' : '');
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.hidden = true; }, isError ? 7000 : 4000);
+}
+function fail(e) { if (!signedOut(e)) toast((e && e.message) ? e.message : String(e), true); }
+
+function buildPayload() {
+  var out = renderEmail(state.data, 'send');
+  return {
+    subject: state.data.subject.trim(),
+    html: out.html,
+    text: renderText(state.data),
+    images: out.images,
+    attachments: state.attachment ? [state.attachment] : [],
+    senderName: state.data.senderName.trim() || 'BNI Kutch',
+    replyTo: state.data.replyTo.trim() || state.me
+  };
+}
+
+/* Spot sample text that was never replaced. */
+function sampleWarnings() {
+  var c = state.data, d = defaultContent(), w = [];
+  var same = function (a, b) { return JSON.stringify(a) === JSON.stringify(b); };
+  if (c.message.on && c.message.signName === 'Your Name') w.push('The message is still signed “Your Name”.');
+  if (c.message.on && /Write your announcement here/.test(c.message.body)) w.push('The announcement text has not been written.');
+  if (c.stats.on && same(c.stats.items, d.stats.items)) w.push('“This month in numbers” still shows the sample figures.');
+  if (c.chapters.on && same(c.chapters.rows, d.chapters.rows)) w.push('The chapter scoreboard still shows sample chapters.');
+  if (c.spotlight.on && c.spotlight.name && (c.spotlight.name === 'Member Name' || c.spotlight.business === d.spotlight.business || c.spotlight.story === d.spotlight.story)) w.push('The member spotlight still has sample text.');
+  if (c.thanks.on && c.thanks.rows.some(function (r) { return r.from === 'Member Name' || r.to === 'Member Name'; })) w.push('“Thank you for closed business” still shows sample names.');
+  if (c.newMembers.on && c.newMembers.rows.some(function (r) { return r.name === 'New Member Name'; })) w.push('New members still shows sample names.');
+  if (c.events.on && c.events.rows.some(function (r) { return r.title && /^Venue,/.test(r.venue); })) w.push('An event still says “Venue” instead of the real place.');
+  if (c.awards.on && c.awards.rows.some(function (r) { return r.winner === 'Member Name'; })) w.push('Awards still show “Member Name”.');
+  return w;
+}
+
+function openSend() {
+  if (!state.data.subject.trim()) { toast('Please add a subject line first.', true); return; }
+  refresh().then(function () {
+    if (!recipients('*').length) { toast('Add your members first (Members tab).', true); return; }
+    var options = '<option value="*">All members (' + recipients('*').length + ')</option>' + chapterNames().map(function (c) {
+      return '<option value="' + esc(c) + '">' + esc(c) + ' only (' + recipients(c).length + ')</option>';
+    }).join('');
+    var warnings = sampleWarnings();
+    var last = state.campaigns.filter(function (c) { return c.subject === state.data.subject.trim() && c.status !== 'Cancelled'; })[0];
+    if (last) warnings.unshift('A newsletter with this same subject was already ' + (last.status === 'Scheduled' ? 'scheduled' : 'sent') + ' (' + last.created + ').');
+    var tomorrow = addDays(1) + 'T10:00';
+    modal('<h2>Send newsletter</h2><p><b>Subject:</b> ' + esc(state.data.subject) + '</p>' +
+      (state.attachment ? '<p><b>Attached (email only):</b> ' + esc(state.attachment.name) + '</p>' : '') +
+      '<label class="lbl" for="audience">Send to</label><select id="audience">' + options + '</select>' +
+      '<div class="choice"><label><input type="radio" name="when" value="now" checked> Send now</label><label><input type="radio" name="when" value="later"> Schedule for later</label></div>' +
+      '<input type="datetime-local" id="sendAt" value="' + tomorrow + '" aria-label="Date and time to send" hidden>' +
+      '<div class="summary" id="sendSummary"></div>' +
+      '<label class="check"><input type="checkbox" id="publish" checked><span>Also show it on the members’ home page</span></label>' +
+      '<div id="publishOptions">' + replaceChoice() + '</div>' +
+      warningList(warnings) +
+      '<label class="check"><input type="checkbox" id="checked"><span>I have checked the preview and sent myself a test.</span></label>' +
+      '<div class="modal-actions"><button type="button" class="btn" data-act="close">Cancel</button><button type="button" class="btn primary" id="go" disabled>Send now</button></div>');
+    var later = function () { return $('#sheet input[value=later]').checked; };
+    var summary = function () {
+      var n = recipients($('#audience').value).length;
+      var text = '<div class="big">' + n + '</div>' + (n === 1 ? 'member' : 'members') + ' will each get their own personal email.';
+      if (later()) text += '<br><br>It goes out by itself within 10 minutes of the time you choose. You can close this page.';
+      else if (n > state.quota) {
+        text += '<br><br><b>Google lets you send ' + state.quota + ' more today.</b> The other ' + (n - state.quota) + ' will be sent automatically over the following ' + (n - state.quota > 100 ? 'days' : 'day') + '.';
+      }
+      $('#sendSummary').innerHTML = text;
+      $('#go').textContent = (later() ? 'Schedule for ' : 'Send now to ') + plural(n, 'member');
+    };
+    var publishChosen = false;
+    var showPublishOptions = function () { $('#publishOptions').hidden = !$('#publish').checked; };
+    $('#publish').onchange = function () { publishChosen = true; showPublishOptions(); };
+    /* something sent to one chapter only is not put in front of everyone unless you ask */
+    $('#audience').onchange = function () {
+      if (!publishChosen) $('#publish').checked = $('#audience').value === '*';
+      showPublishOptions();
+      summary();
+    };
+    $$('#sheet input[name=when]').forEach(function (r) { r.onchange = function () { $('#sendAt').hidden = !later(); summary(); }; });
+    $('#checked').onchange = function () { $('#go').disabled = !this.checked; };
+    $('#go').onclick = function () {
+      var sendAt = '';
+      if (later()) {
+        var when = new Date($('#sendAt').value);
+        if (!$('#sendAt').value || when.getTime() < Date.now() + 120000) { toast('Choose a date and time in the future.', true); return; }
+        sendAt = when.toISOString();
+      }
+      var payload = buildPayload();
+      payload.chapter = $('#audience').value;
+      payload.sendAt = sendAt;
+      var textOnly = copy(state.data);
+      delete textOnly.images;
+      payload.content = JSON.stringify(textOnly);
+      payload.publish = $('#publish').checked;
+      if (payload.publish) { payload.web = webVersion(); payload.issueId = chosenIssueId(); }
+      this.disabled = true;
+      this.textContent = 'Preparing…';
+      server('startCampaign', payload).then(function (r) {
+        if (payload.publish) rememberIssue(r.issueId, r.issues);
+        if (r.status !== 'Scheduled') { runCampaign(r.id, r.total, 0); return; }
+        closeModal();
+        showView('history');
+        toast('Scheduled for ' + formatWhen(sendAt) + ' to ' + plural(r.total, 'member') + (LIVE ? '.' : '. (Demo: nothing will be sent.)'));
+      }).catch(function (e) { closeModal(); fail(e); });
+    };
+    summary();
+  }).catch(fail);
+}
+
+function progressView(title, p, note) {
+  var done = p.sent + p.failed + (p.skipped || 0);
+  var pct = p.total ? Math.round(done * 100 / p.total) : 0;
+  modal('<h2>' + esc(title) + '</h2><div class="bar"><div style="width:' + pct + '%"></div></div>' +
+    '<p><b>' + p.sent + '</b> of ' + p.total + ' sent' + (p.failed ? ', ' + p.failed + ' failed' : '') + (p.skipped ? ', ' + p.skipped + ' skipped' : '') + (p.pending ? ', ' + p.pending + ' waiting' : '') + '.</p>' +
+    (note ? '<p>' + esc(note) + '</p>' : '') +
+    (p.errors && p.errors.length ? '<ul class="warns">' + p.errors.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="modal-actions"><button type="button" class="btn" data-act="close">' + (state.sending ? 'Hide' : 'Close') + '</button></div>');
+  $('#sheet').dataset.kind = 'progress';
+  state.lastProgress = { title: title, p: p, note: note };
+}
+/* true when the progress box can be drawn without covering another dialog */
+function progressFree() { return $('#modal').hidden || $('#sheet').dataset.kind === 'progress'; }
+
+async function runCampaign(id, total, alreadyDone) {
+  state.sending = { id: id, total: total, done: alreadyDone };
+  renderChip();
+  var latest = { total: total, sent: alreadyDone, failed: 0, skipped: 0, pending: total - alreadyDone, errors: [] };
+  var note = 'Keep this page open for the fastest delivery. If you close it, the rest go out automatically.';
+  progressView('Sending…', latest, note);
+  var errors = 0, stuck = 0, before = -1, endTitle = 'Newsletter sent', endNote = 'All done.';
+  while (true) {
+    try {
+      var p = await server('processQueue', id, 10);
+      errors = 0;
+      var done = p.sent + p.failed + p.skipped;
+      stuck = done === before ? stuck + 1 : 0;
+      before = done;
+      latest = p;
+    } catch (e) {
+      if (signedOut(e)) { endTitle = 'Sending continues'; endNote = 'The remaining emails will be sent automatically.'; break; }
+      errors++;
+      if (errors >= 3) { endTitle = 'Sending paused'; endNote = 'Lost the connection to Google. The remaining emails will be sent automatically within a few minutes.'; break; }
+      await wait(3000);
+      continue;
+    }
+    state.sending.done = before;
+    renderChip();
+    if (latest.pending === 0 || latest.status !== 'Sending') break;
+    if (latest.quota < 1) { endTitle = 'Today’s limit reached'; endNote = 'The remaining ' + latest.pending + ' emails will be sent automatically once Google resets your limit (within 24 hours). Nothing else to do.'; break; }
+    if (stuck >= 6) { endTitle = 'Sending paused'; endNote = 'The remaining emails will be retried automatically.'; break; }
+    if (latest.busy || stuck) await wait(4000);
+    if (!$('#modal').hidden && progressFree()) progressView('Sending…', latest, note);
+  }
+  state.sending = null;
+  if (latest.status === 'Cancelled') { endTitle = 'Sending cancelled'; endNote = ''; }
+  if (!LIVE && latest.pending === 0) { endTitle = 'Demo send complete'; endNote = 'This was a simulation. After the Google setup, the same button delivers real emails.'; }
+  if (progressFree()) progressView(endTitle, latest, endNote);
+  else toast(endTitle + ': ' + latest.sent + ' of ' + latest.total + ' sent.');
+  refresh().catch(fail);
+}
+
+function openTest() {
+  modal('<h2>Send a test</h2><p>Check it on your own phone and computer before sending to everyone.</p>' +
+    '<label class="lbl" for="testTo">Send the test to</label><input type="email" id="testTo" value="' + esc(state.me) + '">' +
+    '<div class="modal-actions"><button type="button" class="btn" data-act="close">Cancel</button><button type="button" class="btn primary" id="go">Send test</button></div>');
+  $('#go').onclick = function () {
+    var to = $('#testTo').value.trim();
+    if (!EMAIL_RE.test(to)) { toast('Enter a valid email address.', true); return; }
+    var payload = buildPayload();
+    payload.to = to;
+    payload.previewName = 'Member';
+    this.disabled = true;
+    this.textContent = 'Sending…';
+    server('sendTest', payload).then(function (r) {
+      state.quota = r.quota; renderChip(); closeModal();
+      toast(LIVE ? 'Test sent to ' + to + '. Check the inbox (and Spam folder).' : 'Demo only: no real email was sent.');
+    }).catch(function (e) { closeModal(); fail(e); });
+  };
+}
+
+function goLive() {
+  modal('<h2>Turn on real sending</h2><p>One time setup, about 10 minutes, free with a Google account. Full steps are in <b>HOW-TO-USE.pdf</b>.</p>' +
+    '<ol><li>Create a new Google Sheet.</li><li>Open Extensions, then Apps Script.</li><li>Paste in <b>Code.gs</b> and add an HTML file named <b>Index</b> with Index.html.</li>' +
+    '<li>Run <b>setup</b> once and allow access.</li><li>Deploy as a Web app, then open your link.</li></ol>' +
+    '<div class="modal-actions"><button type="button" class="btn primary" data-act="close">Got it</button></div>');
+}
+
+/* ---------- events ---------- */
+function showView(name) {
+  $$('.tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.view === name); });
+  ['compose', 'members', 'history', 'home', 'website', 'help'].forEach(function (v) { $('#view-' + v).hidden = v !== name; });
+  if (!state.data) return;
+  if (name === 'members') renderMembers();
+  if (name === 'history') { renderHistory(); refresh().catch(fail); }
+  if (name === 'home') { renderHome(); refresh().catch(fail); }
+  if (name === 'website') renderWebsite();
+  if (name === 'compose') updatePreview();
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  var el;
+  if ((el = t.closest('[data-view]'))) { showView(el.dataset.view); return; }
+  if ((el = t.closest('[data-pane]'))) {
+    $$('[data-pane]').forEach(function (b) { b.classList.toggle('on', b === el); });
+    $('#view-compose').classList.toggle('show-preview', el.dataset.pane === 'preview');
+    if (el.dataset.pane === 'preview') sizeFrame();
+    return;
+  }
+  if ((el = t.closest('[data-device]'))) {
+    $$('[data-device]').forEach(function (b) { b.classList.toggle('on', b === el); });
+    $('#frame').classList.toggle('phone', el.dataset.device === 'phone');
+    setTimeout(sizeFrame, 60);
+    return;
+  }
+  if (!state.data) return; /* still loading */
+  if ((el = t.closest('[data-move]'))) { moveSection(el.dataset.move, +el.dataset.dir); return; }
+  if ((el = t.closest('[data-tpl]'))) {
+    var content = templateContent(el.dataset.tpl, $('#festival').value);
+    closeModal(); loadContent(content); showView('compose');
+    toast('Template loaded. Check the dates, venue and your name.');
+    return;
+  }
+  if ((el = t.closest('[data-edit]'))) { editMember(el.dataset.edit); return; }
+  if ((el = t.closest('[data-edit-issue]'))) {
+    var editId = el.dataset.editIssue;
+    ask('Edit this newsletter?', 'The text now in the editor will be replaced by the published one.', 'Edit', function () { editIssue(editId); });
+    return;
+  }
+  if ((el = t.closest('[data-remove-issue]'))) { removeIssue(el.dataset.removeIssue); return; }
+  if ((el = t.closest('[data-edit-chapter]'))) { editChapter(el.dataset.editChapter); return; }
+  if ((el = t.closest('[data-remove-chapter]'))) { removeChapter(el.dataset.removeChapter); return; }
+  if ((el = t.closest('[data-reuse]'))) {
+    var reuseId = el.dataset.reuse;
+    ask('Copy to editor?', 'The text now in the editor will be replaced.', 'Copy', function () { reuse(reuseId); });
+    return;
+  }
+  if (t.closest('.switch')) return;
+  if ((el = t.closest('[data-card]'))) {
+    var card = el.parentNode;
+    card.classList.toggle('open');
+    if (card.classList.contains('open')) scrollPreviewTo(el.dataset.card);
+    return;
+  }
+  if ((el = t.closest('[data-add]'))) {
+    var spec = rowsSpec(el.dataset.add);
+    var row = {};
+    spec.cols.forEach(function (c) { row[c[0]] = ''; });
+    getPath(state.data, el.dataset.add).push(row);
+    renderRows(el.dataset.add); changed();
+    return;
+  }
+  if ((el = t.closest('[data-remove]'))) {
+    getPath(state.data, el.dataset.remove).splice(+el.dataset.index, 1);
+    renderRows(el.dataset.remove); changed();
+    return;
+  }
+  if ((el = t.closest('[data-clear]'))) {
+    state.data.images[el.dataset.clear] = '';
+    renderImageField(el.dataset.clear); changed();
+    return;
+  }
+  if ((el = t.closest('[data-delete]'))) {
+    var email = el.dataset.delete;
+    ask('Delete member?', email + ' will be removed from the list.', 'Delete', function () {
+      server('removeMember', email).then(function (m) { state.members = m; renderMembers(); }).catch(fail);
+    });
+    return;
+  }
+  if ((el = t.closest('[data-resume]'))) {
+    if (state.sending) { toast('A newsletter is already being sent.'); return; }
+    var c = state.campaigns.filter(function (x) { return x.id === el.dataset.resume; })[0];
+    if (state.quota < 1) { toast('Today’s limit is used up. It will continue automatically.'); return; }
+    if (c.status !== 'Scheduled') { runCampaign(c.id, c.total, c.sent + c.failed); return; }
+    ask('Send now?', 'This is scheduled for ' + formatWhen(c.sendAt) + '. Send it straight away instead?', 'Send now', function () {
+      server('sendNow', c.id).then(function (p) { runCampaign(c.id, p.total, p.sent + p.failed + p.skipped); }).catch(fail);
+    });
+    return;
+  }
+  if ((el = t.closest('[data-cancel]'))) {
+    var id = el.dataset.cancel;
+    ask('Stop sending?', 'Members who have not received this newsletter yet will not get it.', 'Stop sending', function () {
+      server('cancelCampaign', id).then(function (list) { state.campaigns = list; renderHistory(); }).catch(fail);
+    });
+    return;
+  }
+  if (t.id === 'chip' && state.sending && state.lastProgress) { progressView(state.lastProgress.title, state.lastProgress.p, state.lastProgress.note); return; }
+  if (!(el = t.closest('[data-act]'))) return;
+  var act = el.dataset.act;
+  if (act === 'close') closeModal();
+  else if (act === 'golive') goLive();
+  else if (act === 'refresh') refresh().catch(fail);
+  else if (act === 'test') openTest();
+  else if (act === 'send') openSend();
+  else if (act === 'publish') openPublish();
+  else if (act === 'copyLink') {
+    if (!$('#memberLink').value) toast('There is no link yet. Deploy the web app, or paste its address below.', true);
+    else copyText($('#memberLink'), 'Link copied.');
+  }
+  else if (act === 'homeSave') saveHome();
+  else if (act === 'siteSave') saveWebsite();
+  else if (act === 'chapterAdd') addChapter();
+  else if (act === 'pwSave') savePassword();
+  else if (act === 'signOut') signOut();
+  else if (act === 'templates') openTemplates();
+  else if (act === 'whatsapp') openWhatsApp();
+  else if (act === 'print') printNewsletter();
+  else if (act === 'noFile') { state.attachment = null; renderAttachment(); }
+  else if (act === 'bdaySave') saveBirthday();
+  else if (act === 'bdayPreview') previewBirthday();
+  else if (act === 'save') {
+    server('saveDraft', draftJson()).then(function () { toast(LIVE ? 'Draft saved to your Google Sheet.' : 'Draft saved in this preview.'); }).catch(fail);
+  } else if (act === 'blank') {
+    ask('Start a blank newsletter?', 'This clears the text in the editor. Your members and sent history stay.', 'Clear text', function () {
+      loadContent(blankContent(state.data));
+    });
+  } else if (act === 'addOne') {
+    var m = { name: $('#mName').value, email: $('#mEmail').value, chapter: $('#mChapter').value, category: $('#mCategory').value, birthday: $('#mBirthday').value.trim() };
+    if (!EMAIL_RE.test(m.email)) { toast('Enter a valid email address.', true); return; }
+    if (m.birthday && !parseBirthday(m.birthday)) { toast('Write the birthday like 15-08 or 15 Aug.', true); return; }
+    addMembers([m], function (r) { if (r.added || r.updated) { $('#mName').value = ''; $('#mEmail').value = ''; $('#mCategory').value = ''; $('#mBirthday').value = ''; } });
+  } else if (act === 'import') {
+    var parsed = parseMembers($('#paste').value);
+    if (!parsed.members.length) { toast('I could not find any email addresses in that text.', true); return; }
+    addMembers(parsed.members, function () { $('#paste').value = parsed.skipped.join('\n'); });
+  }
+});
+
+$('#loginBtn').onclick = signIn;
+$('#password').onkeydown = function (e) { if (e.key === 'Enter') signIn(); };
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeModal();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.card) { e.preventDefault(); e.target.click(); }
+});
+
+document.addEventListener('input', function (e) {
+  var el = e.target;
+  if (el.dataset.path) { setPath(state.data, el.dataset.path, el.value); changed(); }
+  if (el.id === 'search') renderMembers();
+});
+
+document.addEventListener('change', function (e) {
+  var el = e.target;
+  if (el.dataset.toggle) {
+    state.data[el.dataset.toggle].on = el.checked;
+    $('#card-' + el.dataset.toggle).classList.toggle('off', !el.checked);
+    changed();
+  }
+  if (el.dataset.upload && el.files[0]) {
+    var key = el.dataset.upload;
+    readImage(el.files[0], key).then(function (data) {
+      state.data.images[key] = data; renderImageField(key); changed();
+    }).catch(fail);
+  }
+  if (el.dataset.check) { setPath(state.data, el.dataset.check, el.checked); changed(); }
+  if (el.dataset.file !== undefined && el.files[0]) {
+    var file = el.files[0];
+    el.value = '';
+    if (file.size > 3 * 1024 * 1024) { toast('That file is over 3 MB. Choose a smaller one, or paste a Google Drive link into your message.', true); return; }
+    var fileReader = new FileReader();
+    fileReader.onload = function () { state.attachment = { name: file.name, data: fileReader.result, size: file.size }; renderAttachment(); };
+    fileReader.readAsDataURL(file);
+  }
+  if (el.id === 'chapterFilter') renderMembers();
+  if (el.dataset.active !== undefined) {
+    server('setMemberActive', el.dataset.active, el.checked).then(function (m) { state.members = m; renderMembers(); updatePreview(); }).catch(fail);
+  }
+  if (el.id === 'csvFile' && el.files[0]) {
+    var reader = new FileReader();
+    reader.onload = function () { $('#paste').value = reader.result; toast('File loaded. Press Import to add the members.'); };
+    reader.readAsText(el.files[0]);
+    el.value = '';
+  }
+});
+
+window.addEventListener('beforeunload', function (e) { if (state.sending) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('resize', debounce(sizeFrame, 150));
+
+/* ---------- demo server, used only when the page is not running inside Google ---------- */
+var demoServer = (function () {
+  var categories = ['Chartered Accountant', 'Interior Designer', 'Logistics', 'Insurance Advisor', 'Architect', 'IT Services', 'Real Estate', 'Caterer', 'Lawyer', 'Printer', 'Solar Energy', 'Travel Agent'];
+  var month = new Date().getMonth();
+  var short = function (m) { return MONTHS[m % 12].slice(0, 3); };
+  var members = categories.map(function (cat, i) {
+    return {
+      name: 'Demo Member ' + (i + 1), email: 'member' + (i + 1) + '@example.com', chapter: 'Chapter ' + 'ABC'.charAt(i % 3), category: cat, active: true,
+      birthday: (2 * i + 3) + '-' + short(month + (i % 4 === 0 ? 0 : i))
+    };
+  });
+  var campaigns = [], contents = {}, quota = 100, draft = '', birthday = { on: false, message: '' };
+  var password = 'demo';
+
+  /* the website preview: sample region text and chapters, kept in this browser */
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem('bniKutchDemoRegion') || '{}') || {}; } catch (e) { saved = {}; }
+  var region = saved.region || {
+    name: 'BNI Kutch', motto: 'Givers Gain.', headline: 'Business people from Kutch, passing each other work',
+    intro: 'One table, one purpose: to help each other grow. Members meet every week to build trust and pass qualified referrals.',
+    about: 'BNI Kutch is part of BNI, the world\u2019s largest business networking organisation. Members meet over breakfast, ' +
+      'learn what each other does, and pass business to people they have come to trust.\n\nOnly one person from each business ' +
+      'category joins a chapter, so members never compete with each other at the table.',
+    joining: 'If you would like a seat at the table, write to us and we will invite you to a meeting as a visitor.',
+    meeting: 'Every Thursday, 8:00 AM', address: 'Hotel Annapurna, Bhuj', email: 'hello@bnikutch.example',
+    phone: '+91 98250 00000', whatsapp: '919825000000', facebook: '', instagram: '', linkedin: '', youtube: '',
+    show: { chapters: true, directory: true, events: true, news: true, marketplace: true, contact: true }, updated: ''
+  };
+  var chapters = saved.chapters || [
+    { name: 'Neptune', day: 'Thursday', time: '8:00 AM', venue: 'Radisson Hotel Kandla, Gandhidham', leader: '', active: true },
+    { name: 'Fortune', day: 'Tuesday', time: '7:30 AM', venue: 'Radisson Hotel Kandla, Gandhidham', leader: '', active: true },
+    { name: 'Genesis', day: 'Friday', time: '8:30 AM', venue: 'Ilark Hotel, Bhuj', leader: '', active: true },
+    { name: 'Sharks', day: 'Saturday', time: '8:00 AM', venue: 'Ilark Hotel, Bhuj', leader: '', active: true }
+  ];
+  function chapterList() {
+    return chapters.filter(function (c) { return c.active !== false; }).map(function (c) {
+      return { name: c.name, day: c.day, time: c.time, venue: c.venue, leader: c.leader, active: true };
+    });
+  }
+  function regionAdmin() {
+    var page = location.href.split('#')[0].split('?')[0].replace(/Index\.html$/, 'Site.html');
+    return {
+      region: region, chapters: chapterList(), members: members.length,
+      listings: 0, giveask: 0,
+      siteUrl: page, portalUrl: page.replace(/Site\.html$/, 'Portal.html'), newsUrl: page.replace(/Site\.html$/, 'Home.html')
+    };
+  }
+  function demoStore(key, value) {
+    try { localStorage.setItem(key === 'region' ? 'bniKutchDemoRegion' : key, JSON.stringify(value)); } catch (e) { /* storage unavailable */ }
+  }
+
+  /* The preview keeps published newsletters in this browser, so the home page preview can show them. */
+  var page = location.href.split('#')[0].split('?')[0].replace(/Index\.html$/, 'Home.html');
+  var home = { code: '', url: page };
+  var issues = copy(window.DEMO_ISSUES || []);
+  try {
+    issues = JSON.parse(localStorage.getItem(DEMO_ISSUES_KEY)) || issues;
+    home.code = (JSON.parse(localStorage.getItem(DEMO_HOME_KEY)) || home).code;
+  } catch (e) { /* storage unavailable */ }
+  function storeDemo(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable or full */ } }
+  function issueList() {
+    return issues.map(function (i) {
+      var from = new Date(i.visibleFrom);
+      return {
+        id: i.id, title: i.title, label: i.label, summary: i.summary, visibleFrom: i.visibleFrom,
+        date: pad(from.getDate()) + ' ' + MONTHS[from.getMonth()].slice(0, 3) + ' ' + from.getFullYear(), visible: from.getTime() <= Date.now()
+      };
+    }).sort(function (a, b) { return Date.parse(b.visibleFrom) - Date.parse(a.visibleFrom); });
+  }
+  function findIssue(id) { return issues.filter(function (i) { return i.id === id; })[0]; }
+  function saveIssue(web, id, when) {
+    var old = findIssue(id);
+    var issue = old || { id: 'demo-issue-' + Date.now() };
+    issue.visibleFrom = old && Date.parse(old.visibleFrom) <= Date.parse(when) ? old.visibleFrom : when;
+    ['title', 'label', 'summary', 'html', 'images', 'content'].forEach(function (k) { issue[k] = web[k]; });
+    if (!old) issues.push(issue);
+    storeDemo(DEMO_ISSUES_KEY, issues);
+    return issue.id;
+  }
+  function refuse(message) { return new Promise(function (resolve, reject) { setTimeout(function () { reject(new Error(message)); }, 120); }); }
+  function later(value, ms) { return new Promise(function (r) { setTimeout(function () { r(copy(value)); }, ms || 120); }); }
+  function list() { return campaigns.slice().reverse(); }
+  function find(id) { return campaigns.filter(function (c) { return c.id === id; })[0]; }
+  function progress(c) { return { id: c.id, total: c.total, sent: c.sent, failed: 0, skipped: 0, pending: c.pending, status: c.status, quota: quota, errors: [] }; }
+  return {
+    login: function (given) { return given === password ? later({ token: 'demo' }) : refuse('Wrong password.'); },
+    logout: function () { return later(true); },
+    changePassword: function (current, next) {
+      if (current !== password) return refuse('The current password is not right.');
+      password = next;
+      return later({ token: 'demo' });
+    },
+    publishIssue: function (p) {
+      var id = saveIssue(p.web, p.issueId, new Date().toISOString());
+      return later({ id: id, issues: issueList() }, 400);
+    },
+    getIssueForEdit: function (id) { var i = findIssue(id); return later({ content: i.content, images: i.images }); },
+    removeIssue: function (id) {
+      issues = issues.filter(function (i) { return i.id !== id; });
+      storeDemo(DEMO_ISSUES_KEY, issues);
+      return later(issueList());
+    },
+    saveHomeSettings: function (s) {
+      home = { code: s.code, url: s.url || page };
+      storeDemo(DEMO_HOME_KEY, { code: home.code });
+      return later(home);
+    },
+    getAppData: function () { return later({ members: members, me: 'admin@example.com', quota: quota, draft: draft, campaigns: list(), birthday: birthday, sheetUrl: '', home: home, issues: issueList(), region: regionAdmin() }); },
+    getRegion: function () { return later(regionAdmin()); },
+    saveRegion: function (patch) {
+      Object.keys(patch).forEach(function (k) {
+        if (k === 'show') { region.show = region.show || {}; Object.keys(patch.show).forEach(function (x) { region.show[x] = patch.show[x]; }); }
+        else if (patch[k] !== undefined) region[k] = String(patch[k]);
+      });
+      region.updated = 'just now';
+      demoStore('region', { region: region, chapters: chapterList() });
+      return later(region);
+    },
+    saveChapter: function (chapter, oldName) {
+      var at = chapterList().map(function (c, i) { return { c: c, i: i }; })
+        .filter(function (x) { return x.c.name.toLowerCase() === String(oldName || chapter.name).toLowerCase(); })[0];
+      var clean = { name: chapter.name, day: chapter.day || '', time: chapter.time || '', venue: chapter.venue || '', leader: chapter.leader || '', active: true };
+      if (at) chapters[at.i] = clean; else chapters.push(clean);
+      demoStore('region', { region: region, chapters: chapterList() });
+      return later(chapterList());
+    },
+    removeChapter: function (name) {
+      chapters = chapters.filter(function (c) { return c.name.toLowerCase() !== String(name).toLowerCase(); });
+      demoStore('region', { region: region, chapters: chapterList() });
+      return later(chapterList());
+    },
+    getStatus: function () { return later({ quota: quota, campaigns: list(), members: members, issues: issueList() }); },
+    addMembers: function (incoming) {
+      var byEmail = {}, added = 0, updated = 0, duplicates = 0, invalid = [];
+      members.forEach(function (m) { byEmail[m.email.toLowerCase()] = m; });
+      incoming.forEach(function (m) {
+        var match = String(m.email).match(EMAIL_RE);
+        if (!match) { invalid.push(m.email); return; }
+        var details = { name: (m.name || '').trim(), chapter: (m.chapter || '').trim(), category: (m.category || '').trim(), birthday: birthdayText(m.birthday) };
+        var old = byEmail[match[0].toLowerCase()];
+        if (old) {
+          var changes = Object.keys(details).filter(function (k) { return details[k] && details[k] !== old[k]; });
+          changes.forEach(function (k) { old[k] = details[k]; });
+          if (changes.length) updated++; else duplicates++;
+          return;
+        }
+        details.email = match[0];
+        details.active = true;
+        byEmail[match[0].toLowerCase()] = details;
+        members.push(details);
+        added++;
+      });
+      return later({ added: added, updated: updated, duplicates: duplicates, invalid: invalid, members: members });
+    },
+    updateMember: function (oldEmail, m) {
+      members.forEach(function (x) {
+        if (x.email !== oldEmail) return;
+        x.name = m.name; x.email = m.email; x.chapter = m.chapter; x.category = m.category; x.birthday = birthdayText(m.birthday);
+      });
+      return later(members);
+    },
+    setMemberActive: function (email, active) { members.forEach(function (m) { if (m.email === email) m.active = active; }); return later(members); },
+    removeMember: function (email) { members = members.filter(function (m) { return m.email !== email; }); return later(members); },
+    saveDraft: function (json) { draft = json; return later(true); },
+    sendTest: function () { return later({ quota: quota }, 700); },
+    startCampaign: function (p) {
+      var total = members.filter(function (m) { return m.active && (p.chapter === '*' || m.chapter === p.chapter); }).length;
+      var issueId = p.publish ? saveIssue(p.web, p.issueId, p.sendAt || new Date().toISOString()) : '';
+      var c = {
+        id: 'demo-' + Date.now(), created: formatWhen(new Date().toISOString()), subject: p.subject, audience: p.chapter === '*' ? 'All members' : p.chapter,
+        total: total, sent: 0, failed: 0, pending: total, status: p.sendAt ? 'Scheduled' : 'Sending', sendAt: p.sendAt, issueId: issueId, reusable: true
+      };
+      campaigns.push(c);
+      contents[c.id] = p.content;
+      return later({ id: c.id, total: total, skipped: 0, status: c.status, quota: quota, issueId: issueId, issues: issueList() }, 500);
+    },
+    sendNow: function (id) {
+      var c = find(id);
+      if (c.status === 'Scheduled') {
+        c.status = 'Sending';
+        var issue = findIssue(c.issueId);
+        if (issue) saveIssue(issue, issue.id, new Date().toISOString());
+      }
+      return later(progress(c));
+    },
+    processQueue: function (id, max) {
+      var c = find(id);
+      if (c.status === 'Sending') {
+        var n = Math.min(max, 4, c.pending, quota);
+        c.sent += n; c.pending -= n; quota -= n;
+        if (!c.pending) c.status = 'Completed';
+      }
+      return later(progress(c), 500);
+    },
+    cancelCampaign: function (id) {
+      var c = find(id);
+      c.status = 'Cancelled';
+      c.pending = 0;
+      var issue = findIssue(c.issueId);
+      var wanted = campaigns.some(function (x) { return x.issueId === c.issueId && x.status !== 'Cancelled'; });
+      if (issue && Date.parse(issue.visibleFrom) > Date.now() && !wanted) {
+        issues = issues.filter(function (i) { return i !== issue; });
+        storeDemo(DEMO_ISSUES_KEY, issues);
+      }
+      return later(list());
+    },
+    getContent: function (id) { return later(contents[id] || ''); },
+    saveBirthdaySettings: function (s) { birthday = { on: s.on, message: s.message }; return later(birthday); }
+  };
+})();
+
+/* ---------- the region website and the member portal ---------- */
+
+var CHAPTER_FIELDS = ['chapterName', 'chapterDay', 'chapterTime', 'chapterVenue', 'chapterLeader'];
+var SITE_FIELDS = { siteName: 'name', siteMotto: 'motto', siteHeadline: 'headline', siteIntro: 'intro', siteAbout: 'about',
+  siteJoining: 'joining', siteMeeting: 'meeting', siteAddress: 'address', siteEmail: 'email', sitePhone: 'phone',
+  siteWhatsapp: 'whatsapp', siteFacebook: 'facebook', siteInstagram: 'instagram', siteLinkedin: 'linkedin', siteYoutube: 'youtube' };
+var SITE_SWITCHES = { showChapters: 'chapters', showDirectory: 'directory', showEvents: 'events', showNews: 'news',
+  showMarketplace: 'marketplace', showContact: 'contact' };
+
+function renderWebsite() {
+  var info = state.region;
+  if (!info) return;
+  var region = info.region || {};
+  Object.keys(SITE_FIELDS).forEach(function (id) {
+    if (document.activeElement !== $('#' + id)) $('#' + id).value = region[SITE_FIELDS[id]] || '';
+  });
+  Object.keys(SITE_SWITCHES).forEach(function (id) {
+    $('#' + id).checked = !region.show || region.show[SITE_SWITCHES[id]] !== false;
+  });
+  var site = info.siteUrl || '';
+  var openSite = $('#openSite');
+  openSite.hidden = !site;
+  openSite.href = site || '#';
+  openSite.target = LIVE ? '_blank' : '_self';
+  var openPortal = $('#openPortal');
+  openPortal.hidden = !site;
+  openPortal.href = site ? (info.portalUrl || site + '?page=portal') : '#';
+  openPortal.target = LIVE ? '_blank' : '_self';
+  $('#siteChapters').innerHTML = (info.chapters || []).length
+    ? '<table class="list cards"><tr><th>Chapter</th><th>Meets</th><th></th></tr>' + info.chapters.map(function (c) {
+      var when = [c.day, c.time].filter(function (x) { return x; }).join(', ');
+      return '<tr>' + labelled('Chapter', '<b>' + esc(c.name) + '</b>' + (c.venue ? '<br><span class="muted">' + esc(c.venue) + '</span>' : '')) +
+        labelled('Meets', esc(when || 'Not set')) +
+        '<td style="white-space:nowrap"><button type="button" class="btn small" data-edit-chapter="' + esc(c.name) + '">Edit</button> ' +
+        '<button type="button" class="btn small" data-remove-chapter="' + esc(c.name) + '">Remove</button></td></tr>';
+    }).join('') + '</table>'
+    : '<div class="empty">No chapter yet. Add your first one below; it shows on the website.</div>';
+}
+
+function saveWebsite() {
+  var patch = { show: {} };
+  Object.keys(SITE_FIELDS).forEach(function (id) { patch[SITE_FIELDS[id]] = $('#' + id).value; });
+  Object.keys(SITE_SWITCHES).forEach(function (id) { patch.show[SITE_SWITCHES[id]] = $('#' + id).checked; });
+  server('saveRegion', patch).then(function () {
+    return server('getRegion');
+  }).then(function (info) {
+    state.region = info;
+    renderWebsite();
+    toast('Website saved. Open it to see how it looks.');
+  }).catch(fail);
+}
+
+function addChapter() {
+  var chapter = {
+    name: $('#chapterName').value.trim(), day: $('#chapterDay').value.trim(), time: $('#chapterTime').value.trim(),
+    venue: $('#chapterVenue').value.trim(), leader: $('#chapterLeader').value.trim()
+  };
+  if (!chapter.name) { toast('Give the chapter a name first.', true); return; }
+  saveChapter(chapter, '').then(function () {
+    CHAPTER_FIELDS.forEach(function (id) { $('#' + id).value = ''; });
+  });
+}
+
+function saveChapter(chapter, oldName) {
+  return server('saveChapter', chapter, oldName).then(function (chapters) {
+    state.region.chapters = chapters;
+    renderWebsite();
+    toast('Chapter saved.');
+  }).catch(fail);
+}
+
+function editChapter(name) {
+  var c = (state.region.chapters || []).filter(function (x) { return x.name === name; })[0];
+  if (!c) return;
+  modal('<h2>' + esc(c.name) + '</h2>' +
+    '<div class="field"><label for="ecName">Chapter</label><input type="text" id="ecName" value="' + esc(c.name) + '"></div>' +
+    '<div class="row2"><div class="field"><label for="ecDay">Day</label><input type="text" id="ecDay" value="' + esc(c.day) + '"></div>' +
+    '<div class="field"><label for="ecTime">Time</label><input type="text" id="ecTime" value="' + esc(c.time) + '"></div></div>' +
+    '<div class="field"><label for="ecVenue">Venue</label><input type="text" id="ecVenue" value="' + esc(c.venue) + '"></div>' +
+    '<div class="field"><label for="ecLeader">Chapter leader email</label><input type="text" id="ecLeader" value="' + esc(c.leader) + '"></div>' +
+    '<div class="modal-actions"><button type="button" class="btn" data-act="close">Cancel</button>' +
+    '<button type="button" class="btn primary" id="ecSave">Save</button></div>');
+  $('#ecSave').addEventListener('click', function () {
+    saveChapter({
+      name: $('#ecName').value.trim(), day: $('#ecDay').value.trim(), time: $('#ecTime').value.trim(),
+      venue: $('#ecVenue').value.trim(), leader: $('#ecLeader').value.trim()
+    }, c.name).then(function () { closeModal(); });
+  });
+}
+
+function removeChapter(name) {
+  ask('Remove ' + name + '?', 'It comes off the website. Members stay on the list; only the chapter meeting goes.', 'Remove', function () {
+    server('removeChapter', name).then(function (chapters) {
+      state.region.chapters = chapters;
+      renderWebsite();
+      toast('Chapter removed.');
+    }).catch(fail);
+  });
+}
+
+/* ---------- start ---------- */
+function loadApp() {
+  server('getAppData').then(function (app) {
+    state.members = app.members; state.me = app.me; state.quota = app.quota;
+    state.campaigns = app.campaigns; state.sheetUrl = app.sheetUrl; state.birthday = app.birthday;
+    state.home = app.home; state.issues = app.issues; state.region = app.region || null;
+    state.data = pickDraft(app.draft);
+    state.loaded = true;
+    buildEditor(); fillEditor(); renderMembers(); renderBirthdaySettings(); renderHistory(); renderHome(); renderChip(); updatePreview();
+  }).catch(function (e) {
+    if (signedOut(e)) { showLogin(); return; }
+    modal('<h2>Could not load</h2><p>' + esc(e.message || e) + '</p><p>Run <b>setup</b> once in Apps Script and then reload this page.</p>');
+  });
+}
+
+/* "Back to the home page" on the sign-in screen */
+function linkToHome(url, target) {
+  var a = $('#loginHome');
+  a.hidden = !url;
+  a.href = url || '#';
+  a.target = target;
+}
+
+function init() {
+  $('#appLogo').src = LOGOS.app;
+  $('#loginLogo').src = LOGOS.app;
+  $('#demoBar').hidden = LIVE;
+  $('#helpSetup').hidden = LIVE;
+  $('#loginDemo').hidden = LIVE;
+  if (!LIVE) linkToHome(location.href.split('#')[0].split('?')[0].replace(/Index\.html$/, 'Home.html'), '_self');
+  else server('getHome', {}).then(function (h) { linkToHome(String(h.adminUrl || '').replace(/\?page=admin$/, ''), '_top'); }).catch(function () { linkToHome(''); });
+  state.token = readToken();
+  if (state.token) loadApp(); else showLogin();
+}
+</script>
+<script>
+var LOGOS = {
+  color: 'data:image\/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAAEbCAYAAACV0PCVAAA2eElEQVR42u2deZwU1dX+n1PVw6KIQOAlKkw3iXuY6e7RGI2v+xKXLG4o7sDMNMygWX4xq5qYaBKT+GZDZqCnZyAaNYpxi4lG45LEuCQ63T0gbkSmATFuuCHLTFed3x8sDjjD0lXdXVX9fD\/xEximq26fe+95zjn31i3JRKJTFXIxSMGoqiWQ1wS6EoJXAKxUW1bAwCvx7kx3JdokO6F2P1uNuf7rS\/vGulxXe9D7Z\/m4cUPfDI2+z1d9A11b1509uVjXz4SjZ6jIl303ZK38N+qWL3o6COMyBCAC4CjKSuGIyMYJIx\/+0Njwf+lIDADegOoKQJ4H8E8D9hPRXFdnkG1i5e3dxDSO8l9fGkelw7Hn4rnM40Hun3fXDzcR8te8F8UHxby+rdhLxF82UbUbgiJGmwSJFJ8xEBkDIA7gXBsGOiPRdQJ5Coo\/GbZ9X3R51yKaySuROBZkx9bGo691vU5rEE+LUcCyecPeIqwnJYv2IEMAHAXBz2zTWJgOR5enw9HrO8fXHEnrlDtLwp72EPkDLVFxLt43vjCIYgRsLiwRD3jBcRCZKab5t3Q4+nImEv1BNlw7wb+CGxKf98f\/piOxXwZ1uIXU8l3\/KITBs6qKrRcFdZ2TguRNZzhBId+zxXi5MxK9LxuuPZZGKQtfzYSjp9MMxDNipLg4tix7Y1C\/omEIlD3t5UxDTrLFeCgdjnZ2Vtee5Z9oNh+IcWVDftdZHT8waOMqL6b6by5okdss6u3vj4YgixHANSQ\/ZU1xMYwFnZHo3\/1QyvN9yW6z2bELRO\/Jjq3dNUjDiSW7fu\/gTZtsLNPFctmOoLs5luz8lzEdYcF4NhOJfksBkxYpiSh90h4it9ISpCxiFPAyHQXJ\/w5yqEKuzYSj\/35m3IF70yIlMfqpmXD0ChqCUIwoSKR\/JxkXc1BXJhy9hMYogX8AfthZXXscLUEoRkUSJG5qCEC2JDKrMxz11HMzQdnUsJWxRUQWpCOxiN+\/Cjc19HsH9dC8rq80MQK4qSFIvvKMdCR2p3ok6w3KpoZ+DD1SofcswoGD\/Pw1uKmh3zuU3yabNjB0Z+dVoh9jyS5YnJaORG+mGYottlLTGx40j5YgrotRBZbpthAkluwC5yzPSYdjPy9\/NJvXgBv6vEwkOt2vzWfJrt87lNUmorioksUIYMkuqM7yskx19PPlbUIo8OPKhszKhKNxP7adJbt+71Aem6iqQCfHlmV\/V+muiyW7oGb\/glsWjp\/4SVqimKKLKhtyb1d1zUhagxQsRoJzY91ZPucGluwC7C1lWK8R+mP5otm8VoaZsadlmHf4rd0s2fV7By3DAJrqVIyWRiJDAiNILNkF2lkekA7HLi+P8whV0rg6OhOOXuenBrNkN0BdoZSZEXRyvDvzWyeXyVRHP\/WOjvi\/wAgS3XbQVUmvzO5VO46GKLYrk6\/zZHCyw2LkQpmuszp+oAr+ASAwJWMKUvAVabAdMubSDsXHhvwuO6F2P1qClEKMROzHIBKo9UsKUkVoEk7JjIseQkMU2cyCXSzb+FPQTgYnFCMKEnF3Lpi4lFYoiSjxZHBCMaIgkW3OB8hkbk8umSqdmo7UfoeGIBQjChLpP3IP5cXgqeAlc0JyTXZ87RE0BMWIYkRBIv2qEs6jEUoWARi2IXctDh+wB41BMaIYUZDIR\/RI9l+458TxtETJRGnUOgy61+8ngxOKEQWJFIV8yDyZViilJkkdTwanGFGMKEikv7ki+BytUPLU9Lx0dayRhqAYUYwoSGTLkP34kszLCjnLbidmWrKruuYgz2TKPMuuSNPLuRilI7GYGPrPShMjClJFBusYXop1pAo7y25HReAer2y951l2bidGsACc7kZmBNWHAYyozLiNVByWaR5AK5Qlet4zb5h3KXigcZBQhSWCs+LdmbscidGEeLQSy3QUpEqfQKYcSCuULUM9MhOJXktLUIy2FiOo\/r2SxYiCVLnTiBlSeWXpm+lw7BTagWLUV4wEGF7pNg0Zflgp7H80vAKRJe5cSncTYOTG6GREBTjECUXvHuRVEKLXGthCt6XHxeLxFZmXynF3bmro9w47dX1D9PxYd9aRGGXC0bhuWDMa7mi6BUWQbIWIDyvaCtxR1535cjGu\/Ux44gEmzP0VciCgkyEyMViRnY6iIJTbu8quCOkfF4058OCJbyxeTYN4YmbIji7via3nxJZlb3MsRoK\/AdjNsVYHRZA4CD\/KQblFzwF4DsCdAH7UVV1zkGWYlwCYEghfGKAXevm8J\/br3aXqBgBn0BY+6jUXxCgbrq2zBY8Cshst2ifrNMSf6V4p2127bOEz8e7MVAP2YVAsDkC\/U5C8kymdng7HvkFDeKIztu9TbJztRmZki\/GQi2IUmJKdYas\/0z1bS78hI9rd9eQgq+cIVfzH5\/2+e\/GzMD6HtBP+5NpSnwzO55D6vcOA19\/0nFF8WWaBkzt0TohHbZFH4e5adWDmmp8zJLsc9\/3UisWrYMhxCrzn46jceGnU3sOL6zx4UsPO9IdtyN3ZvWrHleqW3NSwcxmSKM51upsuE47GRe1\/FGE3HTOkSsyQNlG3NJ0zoD\/2c8dbRnEdEjOknRalkVZI7tYSresyQ9qxDMn9zKgoa0bByZD8XOco5813x7u\/VsVbfjXe\/m++8D4zJK9pktRlItHZzJDKlSH1N5DtyU4zo67qmoOKlBkFDm5qKJAJ3d3rBHq\/P6Vcuc3Yu243kYlEp9IOZbG9bqlF9qS6ZV23O7liNlxblzfMh4q8m44lu3JTzpJdnzz5YZ9OvGXFtw1Ldg68S2smHI0X8x4s2fV7B9kQr20o0zkVo84J8aglxiNS\/E1ELNkRABYW+VOP8CI7z9MdNNiG3OuVk8ErKhhQ5HkcUBkFibvsHAzekLzu0xB8cfFvwTUkR5Ik2NMyzFuLdX2uIfVncyNvQM\/x4ZpRcEp2nPoOEqQe05eCJKJ\/Z+\/5ghPS4diPaIbSEM9lWmK57B2OMqPxEw8uwZpRcDMkriEVzljjNd9FJqrIh7p7Hyl+NMs1JJcM+d1inAzONST36ZwQj8IMPVSCNaOPjhJmSORNjB7nv1br3ydicQ97z1d9dmtXdc0naAePixHXjJwLEteQnISZ2Mt\/AbfcUYr7cA3JzU6TYXkx782Ord3VrUtyDck9suHaOqj+rYxixDUkAkDhu5esGXn7bnacHzUJB9hDpYOW8BaZcdFDbJFHy1CmC2aGxDUkRyHbFJ+Z7a7oK10rSmMariEVwapnd4aj\/8+V5J5rSI7pHD\/xYDXhhQ0MXEOqdNLh2EwAY3zlzlR\/yJ7zvSj9rNQng5P+xUgM8xGIDKM1KEhlZdGeB1YD+lN\/RZf6x1gum2bv+VyOBKZtyF2LwwfsQWtQjChIlT4YPx4f0zto0F8hsqtf2qwKq8qyvsbeC4wqjVqHQfcq3\/hMMQqaIHGX3Y6zcPzET8pg+ykA+\/gsqp5Vs3xRSV8qyF12xe5TqcuEY78u9PPcZbfzZMZFDxHTfNiDYsTDVctNKTc1dH48PqYzHJ3Va4aeg8gEXxlK9RVjrX1F6Z0HNzWUwMjNnZHacwv5KDc17Hxm5JENDP2PhIDg55S\/6FFBOhI7DYqzIXquX\/tcBPXR17o+KH3n5FVYUSqBJzJuTkdiz8W7MxlmSMUhG6k91FbxVZnet4JkePVps+2zVzoSO9qx47Ts4WIaowQ6UlVGK3R\/AfaDyKd8H3sofhzLZf\/CYR547uyqrqmrXbbwbZrCdTH6jA\/EKDAlu5CtEPGh0xWRMwCc4fg6prGpHIAN\/wtI9qv4czyXuZwupSKIbDwZ\/ESawj06wzWH2SoP+iAz4nNIxMtipI8Nq1p9RnlnCNeQSswJneHo1TsciXINadtiNH7iwQLjAZbpSixIft1lRwbSIn3Y6g19bp8lS9aX13lwl10ZqgZXZKqjn9+R3+Ua0rYzI59t7eYuO+JJMXpoUK735INXPrOm\/M6DGVJZxoDglh05GZwZ0nYzIz89ZxSckh0zpIBEx9Df1OWyx3vl1RLMkMqWJg2zxPzj03setAszpJ0UownxqE8femWGRLwyEnUdFOfHurNfoTXIRs99oDEoz5PBdxbLOsqnJzBwUwPxgBgpngvBjsdzmZu9N0NYsiuv\/eWcdCQ2YJDCkh2hIBG3pmaPql6zW9XqeG33wudpDzJAwPJ\/2UjtZ2gJ4htB4hqS35yMPiS9qKnLZa8s9066bUezXEMqe5YkMG3I3f2dDM41pH7v4NcxywdjScnH3IsK\/X5druv3tAXZCSc7dp0MugPAYbTFdueY+HQ5hmtIpGQp0SKBTo53Z\/er66YYkUK8lRzaGY7+hpYgnhckluw8nYj\/PJ7L1sS6s7fSGMSRKIlc2hmpnUxLbNNKLNmVW5C47dvToe030uHoqnQ4em8mEv1aOhIbQaMU2eS2fkGBXDCHk3FL17iaGvbygH5dfNu1zJBIiULbkRA5VSG\/APB2ZyR6S7o6djgNUxxssd+CyJcUui6I388yjbsZ2DBDYoZEXAqFZDIMPNYZiWXT1dHE8nHjhnqznSGfrg6bUrc0nRWV+oAGOBOgWODH55CYITFDIt4dgbUwZO6b5sdWpKtj3\/SaMPl127fCUgCI5zI3q+r1AR08x68ZNvQfnEXMkJghEbcj3lEw8NM3Q6NznZHaJhrEeYa06c91ueylqngioAFNlL3NDMlzgsRBGBjGCIyWdCT6fDoSO638MyQgRwetly8B+jqHlxfSAD4xGXQoSMGLffcDcGdnJHb39k58Jtun7r\/pNwzoF1Vh0RqEUJBIYTn8F81BVuaZcQfuTWs4I9rd9ZQAPE2dEAoSccA+hlmV7gzXnExTOCOey8yG4mZaghAKEik4VZJhAuPeTCT6LRrDGVW5nqkKXUhLEEJBIoWLkqGQa9Ph2M9pjMKZiMU9VT3WqQq8S2sQQkEijoQJl1GUnFGzctFy2PaZULVpDUJcFiQ+GFuRovSNYt\/G7w\/Gbou6ZV0PqeByDqZSD12+D2nAYRsUQeKDsZWIXttZXXtccZ2Hf48O2pHfq+vOXgvVP3EsldLrFvs5JD4YywyJlGH4iiEiC9KRWIQZ0s5nSJuoWtM7GcBLHFDMkJghMUMizkRppAK\/ZYZUWIYEABPfWLzatK2ToLqaA4oZEjMkFwSJw7ySI04cma6OJmiJwqldtvBlQM6hJQihIBHnqvSLhRMmjnU\/ms1XTCk4nsv8GYofczAVe6gqlxcoSCTYs1x2zduha9x3HqGKKgXHcpkroPgrB1Tx4OGqFCRSGVO9\/pnwxANoBycCDB32\/uozFVhGaxBSoCBxlx2BiIiErnU3mg3+Lrut2WfVkvcg8kUOqGKJPnfZDThsA0LItzG96h0iMqt4Q1MFwAgV2R3A7mrr7hBUi8gnFfiEANUBi\/C\/uHD8xE\/WLF\/0H7q+wqlbms52RmrPExg8iJWQnRUkWyE+rcyujHdnHi3XzV8atffw1bsN+7xCzwTkJBH4\/t1DeTN0KYCvuiNwwd\/2PaAodXfd0hmOflZELqGLcTMNKMW2b58O24Dg25KdISjrWWL7rFryXjyXubkulz1TBHsB+IHfD91UYIp716q8kt0WopTLXgrVxygjbnpdluwGnroBESQOc+fEuzPvxLszVwkQgerv\/DvhsXs6HDuFPepS+cGwzlLFq7QEIRSk8ghTLnshXCp7lSfU0jPYk+5Qs3TRawKcRUsQsoOC5Nejg7zc7nh35tcKnePTPOlLlTwh3FhD2mIs5DKPQzGTrsYX4RiPDiq3IPl4DcnT7bZ7Ql9XxUrfjWzB6Mxe0X0r1iW5tIa0lSi1qOqNdPieH\/1cQ2KGFLwMCQAOXvnMGkDbfTm6q+Qw5yFb5e6y649Bud4Gvv7cqdfl4aqBz5A4zItq3Dv9OfH1UPaeu2x6\/TlUV9EahAzgM1myKx6xXDatird8F24papyLWmVv++6PmpWLlqvq2XQ7haYB3PY94LANiiCxZFfkIS542XejW\/BJ586DJbv+qFvW9ZBCv0N5KcTrsmQ34LBlhsQMaQcH+VL\/jW75+PJx44YyQyqSKG14\/bkvy7nMkJghMUPqP1pSn4yUoX607+vmiEhlOj2zJPOhak3vRQp9njLjsdoAM6TyCpKPoyV\/lOwgH\/elfW0Z4+x7h\/jumm0w8Y3Fq0O2fSpff75TQSjHVMDxbcnOLxkSVPfwpSCZ5khn\/cOS3faoXbbwZbX1fLqhHQ5CWbIbaNgGRZD8WrLzQ4a0cPzET0JknC\/tq\/qxSsyQSlWy20Td8q57+Ppzr2RILNkxQwpwhtQrpp+j312c9Q8zpB0lnstcDugDlBxmSBWfIXGYF4fs2NpdYaDBt9GoyPvsxdJh2vZkAN20BKlkfFuy8zrWEPm1QMb7NhpVfc9ZNMuS3c5Qu2zh24ZlfwHQ9Zw9A6UBLNkNOGyDIkh+Ldl5mUwkOl1E6v38HQTq6GWDLNntPNHlXYsUOpUzaMAxyZLdQMOWGRLpj85w9EqFzPH797Btw1HJjhlSYdR1d92iqtdzJjFDqsgMicPcHbKR2s90RqJPiMgPg\/B9qsye5ezV8hDPZb+i0CdpCVJphIzi58FBFqFDbTWOVdGTbMgRQQlTVPHWxNzi\/zqLZvMqCPkwCrfKPh0EsBeKdVqvHUqLYA\/OtE12YcluwGEbFEHyr9PUcelI7Oiipo9qGxYwEsAIAUZCZAwg+0KxLwQH2hu9hwSs6imCRXR\/5aVm6aLXOsM1ZwLm47QGqZgMyVaIHw\/kEJEzAZxZzHvYYvQvNUFfdVM86zya5RqSU+pyC59Ih2MzIZhNV1WqNSSfDtuAwDUk0l\/6mXXuPPKsBLtAPJdpgepNtEQpSnaEgkS8N\/Ft\/KlSMyQvUpXrncbXn\/NwVQoSqcDkCEtiK7Kv0BLega8\/J5VCSERsmoH0kaT73Ilm\/bnLzhDbk\/OhZuWi5Z3VtWeLyF8rNnMvcsnOELH9WRPUsozZp\/fcd3SoaugREEQARBQSVqgBRU6gOQWWDkHv4wfmnnt1hwVJVQ1hJkw2TUpFRR\/yaavh2apB3bKuhzKR6LcVci1HajH63q++UEo6ZtPVscMh2gSR8\/UjQcOmfSEb9h6vx2CkI7EFAH4c785ktut\/eHQQ2RxnKd6MLcveW9E28MBzSNsi1p39qarewdFaFMfO55C2wbPjDhzVGYneAwOPQWRn3mQwCUC6MxK9p7O65vjtBMRCQSKbxnVrpVvAFO\/PB3OdXqSK5zheXa4O+DY4L\/7uw0x19Owes2qJQL6w1Z3\/A+jPxNLPATgGiitU9WqoPoKPZk9fEMN8MB2OtQ10nxCHIdnEIOltoRW8T\/S1rg8ye0VP0yo8DchutAgpqhhFolMV0rFVTna7qda1tcsWPrPVrz\/aN6PqMarOUgMXCOSIPsrU0BmJDqvrzp770QxJlTvtCKC4eWK3s+OCtoyG\/Lnt28trSH2JvZJ9ESqTK2uIFneBx\/atLyzeGlJnde1Zqmjv86N3xNYvxHOZSf2I0RZ8asXiVfFl2WRdd\/ZIQ+2D0Od9XwKZnI5E535EkLiGRABA8voDd50HXz9RbOK5zJ+h9o8qZozyLLuBh20xMqPq6P+KYSzYfJaPajrUk68tZJ05muvqtAwztuWbkSWRiUSn9\/09luwIVPUX8VeyL9IS\/iOe67qiMxI9WCCfozWIW3RV14zMi9wmHype16A1vUdOfGPx6nR17HAYqBrQn1iWPci0Xty64nLwy8+8C+Bz6UjsAQAnbPA9uG5x+IB7Nm0NpyBRjl7f5YN1V9EO\/iVk2+dahtkJIEJrEDewxPzOhyfN6\/tmr5468Y3FqzcmkvcAMmrAPNM00QsT6Ugso7Z9Wd2yrof6\/vuw91aftXq3XTMQmQCRYesx6FcAzgG4y45Avrn\/my+8TztswA+77LamdtnCt8289UVVrGUPFg532W0gO7b2f1T00s1Xt\/WS6CtdKzb\/fcc1IyaG8dd0OHZq3x\/us2rJe4Bc0McHnf1MeOIBAI8OqnR+G+\/O\/JZm8D+1KxYuFKCBliBOsYca5wlkyEb5eaFuWdcNA2shrgNwzOb\/FOdDsdVuXb3h6T0P2qXvT+K5zONQbD51xNDQhQAQEqjwLeaVhyqerstlptASW5Uq1LevsUY8l7k5E4l+RiFfZk8W4Ih9+ioeuL37UPWsDy8pH3k2UbZ4TYf9Qry769GtfuXmznD0ZRG5bmPzRhmhns8C+OtW12lVyPEAoIaeDuC7zJAqU4zeHIL1X6QlgkesO\/sVhf6DliCFsHzcuKEQOXzT36vQc2th6m79bYu\/GzL6I2M1l71DFWs2iJPs\/\/Se+46mIFWaGAHvhizr2J058JD4iyqxJin0v7QE2VlWhUZF+wSuSwp+NtEwj9wyGzKeHyC3+9emP4cGDT0oxE0NFZUZrQGsk2tXLFxIa\/SPHzc1bE3N0kWvZSO1p9uQJ9ijO+FDffsGQPearSp79lnBean\/oFb61LWN\/dKR2NEf\/pv9cagcLiKX9GndE3W5AQ5WVbwEwdEAYKuO4xpSBSGK0+LLFtJJbQM\/ryH1Jdrd9WRnJNok\/awBkP7hGhIAYESfq67u925915AElwG4rE8mtPUL1f9WZeTPGVAARd+SjR8wRFiyq5DU6AMD9snxZZkHaYzKoa47OwcAd1GSHXcVkPV9\/MZQB1d6AcDUeHfm6Jqli17bxg0H9flbD59DCrwW4VU1jMOj3V330xrbJwgluy3D3XdmQDXNnt0+fA4JUFir+ojTxwYQLe1z618asE9W1atV8eaHv4O3DbW7tpvbAWM\/vJS8bmxIv0hA1WgRbDm4bmk6S2PsGEEp2W1iQnf3OiOvX+Trz7eP7du1C\/dKdiHFCx9eVuP9i8iHc0RFX4p2d91fl8t+b5D01EB1xYbfkUNtMR7qHB\/fczuKdHCfPz\/LDCmwWqTtVWt6D6tbnl5Ja1RuhgQA0Ve6VhjQSexdZkjbo3bZwpc3BS8CGdI5vubIbWZIff48sXvxfyFbvC9phBj27wa6VzZcOwGQ\/TZ+hQ\/i3ZkMM6TACRH+o5Cj63LZhs1nT5GKzZA2i1Ku62EovskeZoa0XR8i2HwitxjmBdvKkLCVfsS7MxmozuvTtGO2Pjpos73FuOhDkcP9AI8OCpYYQX9al8vsXded\/hutQbYmnsv8nK8\/JzsQ1d7eR30aM+Oie+1Upgm9eqsL\/maAGzX1yU4XAIBhc8+33wePrcANVT094bru7Lc9E7P59AV9AjPQ82GM9dYFCn3enwFXsTdl+zY7drXd8VzXXapYstkqIXxvq4RscyIj\/bzQMprrWip9RUjkE+lw7PK+v5MOx34OyNiN2dGyaHf29g3CJGLTq\/tVi\/QPNqyJdd2ZiyeuXLzMW87Dny\/oM8QO9HwYv2LFWqMXXwLUdye8F\/u5VcO3vlBtd+0My4B+q89PEls8\/KqwPpRwtfq7Rr5n7dV9x5gCl2f3qh23UYxO3fj80kbsawUbrhlSVcOnT4NVqAhhJURv1Hxv6qAVi5fQIu7il1eYOyH2SvbFTHX0PDXwR\/Z43773qy90\/xXmsVz2jnQ49mcITtn4o0cy46Ofiy3PPlCXy4ze3ucPXvnimwCGb\/3z9PjYp1X0dvkwqcvUdXdtfnibrzD3DwsM2CfX5TJ71XVnv00xKlZmZ1XEfIgty95bSa8\/30HHzleY92Ew1jeoYvOZl7Yhd3VW1xxf6PU6wzWHqYkHN73aQoF3DbEnb5GlchB6eZTp\/QCmVH3Qs1u8O3M2H24lbhLPdV0B6AO0BOmPA3PPvQpDTlbgPQAQwVAxzAc7w9Hbu8bV1OzodTLjont1RmK\/FTEfF2D3zfIPnBZd2vVC39\/l4apeEiDFmyJ4TKF\/GZzvve1TKxbzYcYSE8TnkLaTFZwD1U6ITKj0vufhqh+lbmk6m51Qe4hlG\/eKYO8NwiRnWiHzzHQkdrfCvlXz+X9vXbHpnBAPi2pMgTMUuEi2bO1KE\/YXormuzq3vx8NVy5djvwfVJQAyBvBPQ+zHa3MLn6dlyktQn0MaMEvqzryzcNzE03rN0JMiGFrJfc\/DVfsnurTrhZdG7X3Q+8N3TQqk70GpXxIYX5LQIKQjMajiOYGug0h8k0bKR6RTH8Z6Y3L0v11v9HevEF1QUeKVVyF4QxSvA3gDgtcF+ipsLLXVenmw2i8z+yFeoWbFoq7OSO00wLiF1iD9sc+qJe9hFSanw7E\/quh1Avl4P7J4wMA70PVfUPlNXS5707buE1LIPACP0OQ7GZPYmhfRNTDwgbHeXhOS\/JohVes+mNDdvY7WAXZZ2\/vC2mGhY\/zW7t3eX\/tsJfZXXXfX77OR2qU2DM9mSYbd\/xZj966PO9SA794VZiP\/Wsky6lzmpqf3POjOUCh\/hoqcosDRIthjABF6TRX3isj18e5sZof8Kl0nIYSQQsnsFd1Xq2SLQ1RNWP+t7eYSBCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYRULkITEFKZJBKJats2w2rgYyIYqSojBBimwGqo\/a4Yxjuw7FUi5sq2ttkv0mKk6II0ZcaMSCiPSKEXWLu2qvOmm2a9V+qGNzY2HaWqjgXVMOzlyWTyP4V+fsqU5o+HQvb+hX5+fQiLb5wz5\/VS2q6+fmZYxJrgwGbpZDL57k7dc\/rMI8WyjEqaXFVVkm1tbX3bA8Kzu6pxqIpxCFQPUcF+Atln56+kr0KxBCL\/tIEHOpItj3jN5g0NM44u9LO2La92dLS+UOo2X3jhhbsOHrzrpwv9vGXq6\/Pmzl0chDkTMi2ZCkO+V+gFBg+zPwvgiZIOukTzdQp8HeJMj1SRA+zDHBlwsJ4MNToKtl8e5wG4paRRiKkXAcYPC\/18HsYRAB7bqXuq\/g1GRekRenutEwE8WI57T5r0taG7j1o3WVUutIFjNtdCRByURWQPCPYAcIQBfLu+sWmdQB5W0dt61q6+\/cYbb\/ygnPaeOrV5PAwULJKGoB1AQ6nbbQ7d\/ROAXXC7TdVbAUwOhCD5rcHTGpsuBfB1p9dR1VWw5fhke\/JVJsokKCQSiWoL5rcF6y6Gyi7FrMmLyBAApwjklEFDhs2pTzTdYaj8vK2tJcOeIIEXpGmNM840RH7jWIyA90RxTKq9ZQmHAAkCDQ2XTIDYV9nAReVYGN4oTuep4Lz6RNPNYptXpFLXL2XPkJ3KUv3S0Pr6GYcbYtzuysUs+5RUqrWL3U+CQH1jczMM+1kILvJCewRyHgz75frGpu+xd0jgMqSGhuYDYOgfXZksan8h1T7nn+x64v+sqGGsGoNuEOBEL7ZPRH5Qn2g+0kR+cjKZfJM9RrabIYk42xlg2irFnnQw9H5ARjq9lq24oK1tzr1utk8dfn81tOQVFjd2J5IdGG+GKcWbFzOOhVG1yKti9GG2hONsDS1qaGg6tNj3qqrK+3Jch2yL83GTIKmqOrmAZYgWq3HNzc3DIFUPAFLt2AkDl3a0tdzk+oRz+P3FLp79thG5Kod+CSaXbRXFzg2J5u\/DMB4CZLQvDCEYC0OeqE80nVfM2\/T2hnw5rvOGyfm4ac54uXE9vbgDIrUuZAQ\/bE+2XM\/uJn6nvrH5FwCu8mPbBXJTQ6L5++xFMqAgebVk15Bo+j0EJzi+kOqc9rbWok0CP5bsnAYiRmHfeX2lTS4RcTXgq29ovkYEX\/O5Wa5qbGyaUYwLOy3ZaZlOrmHJro9v8WLJriHR9CNAznGuFrgl1dbaVFSn48OSHQDb0YcL+86DK21yqart4pyYKQYuD4RdRFrr62cc7vZ1nZbsBChL6YwlO5ci5SJlRglAvuuCM7gv1dZyHruY+J0NzluCVXI2jDsTicQe7F2yxbDwUsluWmPTyYC0upAZ\/XuXIaHTSxLtsWS3o7BkVwBTp146Rky5I3i2wRhbQ3dPmjTJdOuaLNn5nxAclm\/cKks0NjZ\/WgV\/cCFrW2hI\/oRZs1pK4gAVhu1sFrhX1tmJPrOcxCEs2e0YFsRyeg0zZM0H5H+KNA7+CZVHBfL42rXGY30PSU4kEtW9qBptwN4DilqB1ED0OFfbIvj08BGjvwngJ25czrYH2zAsB80pT8lOVW3hixc2CJKqOkqSbNNwbMn6+ua9VfTPgAx1Jg7aLXbvCclU6t1SGdAwVOAgyRE1Sj4SnWbFhZBKthTtnvWNTU+JyCEFjpp3U8nWEV6cnPWJpkkATnHX+eE5CH6t+XU3d3R0vD\/Q7yWTyWUAlm3865+ADQe2Dh+5foYovgXBWJea9J2LLpqZvOGG2W85DgAsS0wfnt9rmSEJwQbxwEkNU6deOkYM6wHHz1QoXrNMPWZ+MvUau5X4nSlTvjoC2jPbrcBZVVcp5NsdbS1thV5jwYJfrgXwy0QiMddG6NsArnQhONpt0BC9DMB32OukrPFEIpHYxQzl74NggrPJhncswzp2\/pw53exSEgTMqvVfF8EYd9QI\/xYNRZ2I0VbZ05pUsuV7aklEoctdEMuZzc3Nw9jrpGybGq666irD1tACiBzkcDCvU8M6oVwvqOKmBg\/gYPOAQjxXvJ8yZcoQEcx0R4twvyH5w1OpWSvcbmd7++yc2OZRCrzlrPtkt568Ot4Ry00NARCkcj2HtOKV15MQ5\/VxFflSx9y5T5fNF\/I5pPLjYGOIQD33DEho0NAZbpzdCNWH25MtJyeTyd5itTWVun6p2Pp558IpU5xeg88hMUMqKENqSDRfCUG980GsZ3ckWx4oqy\/k4arlT5A8mOU45DIX5sZytXsmlaKxqVTrk6poc9aHOMzpc0k8XJUZ0k5nSNMam6cA+KHzCYcZ7cnWBWV3hjxctfwJkgeznEJpaJh5CiB7Oe5jG2e3t7evKlW7B4X0W6rq6H55DX2unBlSuWCGVKYMqX76zOMEmnIhwr+yPdky1xPOkGtIHkiRgrOGpIbWuzA\/rkmlWp8sZbtbW1vfBuDoNAkBHL2igmtIzJB2OEOqr58Rh613i4jTJ7N\/097Weo1nfCHXkDzgxYOxhpRIJEYLcIbDbLG7va31ynK0v8fU2c4mE2LlzJC4hlQhGdKUGTMiYsr9ItjVmePBTalky1c85Qu5hlT+oCAga0gWzNOcJ4u4slztv3HOnNdV9UYHwcH+5cyQygUzpD6CVOwbNDU1jQxZxl8cHzmiem+qreUCdhkJLIqTHF7gldTc1t+V16HonQ7kdPeLLpr5MQ4EClKxShBVvXn8GYJ9HYrR40OHhM5id7mUUTjMir22hqQODgLzyhrSVVddZYjgZIc921bu7\/HOO0PvV9WegrOFofkJZRtH4IFyZc8WdcNhdoWXGbaxnmDBvE1EDnU2SrRr7ZrQyam2WZ48LVoMUSeVZ64hueFJ1C5UV7yyhrRs5eufNSC7OLmG1YuOcn+PBQt+ubYh0dQC1XhhVzCHFHrv3t6QmlUO5mIZ15B4lt1GQSrWGlJDomkuIKc5i1j0Zdg9x9x0U+t7XjWg2s4Op+UuO1dSPt\/vsjOghzkK0FWfnDevdbkXvksq2VqWt9pWVeXFdnA8Z1l32RlMzhw7poGoTzR\/E5CEQ1f\/Kizj2FI+S1EpON1Z6bUMyUmO6plddipxZ0bAHRzZDsdRmTIk0kec3RejpvME+KnD2fkubDmuvX12jl1EKsQbOhIkUfknjeg0JtC6hkTzVWWIEMfS+hsFyc01pIaGGccCcpOzvsEHojgulWp5zhd+xIdrSEE8qcHPLzibMmXKEACOtjz39q7prHRn5nwNSeKAs8CgwAlJJdqIayW7+voZE9Uw7nR6HRV8IZVqfYZdQypmEhpDww4VOTN\/\/vx1tCTx\/VxwY1PDtGmX7CmG8VcBhju4lK3Qz3ckWx7xVXTOo4M8kKb6e1ODVBnjHGaIz9OV+ffBWNLHtzhf4MZwCVkPOn2lsQKXtSdb\/+Q3A\/LoIC9EBf4+OkgsdXSYqogsBvHt4arEpUh5ozNICuRAx5NS9RR2B6lEVHQPh5NnKa1IKEgABDLenTBRjq9vbLqaXUIqkNHOqgvGqzQhoSC5jIhcUZ9oOpXdQioJp+u4yFuv0YokEILkeDK4jcrvEolEtV8MyE0NnvDovt7U4PT0dVXpBeGmBmZIxfAtGGGr+cdJkyYNYvcQsgOCVGWbtAIJhCA53WVXJFWqHT5ydNIPBuQuOy94ZN+\/oM9Rf4TsEDMDcJddIATJcyW7zY5CLm5INCW8bkCW7DwRwPj9cFVHJbe8YDBdGUt2gRAkj7fv+qmJmXXsJhJwHJ2yYNo2y9skEIS83TypMmHfOWXKV6Pz5\/\/qHXaXS1mdw\/MLPXnad4FfxxMlOxFHgqSmQUFyY15A0wK5pwx33gWQb7AHii5I+jaAVYB80sFsrQ5V9dwG4ER2FwkiAnudo2KF2rvRim4ENtKZamu5qtT3TSQSo22EKEgo4qYGVXyglh4nKme5MGNPKMux8DvSNB9uagjiad9+br+thtMXUI4G4aaGIAhScTY16Bpb5Lj29jnptraWjAKXOhc4\/V5Dw\/QTPOcMuanBA1GBvzc1GGq94mwQyhi6MuebGsr1xljikmMaQDjWwcZJ85Kzn9r0s\/Zky\/VQOHo1hYiIinmbnx6aJWRHsEy84mxuYDytSChIHyUPw\/h8KtX6j63\/YVAVLoJihcOJx4dmSfAie1VHgqTAvrQiCYQgubmGZKs9uX3u7If6+7eWlpbVlrixniS1w0eOnu0VA\/LBWA\/g8wdjk8nku6r6vgMDUJDgfA1JAK5BlVuQ3FhDUlW1Vc7paJvzh2393rzk7KdU4Xg3iUAapjU2n+8JX8g1JA9EBb5\/MBYAuhzMh09Mmzat4nfacQ0pAILkjkNAoqNt9m078qvtbS3XQfFn50qK9imJS2rYhSQIiCDj6POhwUfSisTvhJw+JAngivZka2qnIpmQXtBr4VlAnLyYbLAJ654pU74aL+dDs2KIOkn0WbJzI01Vu9BER7yyZdyWtJPwUICjAHjijcsNieafQPWwAr\/IA6lk648L+Whvb0jNKkc2ZMmu3ILkfB7Jwzv7mdbW1renJZrPNoB\/OEvMJBKq6rkJgG\/foVSOkt2GGKTw24plc+K6nyE948SoCpwJ4JveiA9wlojsXeDYfIajoXJxvIZkFrie0JFseQzAFc5nMk6pb2y6oow27HXWfAwrvfOT4Y4GjWH0eMqZQ3xf+29ra8kA+q4DG3yisbE5Vu7v0dzcPEwEezvozYLffsvDVQMgSE532VkOyjepZMuPFHjIBQd79bTGpuPLYUDb1rWOoknIiDLEsKMcWnyNp7JMn5\/U8OEX2flqwxZjEZhS7q+wfr0ddTijCn40hCc1BECQyt0Au9c8VxVvOE\/1cFtDw6XjSq\/opiNBEmBkGRyfI0FS9ZYgBQUb+oizwEwvKnu2ahqnO7KBoV0cCRUsSOUq2W1i3rxZb4jak12YCiPVsO4s+QQUdSSmCt2\/DP1+gKNBY\/S85qVBHISSHQCYMP7idA40JJpmljldvcDBp9fOmzt3caEfZskuAIJUzpLdJlKpOQ8DuNq5Y8LBDY1NraU0YG8vljts9RGlbO+UKc0fhxT+ZL8CbyWTSZbsikBb2+wX4XBRX1W+O2nS14aWo\/3105tPgmBs4W3XTmdzkSU73wuSVxqSSrZ8T4G\/u5CyzKhvnHFhqdo9f37Lfx2K6McaG2d+qlTtDQ3GUQ7d\/zJOmyKKq8h8Z8Mfe+4+cv3VZWm8rT9w1nZ5kCOgwgWp3CW7LSIcwz7PyU6jDwe2cUNJH5pVZw812tBLS+g0vurItioLvTaIg1Ky21ByWH+zC1f5+rTpMw8rZbPrG2dMFpFDHI5NRyVLluyYIbnKDXPmvGIrznXjWiasu5qbm0u1pdpRmUUE00uxIWNaovlEiBzqUDyf5rQpHu3t7augaHcs0mrfOmXKV0eURIzq60cBxrWOYjrFG6lU65McARUuSF5YQ+pLR1vrfar4mQtR8yfW5\/X3pQnR9V+OkyzDai9mExOJxO4GtMX5iLGf8NogDsy2743kTfsaF8b\/+FDV+ruKfcZdIpHYXYzBD4kg7DAoc3xgMteQAiBIXirZbY4S21q+pcBTLkzKU+sbm75TbCPaefNe523FifUNzdcUq40WQrc5e5U8AOirHXPnei5DClTJDsD8OXO6objBuWHkKMMc8kR9\/cxwMdrZ0NAw1kboYQhizidRzxynl2DJjhmS6xnS5vHZi0mqeMf5nJQfNzTMOLaYRuzouH4lFP923FYDl9c3Nv\/KzbZNnXrpmPpE818EONGFy93hxUEctAxpY8p8lUtq\/SkYmqmf3nySm82blmg+EUbVIgB1LnzZZCqVcvwoATOkYGRIjjrRKNK5ZvPmtSyH6FSXvuWtxV6jsYE2V\/yH4CsNjU1Pu+FA6hNNF5sha6FLYgRRSXlyFIsEzhGlUtcvVdUrXRpTI0RxX32i6c7GxpmO3p00dfr0A+sTTfMN4C+AjHajfXlDf+LGdUzTpCD5nJDTgzZt0yhamtyebL2rIdH8GwBfdjglR0PyCwAUbedRR1tLW0Oi6RpA\/scFD3KQKO5raGxeAUG7WvaD7e1z\/rndqHXatN0MY+gRMPRzCkwRYLhbb3hR4IFUW0vGm9mEBq1qt2H8t7Ve05BoPh+AKw9PC+Q0FT2tPtH8iEB\/L2o82tY2+8Xtfa6xcea+FvSzAj1dVL7obtehY\/6cOd1uXMuyLDENED8LkucjxWTLV+oTTUcIJO7QyR9a39g8q72tpWhbrFXlxyL4lXuRP8YB+L6YxvcbEs1roZrGQIe5iuy2oXyiGz\/q8ncT63JOlzJorWVfLKbxlJvXFOAYQI5RUTQ0Nr8G4B8QPLupngDoKKiMUsHHRBFV0bFGcUbVq4NCuIy9TDbhyU0NHw19jNOdveJ5c+nikmmNM84sXkTb8muFpot0+aEQ+SxEjur3P1dq+QPyGy9uZujTsUF4Y2z\/Y6p9zr9s1a8Xz3YYC8FZAL6\/8b8rAZkJwbkCnOjk5IXtl1fsi1tbW99263J8Y2wABMmrmxq2nJSzc2JIo0sKfEMxT0YQW84HsDZAY+R5A\/nveLqFqgW\/cFB8sCGio631F+rRDSWFd5l+N5Wa6+rJDE43NfAFfcyQdpjU3JZbVd3YOCC72NC7Lrzwwl2L0s5Uy3O22hcGxG2ssfN6mtfOrqukDGkT7709+AI3dnJ6Y1ihvb2t9SduX5YZEjOkkmRIm+\/Vu+bL0M21bgf+C3sPHrLbjcWLaOf8AcAP\/D44RPWcjo7WF3wQbgc6QwKABQt+uTbfO+hEqN9fz6DzUm0tDcW4MjMkZkgly5AAYP78+etsS8+EGyUxwekNiaZvFC2jS7ZcBeA7fh0YtuqX2trm3OuHtgZyi12\/4\/9X76w39YQirlMWOW5ARyrZOq1Y1+eDsQEQJL81uKOj9QVb0eySK7u2sbHpqGK1NZVsuVbUPgM+WlNSxRs2cERHW+s9vmmzFF5qUZ+J2Y1z5ry+y+DQYYAm\/RTfALiiva2l3tPjiCW78guSn0p2m0WprWU+FDe58f1t4I5p0y7Zs1htbWubc6ct1mGA\/scHavSkKfloR7LlMZ+F3oEv2fVl1qxZ61PJ1um24gI3dp8WuXPehG2dlEq2\/KjYd2LJLgCC5KeSXV\/efWdwo0JfcpwjiYySkH37pEmTzKIJ6Ny52XffHlKjqj8BtNeDkeF7tuqXU22tn00mk6\/6bhRXwKaGAQKzm0yxJnpxs8OGQFeT+Z7B+7i9m24guKmBGVJZMiRgwyIvLD3DFX8GHDZ8xJj\/K3Z729tavwtbogo85CE1usHqwX4dba2z4NcIscIypL4kk8llqbaWQwD9phvvEnNJjP5li3FYKtk6ff78X71TqvsyQwqAIPm58e3tcxYBOt2dIBtfqU80TSp2m1Oplufaky3Hw5bT3Ngx6MBrPApbD061tVzs9K23pPykkq0\/X7929V6q+Aagb5YnttGXVO1z29taPzMvOfsp9grZWUKWqfNCeX2k0AusX1v1bJknYrJ++sznxbIci6uaurpk7U7NvhvA3VMTM+sMtc8XwTmA7FVkEeqC4FYD1u+SbcnAvIrcFqPJtK3hBX3WMPJBscONN974AYDrAFzX0NB8rhqoF+C4IsvQq4AssCA3z0u2lFWE5s1rWd7QMOOYgseRLWUpVyeTyTedtNsy9fWgjGHWTD3EtETz\/xqqZwM4CiK1LlxytQLPCnCfndff++KZIuIqiUSi2oJ5IoDPiMrBrry7CFioir\/BkAXtc2f\/nVYmFKQKYMr06fuErNA+KnaNQPYBdAKAATZfSI8Ci0T0P7D1OaDqxVRq1gpakWxNQ0PzAYBMgGHtrSpjABkjoiOgGAFgSJ9f7VXIfwAsUeizYstL7e0tS2hBUiz+PwC0goZdAgflAAAAAElFTkSuQmCC',
+  white: 'data:image\/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAADKCAYAAAAfF31eAAAaY0lEQVR42u2debxe09XHvytNETJIEVPMbU0x1hBTxVC8hiISBEW1qua01UpfFKVqDiql5pYkShMRU81iqiFEpEGooaY0xByhXvzeP865csVN8uznOed59jlnfT+f+7mfm5xhn7X2\/p219tmDSToIGET5+RR4G3gLmA68BEwBnjWzN4rwAJLWAYa2uBgXmtnVBbDVdUDPFhbhp2b2TIPPcCPQtYXPcJ2ZnRuTXzsDKwKbU2EkTQPuBe4HHjCzxyIt6sIR+GoDSU+Z2ZORu3VjoFcL798tg2tsCvRoUflHxyZWbYJlOIsDA9MfJL2fitftwDVm9nok5YzBV12AMZLWMbP3Ivapua\/qZoyZ7RZjwTq5VnVId2D7NP16TdK9kvZxs3zBCsA1boZSMsbMdo21cJ08wqqJzYArJU2QtLG\/tQHYRtKJXjVKxXXAgJgL6BFWGGsDD0gaLam3m4PjJG3lZiiPWJnZZ7ELltxXwewKvCLp6CbfNzZfGTBa0kpeJQrNtWbW38w+j72gnhI2xqmSbpfUs4kCERvdgRsldfHqUNjIas+iFLYT8Ln7rCG2BiZJWrkJ94rVV6sAl0VWJlX8\/rVwdVEiq\/aC5f1YjbM0ME7Sak3wV6zsKenIyNLVKt+\/lshq76I1NI+wsmNx4F5Jy1cwwmrjHEmbeoQVfYQ1smiRlUdY+bAIMFbSfBWMsNoYJWkxj7CijbCuNrO9itrAPMLKnjWAP1U0woJkOswYj7CijLCGm1nN84YlLeARVjXYP6cBpkXx1caSzvcIK7rIqubZGulX37ExCpaTD5dK6lzh5z9U0iCvBtGIVWhkdQfJBHIXrIqwCtVYtmduXC6pj1eFwonVnTGKlQtW\/vyk4s8\/P3CTpO5eFQohVgvFLFYuWPmzqaRvVdwGywKjvCo0nb\/UIVZ3xyxWLljNwZelga0l\/dbN0FSx2q8OsVo\/9gdzwcqfbdwEABwraXs3g4uVC1bcbCiph5sBA\/4qaUU3hYtVI4LlA0fzb6ibZHStovuqK3C9pAWbcK+qDRy9OFCsupIMXVi\/SBXIB442hzU8Iv6CPsCVTXpRtPpF1czIquYv0mlkdRfQt2iVx8WqOazuJvgS\/SUNdjO0JA3sVrQ0sD2dI0kzngbeqKPsS6Q\/C0Vu51U8JfwKQyWNN7P7PSWsmwvM7JAAseqRpoHrFbXSxDJ15CQzG1l3zUhC3OVJ1lw\/kPj2WeyF0xGjJa0d0TZqRWKYmR0W0Ea6F12s2lLCGNLChvJ9M\/vQzCab2XAz6wf0A16JyM5LegrfIYuRLEfTObY6Ffn9Lw4Uq27AuKKLVRkbQJuAjUujrSmRFGm+Jn0ZKyJ9gXPcDEFiFdLB3o1kV\/O1y\/DwsQxryDzfN7O3gR0isvX8GVyjrENQDs1ho9oy9mH9IVCsugP3lEWsShthtROt54FhkZTlHQ8O5spFktZ0M8yR88zsiACxWjgVq3XLZIRS9GHNg2sjeL5XMvRXWekC3JDhyg5l6sM638xq3uAjFau7gXXKVklKv5Fq2p\/VaqaWJM3Jm2UjecHExLlmdniAWPVMxWrtMhojFsHKuwyt\/mI4pSB2ioFtJJ1YAltlcf+zzWxwoFjdVVaxahOsGNaezrsM01v8fLeVJM1pFr+RtEPBbdXw\/c2s5iV5yh5ZxSZYedPKbacE3OKCFczVvrJDzWK1MHAfsFbZn7X0fVgpvVt47\/Fm9panhMF0Jdnj0cevzTuyGkdF5quWPsKStF+Li3BxgVLn2Fid5qzsUPTIqjLDQTqV3KFfB05oYRFeAS71ptUQvrLDnMXqfiq2EkjZU8KhJJOiW8VvzCzL0emqaPscKmkzl6kvxGrRKopVTIKlHJx6HnBoC59pvJldEbudCsQoSUsUyFa53F\/SYiRzAyu5xlrpUkJJ20maDBzewmJ8BOzlsUCmLAaMrnhktRhJB\/uqVbVB5wI7b3GSZVuWI9lLbUPiWQfrSDN7zjUmczaSdH7I0iolEqteJHMDV61yBYhFsEZIGlESm15qZhfj5MWhkh4ys6sqJFaLuljNSgl9XffsuMzMfuwpfO5cIqnPPI4pxeRnSYuQdLCv6m73bb6y5GIz+1HO93BfJcxPsrJDz7m19VYHRhmlgfcDK7vLZwmWuRkaZkjIwmqtfmuXhOWBq0seYd1KdhuYuGA5vA9saWanFSnNKBHbSDqpxM+3grv4q4Ll1Mc1wCpmdreboqUcI2l7N0N1BMv7RcKYDPQzsz3MbGqT7+2+6jjqHNnByg5V26q+MoLlUVZtTCEZDLpGC1cxdV91THfgJkldIkqfPX3PqQF85maYJ2+STKJ+wMxa+eaMwVexbnq6CnB5RNGoR8M5CdbX3AzzZDFgJPBvSQ9JGiipU4v81WoGAC9H6qc92q3s0CmCtuXkYFR\/E4SxIUmH+6uShjZ5a6oY+kXeBbYnmS8ZI0MlfRfvwyqtYDn1sSQwGJgo6QZJa1flwc1sMnBAxEUcB\/TyKlpOwXLRapwdgcfSiGuhkr9gOqWidTW+xfxcdd1N4BFW7LYcDDwhaaWKPPMvgIfc9U4zG5nn2tnyTWCCpP\/J4dpRLbaYrqa6M\/Cau91xwSou3YCbJZ1ZZsFKResNYFd3eZS+KqVgeVqYY8ok6ZKSpfBfKYOZPQoc5O7+slncBB5hFZEfSfp1WSOsdqJ1EV8euOk4uQiWvwny53eSdi7JW3tuZfgJ8Li728lTsHzgaHMa+XBJ327wOjH4ao5lMLNPSTrh33GXe+aSl2B5H1ZzWIhkq6qvN+ivGOoMcxGtV1PRqvocVc9cml35nMzpAxxZ+pZqdh\/wK3e344JVfI6WtEAFROtsKr6PoJM9nYmjX+Rp4I0Gr\/E1kvljiwLfiNjmiwIHAn+o49yo+7A64Acky76sVsG25X1YOQlWDJxkZiMzrS3SUiQTlNcF9gS2jMjuR9UpWEWLsmZK2gmYQLLInuN4SjiHxvK6mT1mZheb2VZAb+AUYEYExVs2o2EORfDDC+kLw3EyEawYRMua0HBeM7NjgM2AtyJ45t0L+oLpVIftbwGOr1jb8q+EOVW+SuXaZvZEnWKRNTvVk+lGUG7VafffAjd5k3M8JQxvPHcB17a4GN2qtOhfyp7Av7zZOY0IVlVD1wsjKEPfAqYZdZfBzGaQLHY405ue4xFWGOMiSLHWqGB0OwXYx5ue44IV1nA+A15tcTFWrKjtrwPO8Obn1CNYVR7g9kmL77984PGF7XTvQLR+BdzpTdAJFawqf35drsX3D93ZpdB9WB0wkHg3ZnU8JYwHSWvR+pH+Patc+czsHZJO+P96U3RqFawY5qe1ItUZFEObldQ14PiizSWsRbQmkCz8V7p3ostLPoJViZHus0VXywJHRBJlzAj0V+micjP7C3BB2QJIlxePsLIQq0WA64AuETz3B62MbmKIsNqJ1iHAgx5hObG\/sZsZWa0N3E+ygkMMvOdV8EsMBKa5GZy5CVbZvjzNLlI9JO2Ubrc1gWR9plh4oYBpRm5lMLPXKc8eh54S5kDnSELXVSX1y+A68wFLA4uTLEe8PvDtiO3\/zwKmGbmWwcz+Iekw4HxPCZ2OBCuGtPDY9KdqPFXAFD73MpjZMEkbA3t5hOXE1gCqzANugjnyQ2CSm8FxwYqD19O1uZyOo6xPgB3wDxPObILlG6m2huvrOKe0wxrmIFqvAAMK6l\/vw+rIKNK2ko6XNFFfZmL679vO7fzObsKWcYWboCbRukPSEOBUt0ahhWow8GvmPH92zfQHSdOBE8xsmKeEcfCgmT3iZqhZtE7D9zgsqlB1kfR3YGg7sRoGbAIsa2YGLANsxKydpBYFzpc01gUrDnwtqHD2BZ51MxRKrBYAbgXa0rz7gaXM7DAzezBN+TGzV83sITM7gmRrvlvS43dKxc4Fq4U8bGZj3AzBUdaHJCs7fODWKAxtu1QBXGhmm5nZ1Hn4+T9mtj1wWvpP20r6fdv\/xzJwtEo0Mum69ANH51GZn5O0D\/V9sKiMnSKJrr4F\/CL9c5SZHSxpLzpemeMz4BHgr21fzs1siKQlgP2AIZLOMbNpHmE1lyu876ph0RoLnOyWiJ7jSBYYeCEVHYBlgc07+NkSGAJMkLRrO1\/vDzyX\/jnYU8Lm8ixwmJshE9E6Dvi7WyJq2oTnrDSdb89rlgIsSDJ0pW1z41NmO7ZtitYBLljN42Ngtw4c59TPIMInjzvNSQe3BtoWprx8Hi+fj8xsFHBV+k+zL05wZfq7l6R1XbCaw+5m9k83Q6ZR1rvALsBHbo3oWCf9PcXM5umftK9q6\/TPx2fz8zvMWiRgjapvQtEMdjOzG7JqpzFoRUSiNaktVYhRUytc57unv1+ag02WlnRP+vMPYCqwOvAmHXfKt+0W3ttHuufHDGCQmd3opshVtK6W1Bc40q0RDf+X\/p5bBrf5bH\/\/HjjbzKZ3cOyn6e\/OVd+XMC9eBPrmIFaVHtYwF9EaTLKTd0xUuV21ic6Kc7DJtLTDfVtgfPpvO87FZm1r2k3zlDB7rgDWNbPJJU0zYq0vA4DXPCWMgrY+p5Uk9erAJpa+aG5LRet1YA3gK1Nx0j0Y1kz\/fNIFK9uoaksz+2HaIVzWRhBlfUlTif4uWFH44l5mLQu035wEKz32bWZNbN9Y0t6zXe7A9PdbZvagp4SNMxMYYmYrmtndFUgzFHFDeQQ4yFPCaDINgJ9JWmY2m2g2v\/2BWR30Z0rq1oFgXQw+DqtRLgNWSFcTcOIQrYuYx9gfpymcRjLvc0lgTDoR+mWSvsaOtnMbnP7flLZIWdJlJP1gM4GzwNfDqodH07fHiBxTP6cx0TpA0hrAem6NlvlgqqRfAheSbKt3J7CzmQ2fw\/HX026OqKRTSZbJBjiq7euhR1i18TxwErCymW1gZn90sYqe\/sz6WuW0RrT+BJyd\/rkxyVzBFeeaR0vfkHQzcHT6T2eb2Re7gvtqDR3zRPozgWSxvfGRlMv7sGpvLK9IGgDc43ZqqR9+Iel94ASgN\/C8pLuB24BXSQaNfpYe\/n2SPsgF07+PNbPftb9eZ6r5NeMdkq8Y75FMupwITAaeMLPHYva\/lyGosYyT9PN2b3m3U2v8cKKkG0j6fNcCtkh\/5sQNwO\/M7OGvXCsN0ZYtsb0+SoXpfeC9Ik9AlrQwsHaLi\/GImc0smN2+24Luj8fM7IMGy70pre1n\/szM7svYF9uRLIc8AFgt\/edJwNMk\/cMj0h3AHcdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMdxHMcpEOYmcMqGpCWAJYBFgaWAXkAn4M305w1gmpn9261VMMGStDWwaY3HP2NmV+dQuX4aeNqnwFlm9lGN9+gDDKjx2u+a2TkZP+MqwJ41Hj7DzM6s4ZpDgAUKUs9eNrPLchSopYHvAzsAWwXaZRJwC3CzmY3LWUgXBgYHnHKmmc3IuAwhbeETMzsltrfRaaqdMRnfu5ukJxTOnoH3GRRw7ZdysPEuAfefVuM131NxuD8Hm\/aQ9HNJj2ZYzhckHZ0KSx5tbYXA8iyRQxn2DLj\/DCKjU4vTwuuBtQLPObiOKK9Iqa+V8JmybHALSjoHmAqcBayX4eVXAE4FXpT0K++CiY+WCZaka4AtAk\/7jZldGIlguGA1v86sCTwJHAl0yfFWCwOnSXpW0tpl6wYqssB2AtSKNBQYGHjauWZ2UjOK1+p2WZByNrvO7A9MBFZq4m2\/BUyQNLhMpixQW+hQsJpd8Q4BQsPtq8xsME4lkXQucHkLizBU0tnuiYpFWJL6A8MCTxtrZj8oeNTkEVb9deYC4IgIivIzScMqVA+jFaxmVbyNgeGBp90H7OFuqmxkdRLhQ17y5BBJR7lnSi5YklYFbiRsfMzjwPZm9rG7qZJitT1wbIRFO0PStu6h1tA57zA1HUtyC9Az4LQpwLYZDporY0p4H9C1gfssRdKpXAsfAuMbuNekwDqzJHBVg3Z8ALiVZFT7dOD99JmXBpYDVgS2rvPal0hazcw+8JSw+YKVW5QlqVtaaZYLOG0q8D0zm17E1LdZZTWzHRv0zU+BC2o8\/AUz69dEG1wW+IJrzynARbVMu5G0KPAz4H8D79E7vc\/hJa6H0TaOPFX\/OmDNgOOnA981s1daFLUUKcIqZZnSDzPb1XHqi8D6ZnZMrXMEzWy6mR0DfC+NwEL4UR0j4j3CijXykDSCZF5XrcwAtjGzf7lbKs0xdZxzF7CWmdWVtprZHUA\/4L2A07oAB7i7SiBYkk4HBgWc8jGwg5lNcJdUF0lbAOvWIVY71tGfNLtoTaD2Cept+BfsoguWpEOBX4Y63szudXdUntAhDE+Z2Va1rtpRg2j9Hbgm4JQNJHV1txVUsCTtBpwfeNq+ZjbWXVH56KonsHvgaYfmUJTQ6V+buvcKKFiSNgL+FnjakWZ2pbvBqUOsrjWze7IuhJn9E7gz4JTV3HXNFayGRUvSt4GbA0872czOa9JzFmmGeqdI60nebB94\/Ok5liVk+aKVClS3itYWsq+IknoBd5MsyVErF5rZcf6+cNI61ImwL8qv1PtFsEZGU\/sQhBXcg82jc4MVrWsaPi8VcNooMzvYTe+04zvAQgHHX5VnYczsbXyQZ7QpYSOD2W4A+gQcf6uZDYjcJqr4\/VtRptChDKO86TbFl9HVxbrnEqYDQ\/sFnPIQsKuLgAtWo4JlZo9VQCwApko+OH72CCs49JV0BmEDQyeTzA\/8qEXP6Z3ucZcppON6fIHbm3l5m5sSKl0xNGRNoBeALbLersgpFUsHHPu4m6u6hKaEGwK7BN7jY5LlSTxvr43PI6wneZdpmYBjny5we5OXt7kp4ZJ13GM14M8FCm09JWx+mUK+EBY5UveUsCCNY4CkI3Ccxt\/k3rVQYZr5Nj9LUl83udNgyumCVXHBalafSWfgb5IWifwN7n1YzS\/TJwHHflTg9uZ9WBkIVjOjrKVT0Wp2bux9WHGXKWSjkW4FFizvw8og6mn2G70f8HtgiEdYHmGlzKT2NdyLLFihdWs34O2My\/Ad4MyiRlidM1DRB0g2MwiZ33W0pIfN7Dp\/sxWirHmXaWbAsd0rFGE9aGb\/yVQxpc4Ftl\/DcwkfBrYzs+GE7+j8Z0nf9L6DQpQ17zKFNMoeFYqwnA4Eq97+icdJNo1o+2ozGJgY2BcxVlKXyN5s3ofV\/DK9FnDsyhWKsKreFjKLsJ4AtjSzL7ZGMrNP05w75LPzqiR70PlbsNoR1ssBx66J0yxfRvmVMFRFn0nF6itbIpnZ88DegdfbU9LhEdnEKn7\/VpTpqYBjV2vBV+YyUegIK\/Qr4UskG52+M8cnNBsr6U\/AQQHXPU\/SI2b2sL9VKvmV8MmAY+cD1iHnSdCSjqW2BS4\/M7OTClK3Ch9hhX4lnGhmb9Zw3GBgE8IW9xslaS0zeyuCqLMI1yxThBU6oXlAnoIlaQlq3z3nhYBjPTJsQUo4b6+YfUyyqkPI5+o8B5X+N+DYhXO4f8+cyloKwUrry7iAU\/bJ+XnXCjj2eU8JmytYn+dUCZ8HfhJ4Wj\/glByKEzKdI4+BiSHTkT6MsJI3I029PeDYZSRtmGNZQjbEmFKwFKvwne55vjmHE\/4VcIik72dclGmBKcF6Gd\/\/OwHHvl7RaP\/GwONPzrEsIavpPo9TDsFKOYywr0AAV2U8qPTfgcdvlrENNg849qUqVkQzmwhMCjhla0nbZh5+SDsDvQNOGYdTHsFK13EfWEdaNkbSghmV4S1gesApB2bYAHYBFg845ckK18dLA48\/V1KPDH21IHB+SHRlZhNcRsoVYWFmTwGHBJ62OnBRhsUIGTKxqqRBGd33xMDjH624YL0ZcPzKwK2Ssup3HBkYXQ13CSmhYKWidQUwIvC0vdNNL7LglsDjR0jatME39mjCRmZPN7MHq1oZ02leZwSetiFwm6TFGvTVCCC073SkS0hJBatdqvVs4DnDJG2Qwb1H13HOfZL611H5e0i6i\/B9GP9a9QppZmcQNlUHoC8wSVK\/OnzVR9IkwjraAcaa2TMuISUWLDObCfQnbME2gNGNvkHNbCpwSR2njpJ0l6SBklaeS8VfUlJfSaeTfDnaoo57ne5VEkgGHoeyOHC3pFGS9k0Hf85NqPpKGknS0d+nSWV0GqTpa+OY2eR0Q4qQ\/qmlgWvqFIH2nEAy1zF0hYgt2u6d7sT7DjAVeC8t27IZmOYMM3vZqySY2XWSrgF2r+P0\/ukPkj4k+djyJrPGt82fRmSN8Fsze9E91ZoIy1pQIS+uI\/3pJ+mUBu\/7GnBMBo\/Qk2T7so0yEquXgONj1pAW1JE9gH80eJmFgOWA9UiGlmyegVg9ZWbHF8WOLljZ8WPCxxz9WtKODTaEocAdEfngU2BgOvzDBevL7EBcG6c+Q9iYuqL7sjpTc2oQjhmE7yINMFzSig3efiDwSCQ+2NvMxkdeyVtVR95JBeLZCGzwHNDPzKY3cA2fmpOBYLWyr2Ii4eOzugNjGrzvu8CWJP1irWIGsLOZXYMzN1+9SbLyxxMtLMb9wGZmNs09Ut2UsK1CXgCEbkaxhqThDd73w7SfpBWLBz4BrGlmY0uYRuRRR6ankdZNLbj9aWaWlVh5H1YGghVD2Lc\/4f1Ze0k6OIPGcD6wLjC5Sc86zMzWKdhXppbXETN738x2JBnb1oyvqa+R7FkwpEx2LINgxRD2v0\/4IEuAP0paP4P7TzCzPiSTni8n+92FJwNHAb3M7DCvdg35aoyZLQfslVOa+CSwr5n1NrPb3eJO\/OGE1FXSIElXSpqu+hgv6eSMRuk7c\/bVJpJGSHpT9TNJ0kWSvucW9b6JMjSKjUgGji5KspJE9\/T3\/MAH6c\/76e+ngFtqXEraydZPvUnWe183\/Wm\/ksPMdr76AHiLZJnlBzraUMWJk\/8HVHLcxwjFJlsAAAAASUVORK5CYII=',
+  app: 'data:image\/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAACXCAYAAABa1S+CAAAd90lEQVR42u2deXgc1Znu36+qJeQN79hjJHXbsQ02UldV20mcAGEISSBAWIwvSSDJJeROFsKaTJKZMR4MZLiTEJYQljtJZgYycYBLjB0wNpCwZLkEZuzuqrbHNrbH6pJkgcYC7OAtUld99w9blmxaa6u6+1R9v+fheSwhlarfqvO95z3n1CnKxM0rQJgLYdgQc94Hv6ETdml5vy3G+V3zdm19K8qaZOsbZ3ma\/gXVzpu9\/JpUy6b1UbhGmYS5XLVztnJ2YOe8Id4wT6PYp5WrPx6\/YrY4z4eilmbixhoQXSC2EkR1451M2EVMrSBuIR+bPL\/rjwtaN+8I+0dP1zd+jDT91wqe+u4T+M\/GfHfLGxEwJFbtnL1OfczCtg0Hgji2HTcWM9FKpUoM8Lup+Y7z6lpbD4bhnoyJawRp9zSLgFkgACCwBmhaNdJxswPEfySm3+ue92yydeNGEatimHoIJ6wE8GGRQqhwfjs13\/HJsJgRAGhyTcvhU5hCoE+B8H0vpmfTCaM5kzD+KV2XvEjUqYjr8yE7YfxQlKg8pmntQaY6dRIj80tep35+mMzoiCERyW1e5gIIqgPoy6Rrv8rEjbcycfMBJ5H8oChTxvYOut6OG5eG9\/Op2Rl9u2uSFmhTVIOXq9yu84IauiyzITFDqKTu+SQQrvGhvZpJGK+n643rWmprR4kwpccHrcjWNjaGsxMEX8XznlT1dpDnXfG1kJlfmJLvOL8BmzvDeF9KQqrssjGXNLpvtz6lOZMwl285+dTJokkp+wYYlY\/pa7ZPmn2iJCRJSJWQjKrdrtAN0x1nSIIChXEKgFsOVZ3QlImbX2d1hhbCkCTq940bu1KUEMrMr6tyneeGNRmJIalZHseBcH8mbv57NtF4quhRMlf6WCZh3iJCCOUyIzNnnx92MzpiSDKHpGBiWuhB35KOG7eJGiVjuZNInhei5CdzSO+l8moh8xorZ3+CgHwUGpnMISltTLQsEzfSG2rnzxY1gseD9tjGGQ11YfgsMofUl09XlBk9Y7rOpVFqY5KQ1HclS4tVb8\/EzStFjMBTxfiuav0ZSUjlo0uvikS9YvDTlutcGJVkJAkpfLfwz+x643LRIehCTo2ZuLlCElJ5qPK6wl+vmJ+xctFKRr0MSQhJUtJ8ol9kEubFIkbgrnRFut64ToQQgjAj03UuJsCLqCHJkF14PAk6gNXp+uQ5okbAWmt0Xzre+CF1PVWG7CqQ1UeG6byotisZsgtntXw8XWfNECECD6Wr09OtqUp2xGXIrtKS0SozZ18W9TYlQ3bhTEqToflPsezmHrTSJ6HGf4qlHQnFmpHrLFE1tY6wIcmQXThNiRbYcVN2rA5aZ9AiO2Herd55y3NIhYNjqZMqP2a5zmIxo6OGJEN2Ia6W12TiprzXJ3huUG1ncHkOqS+fLrEZ5Zwri7yOsTA9IC9DDWEfDSD+ZxlSCh4f9HOnLtkgSgiDNaNUzvlsMcmIAd2OG6sBhOaN31KoQh+S6FQ7nvyGKBGwzoTRnq49E8adwYVgzKjIZKTbceNXILogTNrIHFI0yuXy9bMWjBcdgjZ\/1O8bN\/ZRRc5V5pAK1vnAebhYMwKATMJ8spcZhaaGyxxSNLrvY3Tf+6IIUZJKf3663vj7yu+lyxxSYZ8OVPOfWTn7i0UeQ8\/EjTUEXFSq8y6xIQmRGCZgXCsqlMr\/sVweThaON6NUzv6fxZpRGIfpxJCiWSTfl4mb54sSJRGboGkrw7IzuCBmVEJDkjmk6DQMvlpUKJEnAeO7qmNrKvj8ZA6pYN0f8UP+uFgzAoABzEjmkAQli+R5DOiiRMn0TlbqzuAyh9TXJRtRkX9i5ZyvFHmdYpmE+fwAyUjmkAQVKySNceqND4kQJXWlK+y4IfN3UYPxE8u1v1ysGdkJcy2Aj0dFNjGkiOETzhUVSqw56F4nkfygKCFmJGY0oCHJHFK0QhI+ISqUXHPdA63eOLNhWuUEN5lDKuwDxerK9xVrRgBgx41VQzAjmUMSlMUQCcphADS9i\/XVlTJ3I3NIffl0EZoy32\/mnBuKTUZH5owuLNV5V5ghCRErjSc48eRM0aEspqTkzuDC4Mwo5TpFvUU4qsN0YkhSGU8REcqGcjuDC2JGYkhCYPjQxJDKqj\/93JmZlGsQCjfCD8SMRtSQZFFDBBvRXBGhjAGVMNr3aV05dwaXRQ19ecNQfpj\/0XLtbxX7RzNx86kizSg0NVzZV1wz\/GtSuexDI3Gs9bMWjNd9b6LG\/iT2aYpPfCo0mkdMSRBC94I7Bk8XWyi7K83cN27MCryNT4kYSjaiO1Kus7TYw6Tj5loifFIEVdyQRpKFOzfsBbAXQO7It54\/2ntJmAkCf9EHvkygUBRyIpokV70iLsSFdty42XSd74oYKpmR\/w+Wm725mEM0JRI172D8aoI8F9gbZZd9E2slmf+ycnbOzDm3VO\/vmsPMdzMjH4KENFlu\/Uq5FritHDuDy7LvwmVlED9za7FmtAnzq\/dgwjoCnVvC81bFkITB0LB7876U63xTZ38xMzy1qyCJIVVQXJWdwRVpNsx\/beXs5cWaUVei+jkAfymKFjQkNRc1MPllmZQ1mrNPE+NrahdBliG7SrocR3YGb6mtHVXCvymLGgoGxz7\/z9KU69xVzMGbEomaznjVugDMSHZqKH9N1cqW7qxm+yfMnFbXj1AtNlBxppTs0Kf8tGQdOhmy6+My9JGMXPuOYpPRHkxYR0QfLdV5K2pIwrCEY9yi7NAD0btyBSvSla7IxM2vixAV1FaY\/7rYZCTDdGJIgWM2O2sA7FYzIfE+uYKV2lnAPbIzeKVcDFwrZiSGpFLv6Wk12xm9IVevUkMSqnzQU+np1lRRo7xmZLn2A2JGJTckWdQw7OJB9Ds1ix5vlVu\/oq\/QSajxVwZsfLKooZANHebGYs0IAAJawNDfeUtCKmOjLftFIPCbanb+sE2KfqV3GujMTNyQncGPIx+LBdru2efrrZz9w2KO0VJbOyodN14IaAFD2BOSspm6\/CtLGP+tpnT+H+XWV8GV6Ca73rhchOghls8H1u7H0951qWbnR8UeZ7c+eY2YUeQMqQLqukdKLg6YqL37B7l6auAT\/atdb5wmSgTPzFzuULHHkGQkhlQ+8chXb287xm9GouEJpQpJGO0Trd40df5YUaNyaamtHZVJmC+JGRVtSPJg7HDxdJysnB8xPyW3vXKmNLtrdNVjI9svkQdjR4qmRKKmQ5\/yG5RvNZ08GCsAxHSGaudcrXU9IVdOSVe6wI4bN4sQlWdGe3jCC2F8TY0YkkpJAyAQXanYWT\/fkNv8plw9Ze+5suwMLogZldCQ5Dmk4eAkjKsATFCroGl3yC2vdEoiInoikzATRR9KnkMqipba2lF7MOHZCjEjeQ4pyqTrrBk+6B61zIh\/n8plfitXT3lTmsjAahGivGbUEZuyDsBZooYYUllxpiXHkOY\/TsB4lc5bZ75Rrl5IPAkwMnFzhShRHjPaHZv8nJiRGNKxjZK1kq8s2T5p9on+KHoRpNZiBmb+N8PNpuV2D5UrXZGJm9dE7WO3+9PKtqKs24wIdKbcgIEZEpGyTbJUBR3QM\/XmX+0bN2YzQB9QyoyAvSd4XZKOQggT7rXjhjXM+0LJzmiV11WWetW9tLtCzSg0y75jhxc1kIKNMfhFDc7JyVquoitt4GoAc1XUiYAbT2vd\/LaU7zCGJFT5hLXrZ8xtXNi2rWOIv+tnFPzM5VjU4ExLjtnD9FwFr6YLzaKGWNQbdba+cSKAiXnmSdBoKqDNI8IpYJzmE52udheaV1iu87CU7jCbEk3Xq0f\/EvKKg8DMyK+h56B6LRBDCrohag9mEuaDxR7H6yvzqh6CmTdN8d76K7nFI8FZ6bhxV8p1vilSjBybps4f21VDz4oZlQ6V55CEPr0IO7yug2fXtbYeFDUikpSIvmHHjUsHfY\/I1kEDJqOuMdUvKmJGYdo6iFmac6jsaFs1dZ451DkFQX180IrB7gyu6oOxXXpV4PVq09T5Y\/0a7XkA71el0UtCEiqR7XxIO0O2B4pqSsIon+hXzrTkmLAmpKBX2fUkI6W2A5KEJFQcL1fnOxel3szsFikibUrv82towJ3BZeugUCSjMCYkQXkYP7By9tmyvFs44koXZuLmUhFiaORHV31cNkotuyHJkJ26PoS9mu9fZLn2t0QN4bi74\/b+dgaXRQ19BUc1uyAhMiQZslPTjPhZEBlGc\/ZpUUMokJL63Rlchuz68mlV+6bhICYtV7E7j\/EG2L8+1Zz9paghDGBKEwGsAmCF5SMd3suuVZJGSJE5JJXw8b\/9Ln22mJEwBMx03PhZWD7MNK09yDQgo0ViSMIALWQvMd+lHfSnWc323y1s23BAVBGGFpTo8+mE8VVRQqh0ZMiukguJz1+wmp1\/EyWEou8l0ENOIpkxctnXVP4cMmQnCUkoVzrScGcmYTyerk9en6k154giJYmkSxl8KIwfzQOtXj9j7hSVP4MM2YXekGTZdwX3a6cBdDlp2g8Rw7ZMwnw5nUh+dj0WVClw7ko2bvL4NwBfHdKUNF2rHvU0A5os+w5VQgrTsm9BIc4iaL\/QE96uTL15x8YZDXUVHDWUbCQUY0rlso+C+YGQmtKiTNy4U5qSUKGGJM8hKchUaPjbfHWsORM3n3BmJk8RSUYG39N8ALBc51ow\/yGUpkT0DSdh3KPiuctzSKE6b0lIIezyLvFZ25pOGI868eRMEWTkiGneEoDbw\/jZGHS9XGGhAg1J5pDC4Uv0GZ9oayZu3H3kLbjCcBqE7h\/tpDU2bWrXwBczH32Po1BmZA4pVOddyJBkyC5EtlQNops8Td9p1xuXix5Dp3vIrhsjl32NAEkTFYIM2YXqvCUhRYQJrNHjmYR5L8uzZsNOSN1Yrv0gGL8QdSQhSUKShCQMnxvsuPnbLSefOlmkGF5COurwtOdLAGxRSBKSJCRJSMLw+04fPlh1Qmawr7aWhOQX7IHPzOUOxTrzF4FZ3jklCUkSkiQkYfh3K9Ux4dV0XeNHRI3hJSQAaGzb1MLMMjcnCUkSkiQkoThXorHQ9HV2rfEBEWPoCambVHP2BQL\/jSglCUkSkiQkoShPwmjW8WK2vnGBqNFHVzM\/8JZHZs75HphXiVqlp0uvknolCUkIkSuNyZP+VHq6NVXEKCBPbHBbHmmH+PMM3iqKlZYqr0vqVbgTkhDBpDQDNf5TsiR8+Bjt2f0x378AzPtEDUEQQxKK6lLRIjtu3ipKDJ9k88adAH1alBAEMSShSBj4TiZhmqLE8LFcey0zf1eUEIQRMSRZ1BDZlETQAfyrKNFDf8u++yLlOssY\/KyoFzyy7DtU513IkGRRQ8QxM3Hz6yLDkQYxwLLvvhj3p\/2fZqBZFAwWWfYdqvMuZEiCwLdvnXLKONFh+Mx5e8efdM+\/gBkHRA1BGLYhyZBd5CGaeGBszVIRYnDPIfWF0ZLdBPK\/JCoGhzyHVPi2DcsHUXfZL\/MzIFof3OFZAzARwHgQjSdgPAMJAuIhdaWvOtOStxvt2f2RbtlERTXuVC77WCZhfhDAjVInR55pWnuQxVfMTgxpuIWDn0nlnIfK8bczteYc0rmBgcUgXAyQ8sNdBIz3a7SrADwgzaI4rJx9UyZhWgDOEjUEIQoJqZwFp9XeDmA7gFUAYMeNxUy0DICptivx9WJII4PXeWCJXjXKBtHJooYgDA5lFzUQaxWzssR0nSetnG0BuATgdoUdaW56pmVEuUEQ84jcVwvbtnWQh8VSYkaWdn9akO1eVhyX35BIljqOVHLK2b\/yOg82gPGKsneE718WaUOK8YjdV2ar8+\/w+StSZkYO2csu3Eaq7Co7Jt+vxPNa2Latw3Lt0wF+XdE7+9Iot+zhPBjbbyel2fkxM\/+L1MyRQR6MDdV5hychEWsVPdwYy3uXg9lXT1hqiPIzScN9MLZfU3KdrzBzWuykeOTB2NAnJCEIGls3ZZlojYrnfnDMKHmz7MhWi3wNOi+U158LghhSOQvRk2rmf14kV29kme9ueUPz+RIlU7MglM6QZA4pKKrznU8raqRWVBvESM8h9cZoyf6egW9J2Rk+MocUqvMuZEgyhxQUp7VufhvM7yjoSLMj20MLYA6pNynXuZuZn4QwLGQOKVTnXciQhIDJKdfdYnqfXLbgmOq99Tl5\/bkgFDQkGbILuO\/SqVx3ixCza41I7jAQ5JBdN3WtrQd15vMZ+JOUoKEhQ3ahOu9ChiRDdsHeKfQXSt4ZOk6KZA8t4CG7bgw32wTfXwyW3faHggzZheq8CxmSEDBKGhITjZdLFyyp5uwLILpVlBAEMaTAySRMk4AqJQ3J80+UKxg8Vs6+FczPiBKCoPYL+ir\/vH1cruqNQZoWyd0ainlB33CpOtD1GWb8l5SjgZEX9ClaCyUhVcBdouFKZQ0JLK\/iLhENuzfv05gvZsZBUUOIeEKS3b6DwI4bPyCgXtUbw2eO5AqwkdzteyiYzc5\/auArIfSfJmW3b+Vq4RANSYbsRpp0vPGTTPRNteOdvzeSqbYMQ3ZHTcl1VoHxA6mvfSNDdmrVQklI5U9GlwL6U8rfGL4uCakspmR\/m4HfSY2VhCQJSaUuQYU9GOtMS56Ujhv3MdGTROq\/Gn7Mwf1vRrFll+LB2AEqC4\/qOrSYwS1SZ9+LPBgb7oSkbOGshFeYNyUSNe\/4J55ORBd4hK8RqCYkIwDtc97eEc2ExFz2+2rerq1vOfHkJT7RBrGgYzn8CvNWSRohRVlDYvJL0itIT7emaro\/EYQJ0HASE80DMAfgeXtAZ5AWvjuZGf8Z1QbBRBXR2zTcbDqTMK8C8LCUqR6mae1BXh+Znyq\/ISm6dRC0BzMJ88FSpGEuaDfh7UwRKLIbf5Zq66DBYOXsR9IJYxGBviql6jCHtw6ShBTWYiTPIQkF7m7eIipUiik518nrz4XIdAhFAqGAIb0iKlRM1\/fw68\/B\/y1qCGJIQqRgRofhZqVHXkHMd7e8oYEvYoYnaghhJnZ42bcsLhGO9shXRfnzl3vZd18Yuexr6XrjJhDdF+XrI8u+K+u8189YMDoWy88kjet81mYR8Tgf3KwDTZ6nN6daMm1DNCRBOMaR1ooIlUmq2flRJm4uAuEKUUMoJ3bcWOwD1xB55zDo8MIvAhgEAsEHQDojHTfbAP4XPc\/\/ZOzKDrgaRYbshN7drL1ep\/68KFG5TPE6\/hcDWVFCKIsRJYzvpBNGMxOtJKJzBuzfEmYQ0c1+ldaSjhu\/zNSacyQhCYNCY\/5pqm1DpHf5roQHY\/ujrrX1oBOfdIlHmk1A5N5ZJQ\/GlgcnkVzkQXucgfrjRWLGDgI\/DaLeD9ObDD6392YBRHQZYrgsnTC+l8o5fyOGJPSLr2k\/EhUqH8PNNmXqzSXQIGlWCJx0XeNHPNBzBNT0cqH9DNyjMR6zmp2CD9Kvn7FgtF7lXQri6wH6QI\/r03fScWNqynW+9J5OscgtHLnBVqWaMm7kZaiQnRoGwmq2fw3G0qhdH9mpodRm1LCQNG3tMduiMa\/xug4mUq6zzOzDjABgYduGA5Zrr7ByzgeZ\/SUA9vRKS1dn4uYDYkhCQXT2\/0FUUAvLte8AsFqUEILArjVOhhZbB6Ixvb59o+U6n1rYtq1jKMdKudmV7NFpzFiPnqh0TbreuE4MSTieR5LNG2UjTwUZte\/gFwB+XZQQRhpfx31EmNJjFv4nrZz9w+EeL9WSaZtIe84E80s9pkTfc+LJmd1fyhxS1GHeF9O874gQR+RAXqlhm1M7Xn\/XGZe82PexHkRjw3598rFYYNdHleHakqSjeuMMJlrcq2Fca7jZZwEgkzBfBnBW\/+0IzQS8SB4\/arY4R+c6Z+Zyh7L1jZd50NaDaBYRRnmghwCcJwlJAEC3NTZtahcdukcRYsqttDKasq+D6PNRuD6xfD6w61PpKyxLmo403NFjLvys5doPDK0doR7AVazTc+mEcczmwMnmje8QsKTnZ+ncTL15uhiSpKP\/Z7n2nSKEugmpGytnrwb3FBFJSJKQhku2trGRQGce7QTAv6kf1V4DcOvR\/5jvYfCrxwl7V3q6NbX3t0zXyQD8f3s52DWH\/5YQ0cKLvXqePyNKqJ+QjpqSay\/NJMz3A\/i4JKThJSQmCUmeTp\/uVSjWJt2NW\/tJQq+ZOXv58d+348a1TPQjACDCaK7xlgB4qPfPaOC7fdDlR8T\/lCSkSDuS99nBbOUhKFZMNP1\/AMiJEsLwnZl6d2hWDOcQpuvcf9xB64\/\/GSOXfa3nXqVx6brGj4ghRZPlKXfjOpGhcC9Z5fNfuHPDXgCXhvX6HN6pIcCALKD3Q6z8Z\/p1fz\/pF357KTbUzp99rLBUcJ6amX\/fE5m094shRS0YMd9u5exbRYk+Ghh5vuqfwcrZNhifC+P1mVz9VmDXh4n8qN\/\/2frGWUf1AL+ZejOzu\/8wdaxm2yfNPjFdnzyHYtW\/7P39WGd+ZeEeAGd7mdYsmUOKlBthacp17hAh+kZjPRSdNMu1V6TjxiIiujZM1+etzslaUCOSxKxFfQ7J97Up3RM5BHp3EL9yQyZh3tD9xb5CMZPxuca2TS19tLjer6c4SRJSdLjpyJP9Qv+95NCstEq5znVg\/kOYro9sHRRwh0zzj74EkrnoIcyXNfJPtVx7RT+dgHzvuCSGFIluDy63cva9IsRgKlI+VEUppnlLmNEWls8jy74D551e\/54woGbMG5j5u8xYd1xDekVj\/2qjKdvvLiK+hkm9fme3GFK42aPB\/5DVbD8hUgwOlZd9F6KxaVO7Tv5loTFYeTA2UJLNG3ce1YMwZePMhmn9akbYkHKdZSnXPh95zAW4\/UhD+rAP2rBxRkPdAH\/S6DkW7xBDCmtP\/\/AmhpaRy74qakQ3IQGAkcu+yuCvSUKShDTI4pE5qrcX+0j\/7aVnmNNqtbdrzOf3cquJ+Sr90f47gPhoz5+l18SQQldQ+RAY30659vutnJ0TRaKdkLpJ5Zz\/A+ARSUiSkAahxAtH\/6nhigEM5RjNDDebBnBvL1M6PZ1IFnwAP1vfuACguUcq17uWa78ihhSuns1LMd8\/TbYDEgoxAXu+yoAjSggDsKrXvy8Z6LXj7ylDh+gOZhzoMXq6s6W2dtTxP+dpeq8VoLTysP8JYXCibQAutVzno73HgAWhNzNzuUPVnZ0XgfkdUUPoC8u1X2Hg6PNBrPOyIaXxNzO7Ab67V0qq7dCn3Nz7ZzIJ0wRwVffXuu\/dL4akfiJqAnCVlXNOsXL2ahFEGIiGts3NGniJKCH0h+bz0h4\/oc\/b9cYZQ\/l9\/RD\/IzN6XuJH+Lvuh263T5p9IsCP95QxfqH7fWxiSGoa0UtgfM5ynVlWzn5EBBGGguFmXwTj26KE0Bdms7OGmZ\/s\/trXaI1da3RvKXQjgLMBnE1duKvgPdae3R8j78zunwNwdl6PeQCw78QxT\/TMHQHQtG92\/1N2alDFg4Bm+PzP0LVHUjnbFUWCISoT25Zr33lkJ4fFKp334b3sAtsTWBY19E5JHq73dZxFhMkEjGcdL6brGv7SytnrB\/P7ydzGrQCO2Sk8kzBXA\/hEr28tTzVlHDEkNZLQO0x4XPOxwmp2\/iCClEDyCC391Q\/xF7wamkeEeaqcs+zUUMKU1OrsStc1nMda7HdEGAWiMaTH\/iOTML5f0\/Xn78\/btfWtwR4rXd\/4MSLtHgANverbzy3XOWZfTTGkivMgdICwlhiPW66zVhQRgsJoz+7fUDv\/IsSqNxBwoigiHE+qZdP6dLzxHEBbDdBJR4Lktw\/FTrgmHTfu0fL4ubnL2Vbod5sSiZo9mHAug79GoHOPrXN8f8p1rjv+d8SQym9BrzPwMoFepS5+xerj4gpCECxo3bwjEzevAGGNqCEUNCV34x+dk5ML\/BgeBdHhxQ1EYwlYxlVYlo6bHSDeAsZ2InSAMR+EOXtApwAAvXck9Isp13m40N8SQwo+8rQC2A2gjYGdRLQTQJOe93ZOxDs76lpbD4pIQjmxXPsZO2HcxqC\/FzWEgmn68Ms8z0zHjWVEdFvv\/0eEKQCdCcLh1573PRO3WvP8ZUZLdlNfPxAD6BcA1ovkQzUadIGwHz4fIOAACPtBOEDgvZrn767Zf2j3nLd3\/Cmq8sSAnR5wq3qXlXZF8XqZOeeWTDz5LkgbW8nnGWQHTiN\/iwdduXuWSrh5bsp1bt84o+HhfJV+E4CPg6hhgBbVDuafVnXlf9zQtrl5oOP\/f5Nx+ygJFd3TAAAAAElFTkSuQmCC'
+};
+init();
+</script>
+</body>
+</html>
